@@ -352,6 +352,7 @@ anova(mod.0, mod.1, test = "Chisq")
 
   <script>
     (function(){
+      if(localStorage.getItem('matd50_theme')==='dark') document.body.classList.add('dark-soft');
       const slides = Array.from(document.querySelectorAll('.slide'));
       let idx = 0, present = false;
       const counter = document.getElementById('counter');

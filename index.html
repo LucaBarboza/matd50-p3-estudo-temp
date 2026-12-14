@@ -86,11 +86,11 @@
     .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .sheet-box {
       border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 10px 13px;
-      background: #fcfdff;
-      font-size: 0.82rem;
-      line-height: 1.48;
+      border-radius: 8px;
+      padding: 13px 15px;
+      background: var(--surface);
+      font-size: 0.86rem;
+      line-height: 1.56;
     }
     .sheet-box h3 {
       font-size: 0.90rem;
@@ -153,33 +153,33 @@
       color: var(--muted);
       text-transform: uppercase;
     }
-    .q-stem { font-size: 0.94rem; font-weight: 600; color: #0f172a; margin-bottom: 8px; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
     .q-opts { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
     .opt-btn {
       text-align: left;
       font-family: var(--sans);
-      font-size: 0.86rem;
-      padding: 9px 12px;
+      font-size: 0.88rem;
+      padding: 10px 13px;
       border-radius: 7px;
       border: 1px solid var(--line);
-      background: #fafbfd;
+      background: var(--surface);
       color: var(--ink);
       cursor: pointer;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .opt-btn:hover:not(:disabled) { background: var(--navy-soft); border-color: var(--navy); }
-    .opt-btn.correct { background: var(--teal-soft); border-color: var(--teal); color: #0f3d32; font-weight: 600; }
-    .opt-btn.wrong { background: var(--crimson-soft); border-color: var(--crimson); color: #7f1d1d; }
+    .opt-btn.correct { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); font-weight: 600; }
+    .opt-btn.wrong { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
     .q-exp {
       display: none;
       margin-top: 10px;
-      padding: 9px 12px;
+      padding: 10px 13px;
       border-radius: 6px;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       background: var(--navy-soft);
       border-left: 3px solid var(--navy);
-      color: #1e293b;
-      line-height: 1.45;
+      color: var(--ink);
+      line-height: 1.5;
     }
     .q-exp.show { display: block; }
 
@@ -205,6 +205,7 @@
         <button class="tab-btn active" data-tab="resumo">Resumo em 1 Folha</button>
         <button class="tab-btn" data-tab="quiz">Quiz Pré-Prova Manual (20)</button>
         <button class="tab-btn" data-tab="slides">Slides das 4 Aulas</button>
+        <button class="btn" id="btnTheme" title="Alternar tema claro / escuro suave">Tema Escuro</button>
       </nav>
     </div>
   </header>
@@ -650,6 +651,16 @@
     });
 
     document.getElementById('btnReset').onclick = () => { state = {}; renderQuiz(); };
+
+    // Tema claro / escuro suave (salvo no navegador)
+    const btnTheme = document.getElementById('btnTheme');
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark-soft', dark);
+      btnTheme.textContent = dark ? 'Tema Claro' : 'Tema Escuro';
+      localStorage.setItem('matd50_theme', dark ? 'dark' : 'light');
+    }
+    applyTheme(localStorage.getItem('matd50_theme') === 'dark');
+    btnTheme.onclick = () => applyTheme(!document.body.classList.contains('dark-soft'));
 
     renderQuiz();
   </script>
