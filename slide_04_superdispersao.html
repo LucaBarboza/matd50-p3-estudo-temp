@@ -3,350 +3,517 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slide 04 — Superdispersão | MATD50 MLG</title>
-  <link rel="stylesheet" href="shared.css" />
+  <title>Aula 04 — Superdispersão em MLG | MATD50 MLG</title>
+  <link rel="stylesheet" href="slides.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="initSlideMath()"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <a class="back-link" href="index.html">← Portal P3</a>
-      <span class="deck-title">04 · Superdispersão em MLG — Binomial e Contagem (Aulas 22–23 + Lista 7 Q1, Q4, Q5)</span>
+  <nav class="deck-nav">
+    <div class="nav-left">
+      <a class="nav-back" href="index.html">← Portal P3</a>
+      <span class="nav-title">04 · Superdispersão (Binomial e Contagem)</span>
     </div>
-    <div class="topbar-controls">
-      <button class="btn" id="btnPrev">← Anterior</button>
-      <span class="counter" id="counter">Todos (6)</span>
-      <button class="btn" id="btnNext">Próximo →</button>
-      <button class="btn btn-primary" id="btnMode">Modo Apresentação</button>
-      <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+    <div class="nav-right">
+      <button class="nav-btn" id="btnPrev">← Anterior</button>
+      <span class="nav-counter" id="navCounter">1 / 14</span>
+      <button class="nav-btn" id="btnNext">Próximo →</button>
+      <button class="nav-btn" id="btnOverview">Ver Todos</button>
+      <button class="nav-btn" onclick="window.print()">PDF</button>
     </div>
-  </header>
+  </nav>
 
-  <main class="deck" id="deck">
-    <!-- SLIDE 1 -->
-    <section class="slide active">
-      <div class="slide-header">
-        <h1>1. Conceito, Causas, Consequências e Alertas da Rose</h1>
-        <span class="slide-tag">Superdispersão · 1/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card navy">
-            <h2>Definição &amp; Causas (Aulas 22–23)</h2>
-            <ul class="bullets">
-              <li><strong>Definição:</strong> variância observada <strong>maior</strong> que a variância nominal imposta pelo modelo com $\phi = 1$ fixo — Binomial ($n_i > 1$: $np(1-p)$) e Poisson ($\mu$). Espera-se <strong>Deviance Residual $\approx$ g.l.</strong></li>
-              <li><strong>4 Causas:</strong>
-                1) <strong>Heterogeneidade não modelada</strong> ($p_i$ ou $\mu_i$ varia entre unidades: escolas, anúncios, pacientes);
-                2) <strong>Dependência / cluster</strong> (hospitais, dengue no quarteirão, 190);
-                3) <strong>Omissão de covariáveis / erro de especificação</strong>;
-                4) <strong>Excesso de zeros (Zero-Inflation)</strong>.
-              </li>
-            </ul>
-          </div>
+  <div class="stage-wrap">
+    <div class="slide-frame">
 
-          <div class="card crimson">
-            <h2>4 Consequências de Ignorar (Palavras Exatas!)</h2>
-            <ul class="bullets">
-              <li><strong>Erros-padrão (muito) subestimados</strong> (por fator $\sqrt{\phi}$).</li>
-              <li><strong>Intervalos de confiança estreitos demais</strong> (previsões falsamente "precisas").</li>
-              <li><strong>Testes de significância liberais</strong> (aumenta chance de <strong>falso positivo</strong> / Erro Tipo I).</li>
-              <li><strong>Grandes distorções na deviance</strong> $\rightarrow$ seleção de <strong>modelos excessivamente complexos ou inapropriados</strong>.</li>
-            </ul>
-          </div>
+      <!-- SLIDE 1: CAPA -->
+      <section class="slide cover active">
+        <div class="s-kicker">MATD50 · Modelos Lineares Generalizados · Bloco 04</div>
+        <h1 class="s-title">Superdispersão em MLG</h1>
+        <p class="s-sub">Causas, consequências, alertas da Rose, testes formais (Bogutchi et al. &amp; <code>dispersiontest</code>), Quasi-Verossimilhança, Beta-Binomial, GLMM, Binomial Negativa, ZIP/ZINB/Hurdle e diagnóstico visual.</p>
+        <div class="cover-meta">
+          <span><strong>Referência:</strong> Aulas 22 e 23 (Profa. Rosemeire L. Fiaccone — UFBA)</span>
+          <span><strong>Listas:</strong> Lista 7 (Questões 1, 4 e 5)</span>
         </div>
+      </section>
 
-        <div class="card amber">
-          <h2>2 Alertas Metodológicos Obrigatórios (Aula 22, Slide 12 — Cópia Literal)</h2>
-          <div class="grid-2">
-            <div class="quote">
-              "<strong>Superdispersão NÃO é sinônimo de dependência entre observações</strong>... A maioria dos testes não identificam necessariamente a origem do problema."
-              <span class="src">Profa. Rose — Aula 22 (Slide 12)</span>
+      <!-- SLIDE 2: CONCEITO E CAUSAS -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">01 · Definição &amp; Causas</div>
+          <h1 class="s-title">O que é Superdispersão e Por que ela Acontece?</h1>
+        </div>
+        <div class="s-body">
+          <div class="rose-quote">
+            "Quando aplicamos MLGs com parâmetro de escala conhecido — <strong>Binomial e Poisson, onde $\phi = 1$</strong> — espera-se que <strong>Deviance residual $\approx$ graus de liberdade</strong>. Quando a variância observada é maior (super) ou menor (sub) que a imposta pelo modelo, é preciso pensar em modelos alternativos."
+            <span class="who">Profa. Rose — Aula 22 (Slide 3) · Hinde &amp; Demétrio (1998)</span>
+          </div>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">4 Causas Estruturais</div>
+              <ul class="list">
+                <li><strong>1) Heterogeneidade não modelada:</strong> $p_i$ ou $\mu_i$ varia entre unidades (escolas, anúncios, internações).</li>
+                <li><strong>2) Dependência / cluster:</strong> observações correlacionadas no espaço ou tempo (hospitais, dengue no quarteirão, chamadas 190).</li>
+              </ul>
             </div>
-            <div class="quote">
-              "<strong>Ter cautela ao comparar deviance residual e g.l.</strong> pois nem sempre indica superdispersão — pode indicar <strong>outliers, inadequação da média/ligação ou variáveis omitidas</strong>."
-              <span class="src">Etapa 0 obrigatória antes de trocar de família!</span>
+            <div>
+              <div class="sec-h">&nbsp;</div>
+              <ul class="list">
+                <li><strong>3) Omissão de covariáveis / má especificação:</strong> falta preditor importante, interação ou termo quadrático.</li>
+                <li><strong>4) Excesso de zeros (Zero-Inflation):</strong> muito mais zeros que o previsto pela aleatoriedade da Poisson.</li>
+              </ul>
             </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>MATD50 · Modelos Lineares Generalizados — Profa. Rosemeire L. Fiaccone (UFBA)</span>
-        <span>Slide 1 de 6</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Nota: Não há superdispersão identificável em Bernoulli puro ($n_i = 1$) sem estrutura de cluster!</span><span>2 / 14</span></div>
+      </section>
 
-    <!-- SLIDE 2 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>2. Detecção, Fórmulas na Mão e Testes Formais</h1>
-        <span class="slide-tag">Superdispersão · 2/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card">
-            <h2>Fórmulas Calculáveis na Mão</h2>
-            <div class="formula">$$\hat{\phi}_{\text{dev}} = \frac{D}{n - p}, \qquad \tilde{\phi}_{\text{Pearson}} = \frac{\chi_P^2}{n - p}$$</div>
-            <ul class="bullets">
-              <li><strong>Correção Quasi (SE na mão!):</strong> $\hat{\beta}_{\text{quasi}} = \hat{\beta}_{\text{nominal}}$ e $SE_{\text{quasi}} = \sqrt{\tilde{\phi}}\cdot SE_{\text{nominal}}$.</li>
-              <li><strong>Exemplo Simulação (Aula 22, Slides 14–15):</strong> $\tilde{\phi} = 7{,}1823$; $SE_{\text{bin}} = 0{,}01801 \Rightarrow SE_{\text{qb}} = 0{,}01801\times\sqrt{7{,}1823} = \mathbf{0{,}04827}$ ($\hat{\beta} = -0{,}89992$ não muda!).</li>
-              <li><strong>Fator de heterogeneidade (Binomial $n_i = n$):</strong> $\hat{\sigma}^2 = \frac{\chi^2}{g-p} = 1 + (n-1)\hat{\phi} \Rightarrow \hat{\phi} = \frac{\hat{\sigma}^2 - 1}{n - 1}$.</li>
-              <li><strong>Theta no <code>MASS::glm.nb</code> (Aula 23, Slide 44):</strong> $\alpha = \frac{1}{\text{Theta}}$ ($\text{Var} = \mu + \frac{\mu^2}{\text{Theta}}$). Ex.: $\text{Theta} = 15{,}40 \iff \alpha = 0{,}06495$. <em>Quanto MAIOR Theta, mais perto da Poisson!</em></li>
-            </ul>
-          </div>
-
-          <div class="card teal">
-            <h2>Testes Formais (Binomial e Contagem)</h2>
-            <ul class="bullets">
-              <li><strong>Binomial — Bogutchi, Colosimo &amp; Lamounier (2006)</strong> ($1.000$ simulações Monte Carlo):
-                <ul style="padding-left:16px; margin-top:3px;">
-                  <li><strong>Dean (1992):</strong> <em>melhor desempenho geral</em>.</li>
-                  <li><strong>Pearson (McCullagh &amp; Nelder, 1989):</strong> <em>muito poderoso e plenamente adequado na prática</em>.</li>
-                  <li><strong>Ganio &amp; Schafer (1992):</strong> dispersão depende de covariáveis.</li>
-                  <li><strong>Smith &amp; Heitjan (1993):</strong> <em>menor poder</em>.</li>
-                </ul>
-              </li>
-              <li><strong>Teste Escore ($H_0: \delta=0$ vs $\delta>0$):</strong> Rotifers $\Rightarrow \text{Escore} = 3{,}15$ ($p = 0{,}0008$).</li>
-              <li><strong>Poisson — <code>AER::dispersiontest(mod)</code>:</strong> testa $H_0: \text{dispersão} = 1$ vs $H_1: \text{dispersão} > 1$ (default = superdispersão).</li>
-            </ul>
+      <!-- SLIDE 3: CONSEQUÊNCIAS E ALERTAS -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">02 · Impacto na Inferência (Cai Muito em Prova!)</div>
+          <h1 class="s-title">Consequências de Ignorar &amp; Os 2 Alertas da Rose</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div>
+              <div class="sec-h bad">4 Consequências (Aula 22 Slide 8 / Aula 23 Slide 5)</div>
+              <ul class="list">
+                <li><strong>Erros-padrão (muito) subestimados</strong> (por um fator $\sqrt{\phi}$).</li>
+                <li><strong>ICs estreitos demais</strong> — previsões <em>falsamente "precisas"</em>.</li>
+                <li><strong>Testes liberais</strong> — aumenta muito a chance de <strong>falso positivo</strong> (Erro Tipo I).</li>
+                <li><strong>Distorções na deviance</strong> — leva à seleção de <strong>modelos excessivamente complexos ou inapropriados</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h warn">2 Alertas Metodológicos (Aula 22, Slide 12)</div>
+              <div class="callout warn" style="margin-bottom:12px;">
+                <strong>Alerta 1:</strong> <em>"<strong>Superdispersão NÃO é sinônimo de dependência</strong> entre observações... A maioria dos testes não identificam necessariamente a origem do problema."</em>
+              </div>
+              <div class="callout bad">
+                <strong>Alerta 2 (Etapa 0):</strong> <em>"Ter cautela ao comparar deviance residual e g.l., pois $D > \text{g.l.}$ pode indicar <strong>outliers, inadequação da média/ligação ou variáveis omitidas</strong>."</em>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>Nos modelos Quasi, testes individuais passam de $z$ para $t$, e ANODEV passa de $\chi^2$ para $F$ (<code>test="F"</code>), sem AIC!</span>
-        <span>Slide 2 de 6</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Sempre execute a Etapa 0 (auditar especificação) antes de trocar de família!</span><span>3 / 14</span></div>
+      </section>
 
-    <!-- SLIDE 3 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>3. Modelos para Dados Binomiais Superdispersos</h1>
-        <span class="slide-tag">Superdispersão · 3/6</span>
-      </div>
-      <div class="slide-body">
-        <table class="tbl">
-          <thead>
-            <tr><th>Modelo</th><th>Variância</th><th>O que Corrige</th><th>Vantagens</th><th>Desvantagens / Detalhes de Prova</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Quasi-Binomial</strong><br/><code>family=quasibinomial</code></td>
-              <td>$\phi\,np(1-p)$</td>
-              <td>Erros-padrão ($\times\sqrt{\phi}$)</td>
-              <td>Fácil; $\hat{\beta}$ idênticos ao Binomial; interpretação marginal.</td>
-              <td>Não muda estrutura probabilística; <strong>sem AIC/BIC</strong>; ANODEV com teste <strong>$F$</strong>.</td>
-            </tr>
-            <tr>
-              <td><strong>Beta-Binomial</strong><br/><code>gamlss(..., BB)</code></td>
-              <td>$np(1-p)\!\left[1 + \frac{(n-1)\sigma}{1+\sigma}\right]$</td>
-              <td>Heterogeneidade em $p$ (lotes, fração de cura)</td>
-              <td>Mistura conjugada (Bin+Beta); <strong>tem AIC/BIC</strong>; OR marginal.</td>
-              <td>Fora do GLM (Newton-Raphson com Hessiana); <strong><code>sigma</code> em escala log</strong>; diagnóstico via <strong>resíduos quantil aleatorizados</strong> (<code>wp</code>).</td>
-            </tr>
-            <tr>
-              <td><strong>GLMM (Logíst.-Normal)</strong><br/><code>lme4::glmer</code></td>
-              <td>Efeito aleatório $\gamma Z_i$ no preditor</td>
-              <td>Correlação intra-grupo (clusters / OLRE)</td>
-              <td>Modelagem hierárquica completa; <strong>tem AIC/BIC</strong>.</td>
-              <td>Integral via <strong>Quadratura Gaussiana</strong>; sem cluster usa <strong>OLRE</strong> <code>(1|id)</code>; OR é <strong>condicional (subject-specific)</strong>!</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- SLIDE 4: DETECÇÃO E TESTES -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">03 · Detecção &amp; Testes Formais</div>
+          <h1 class="s-title">Estimadores de $\phi$, Bogutchi et al. (2006) e <code>dispersiontest</code></h1>
+        </div>
+        <div class="s-body">
+          <div class="math-hero">
+            $$\hat{\phi}_{\text{dev}} = \frac{D(y; \hat{\mu})}{n - p}, \qquad \tilde{\phi}_{\text{Pearson}} = \frac{\chi_P^2}{n - p} = \frac{1}{n - p}\sum_{i=1}^{n}\frac{(y_i - \hat{\mu}_i)^2}{V(\hat{\mu}_i)}$$
+          </div>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Testes em Binomiais (Bogutchi et al., 2006 — 1.000 sim.)</div>
+              <ul class="list">
+                <li><strong>Dean (1992):</strong> <em>melhor desempenho geral</em> nas simulações.</li>
+                <li><strong>Qui-Quadrado de Pearson (McCullagh &amp; Nelder):</strong> <em>extremamente poderoso e plenamente adequado na prática</em>.</li>
+                <li><strong>Ganio &amp; Schafer (1992):</strong> dispersão depende de covariáveis.</li>
+                <li><strong>Smith &amp; Heitjan (1993):</strong> <em>menor poder</em>.</li>
+                <li><strong>Teste Escore ($H_0: \delta=0$):</strong> Rotifers $\Rightarrow \text{Escore} = 3{,}15$ ($p = 0{,}0008$).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h good">Teste em Poisson no R (Aula 23, Slide 27)</div>
+              <pre class="code">library(AER)
+deviance(mod) / mod$df.residual
+dispersiontest(mod)
+# H0: dispersão = 1
+# H1 (default): true dispersion &gt; 1</pre>
+              <p style="font-size:0.88rem; color:var(--ink-2); margin-top:10px;">
+                Se $p < 0{,}05$ e <code>dispersion &gt; 1</code>, confirma-se superdispersão na Poisson.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Superdispersão · Diagnóstico e Testes</span><span>4 / 14</span></div>
+      </section>
 
-        <div class="card navy">
-          <h2>Comparação Real — <em>Rotifers</em> (Lista 7 Q1)</h2>
-          <table class="tbl">
+      <!-- SLIDE 5: QUASE-VEROSSIMILHANÇA -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">04 · Abordagem 1: Função de Variância Mais Geral</div>
+          <h1 class="s-title">Quasi-Binomial e Quasi-Poisson (Contas na Mão!)</h1>
+        </div>
+        <div class="s-body">
+          <div class="math-hero">
+            $$\hat{\beta}_{\text{quasi}} = \hat{\beta}_{\text{nominal}}, \qquad SE_{\text{quasi}}(\hat{\beta}_j) = \sqrt{\tilde{\phi}}\cdot SE_{\text{nominal}}(\hat{\beta}_j)$$
+          </div>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Regras Cruciais para Prova</div>
+              <ul class="list">
+                <li><strong>$\hat{\beta}$ não mudam!</strong> Apenas os erros-padrão são multiplicados por $\sqrt{\tilde{\phi}}$.</li>
+                <li><strong>Testes mudam:</strong> individuais vão de $z$ para <strong>$t_{n-p}$</strong>; ANODEV vai de $\chi^2$ para <strong>$F$</strong> (<code>anova(..., test="F")</code>).</li>
+                <li><strong>Limitação grave:</strong> não tem verossimilhança plena $\Rightarrow$ <strong>NÃO calcula AIC/BIC</strong> (<code>NA</code>).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h good">Exemplo Simulação (Aula 22, Slides 14–15)</div>
+              <ul class="list">
+                <li><strong>Binomial:</strong> $\hat{\beta}_0 = -0{,}89992$, $SE = 0{,}01801$, $z = -49{,}97$.</li>
+                <li>Dispersão de Pearson: $\tilde{\phi} = \mathbf{7{,}1823}$ ($\sqrt{7{,}1823} = 2{,}68$).</li>
+                <li><strong>Quasi-Binomial:</strong> $\hat{\beta}_0 = \mathbf{-0{,}89992}$ (igual!), $SE = 0{,}01801 \times 2{,}68 = \mathbf{0{,}04827}$, $t = -18{,}64$.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Indicado para superdispersão leve/moderada quando o foco é apenas corrigir erros-padrão.</span><span>5 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 6: BINOMIAL TABELA -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">05 · Superdispersão em Dados Binomiais (Aula 22, Slide 16)</div>
+          <h1 class="s-title">Tabela Comparativa Definitiva para Dados Binomiais</h1>
+        </div>
+        <div class="s-body">
+          <table class="clean">
+            <thead>
+              <tr><th>Modelo</th><th>Variância Assumida</th><th>O que Corrige</th><th>Vantagens</th><th>Desvantagens</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Binomial</strong></td>
+                <td>$np(1-p)$</td>
+                <td>Nada</td>
+                <td>Simples, rápido</td>
+                <td>Falha sob heterogeneidade ou dependência</td>
+              </tr>
+              <tr>
+                <td><strong>Quasi-Binomial</strong></td>
+                <td>$\phi\,np(1-p)$</td>
+                <td>Erros-padrão</td>
+                <td>Fácil; $\hat{\beta}$ iguais ao Binomial</td>
+                <td>Não muda probabilidade; <strong>sem AIC/BIC</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Beta-Binomial</strong> (<code>gamlss</code>)</td>
+                <td>$np(1-p)[1+(n-1)\rho]$</td>
+                <td>Heterogeneidade em $p$</td>
+                <td>Estima dispersão; <strong>tem AIC/BIC</strong></td>
+                <td>Fora do GLM padrão (Newton-Raphson)</td>
+              </tr>
+              <tr>
+                <td><strong>GLMM</strong> (<code>lme4::glmer</code>)</td>
+                <td>Efeito aleatório $\gamma Z_i$</td>
+                <td>Correlação intra-grupo</td>
+                <td>Modelagem hierárquica; <strong>tem AIC/BIC</strong></td>
+                <td>Quadratura Gaussiana; OR condicional</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            <strong>Estratégia adicional (Slide 13):</strong> <em>"Adicionar covariáveis ou termos de interação — procedimento útil quando a sobredispersão decorre de variáveis omitidas."</em>
+          </div>
+        </div>
+        <div class="s-foot"><span>Superdispersão · Dados Binomiais</span><span>6 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 7: BETA-BINOMIAL E GLMM -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">06 · Modelos em Dois Estágios (Binomial)</div>
+          <h1 class="s-title">Beta-Binomial (GAMLSS) vs. Logístico-Normal (GLMM)</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Beta-Binomial ($Y|v \sim \text{Bin}$, $v \sim \text{Beta}$)</div>
+              <div class="math-hero" style="padding:4px 0;">$$V(Y_i) = m_i\mu_i(1-\mu_i)\left[1 + \frac{(m_i - 1)\sigma}{1 + \sigma}\right]$$</div>
+              <ul class="list">
+                <li>Pertence à classe <strong>GAMLSS</strong> (<code>gamlss(..., family = BB)</code>).</li>
+                <li>Estimação via <strong>Newton-Raphson</strong> (matriz Hessiana).</li>
+                <li><strong>Detalhe no R:</strong> <code>sigma</code> sai em <strong>escala log</strong> $\Rightarrow \hat{\sigma} = \exp(\text{Estimate}_\sigma)$.</li>
+                <li>Diagnóstico: <strong>resíduos quantil aleatorizados</strong> (<code>plot</code> e <code>wp</code>).</li>
+                <li>Interpretação de $\exp(\hat{\beta})$: <strong>OR marginal</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h good">Logístico-Normal (GLMM)</div>
+              <div class="math-hero" style="padding:4px 0;">$$\ln\!\left(\frac{v_i}{1 - v_i}\right) = x_i^T\beta + \gamma Z_i, \qquad Z_i \sim N(0, 1)$$</div>
+              <ul class="list">
+                <li>Integral marginal sem forma fechada $\Rightarrow$ aproximação por <strong>Quadratura Gaussiana</strong>.</li>
+                <li>Sem coluna de cluster, cria-se <strong>OLRE</strong>: <code>id = 1:n</code> e <code>(1 | id)</code> no <code>lme4::glmer</code>.</li>
+                <li><strong>Interpretação de $\exp(\hat{\beta})$:</strong> <strong>OR condicional ao efeito aleatório</strong> (<em>subject-specific</em> — coeficientes costumam ser maiores em módulo que os marginais).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Fator de heterogeneidade (Binomial $n_i=n$): $\hat{\sigma}^2 = \chi^2/(g-p) = 1 + (n-1)\hat{\phi} \Rightarrow \hat{\phi} = (\hat{\sigma}^2-1)/(n-1)$.</span><span>7 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 8: ROTIFERS LISTA 7 Q1 -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">07 · Caso Aplicado Binomial (Aula 22 Slide 31 + Lista 7 Q1)</div>
+          <h1 class="s-title"><em>Rotifers</em>: Comparando os 4 Modelos na Prática</h1>
+        </div>
+        <div class="s-body">
+          <table class="clean">
             <thead>
               <tr><th>Modelo</th><th>$\hat{\beta}_{\text{Polyarthra}}$ (EP)</th><th>$\hat{\beta}_{\text{densidade}}$ (EP)</th><th>Dispersão / $\hat{\sigma}$</th><th>AIC</th></tr>
             </thead>
             <tbody>
-              <tr><td>Binomial padrão</td><td>1,4217 (<strong>0,0982</strong>)</td><td>107,62 (<strong>3,06</strong>)</td><td>$\phi = 1$ ($D/\text{gl} = 11{,}74$)</td><td>594,80</td></tr>
-              <tr><td>Quasi-Binomial</td><td>1,4217 (0,3603)</td><td>107,62 (11,24)</td><td>$\hat{\phi} = 13{,}48$</td><td>NA</td></tr>
-              <tr><td>Beta-Binomial (<code>gamlss</code>)</td><td>1,0854 (0,2904)</td><td>92,49 (10,61)</td><td>$\hat{\sigma} = 0{,}130$</td><td>298,71</td></tr>
-              <tr><td><strong>Logístico-Normal (OLRE)</strong></td><td>1,1405 (0,3524)</td><td>110,58 (10,69)</td><td>$\hat{\sigma}_u = 1{,}041$</td><td><strong>297,23</strong></td></tr>
+              <tr><td>Binomial padrão</td><td>$1{,}4217$ (<strong>0,0982</strong>)</td><td>$107{,}62$ (<strong>3,06</strong>)</td><td>$\phi = 1$ ($D/\text{gl} = 11{,}74$)</td><td>594,80</td></tr>
+              <tr><td>Quasi-Binomial</td><td>$1{,}4217$ ($0{,}3603$)</td><td>$107{,}62$ ($11{,}24$)</td><td>$\hat{\phi} = 13{,}48$</td><td>NA</td></tr>
+              <tr><td>Beta-Binomial (<code>gamlss</code>)</td><td>$1{,}0854$ ($0{,}2904$)</td><td>$92{,}49$ ($10{,}61$)</td><td>$\hat{\sigma} = 0{,}130$</td><td>298,71</td></tr>
+              <tr><td><strong>Logístico-Normal (OLRE)</strong></td><td><strong>$1{,}1405$ ($0{,}3524$)</strong></td><td><strong>$110{,}58$ ($10{,}69$)</strong></td><td><strong>$\hat{\sigma}_u = 1{,}041$</strong></td><td><strong>297,23</strong></td></tr>
             </tbody>
           </table>
+          <div class="callout good">
+            <strong>Conclusão:</strong> O Binomial padrão subestima os EPs em quase $4\times$ ($D = 434{,}25$ em $37$ g.l.; Escore $= 3{,}15$, $p = 0{,}0008$). Beta-Binomial e Logístico-Normal derrubam o AIC em ~300 pontos; escolhe-se o <strong>Logístico-Normal</strong> (menor AIC = $297{,}23$).
+          </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>Se a causa for omissão de covariáveis, a primeira opção é incluir preditores/interações!</span>
-        <span>Slide 3 de 6</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Superdispersão · Exemplo Rotifers</span><span>8 / 14</span></div>
+      </section>
 
-    <!-- SLIDE 4 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>4. Modelos para Contagens Superdispersas &amp; Binomial Negativa</h1>
-        <span class="slide-tag">Superdispersão · 4/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-12">
-          <table class="tbl">
+      <!-- SLIDE 9: TABELA GUIA CONTAGENS -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">08 · Superdispersão em Dados de Contagem (Aula 23, Slide 8)</div>
+          <h1 class="s-title">Tabela Guia Definitiva para Escolha do Modelo em Contagens</h1>
+        </div>
+        <div class="s-body">
+          <table class="clean">
             <thead>
-              <tr><th>Situação nos Dados (Aula 23, Slide 8)</th><th>Modelo Recomendado</th></tr>
+              <tr><th>Situação / Característica nos Dados</th><th>Modelo Recomendado</th><th>Função / Pacote no R</th></tr>
             </thead>
             <tbody>
-              <tr><td>Superdispersão leve</td><td><strong>Quasi-Poisson</strong></td></tr>
-              <tr><td>Heterogeneidade entre unidades</td><td><strong>Binomial Negativa (NB2)</strong></td></tr>
-              <tr><td>Excesso de zeros</td><td><strong>ZIP</strong> (Zero-Inflated Poisson)</td></tr>
-              <tr><td>Superdispersão + excesso de zeros</td><td><strong>ZINB</strong></td></tr>
-              <tr><td>Estrutura hierárquica / clusters</td><td><strong>Poisson GLMM</strong> (Poisson-Normal)</td></tr>
-              <tr><td>Superdispersão muito forte</td><td><strong>Poisson-Lognormal / PIG</strong></td></tr>
-              <tr><td>Subdispersão ($\text{Var} < \text{Média}$)</td><td><strong>COM-Poisson</strong></td></tr>
-              <tr><td>Processos distintos p/ $y=0$ e $y>0$</td><td><strong>Hurdle</strong></td></tr>
+              <tr><td>Equidispersão ($\text{Var} \approx \text{Média}$)</td><td><strong>Poisson</strong></td><td><code>glm(..., family = poisson)</code></td></tr>
+              <tr><td>Superdispersão leve</td><td><strong>Quasi-Poisson</strong></td><td><code>glm(..., family = quasipoisson)</code></td></tr>
+              <tr><td>Heterogeneidade entre unidades</td><td><strong>Binomial Negativa (NB2)</strong></td><td><code>MASS::glm.nb(...)</code></td></tr>
+              <tr><td>Excesso de zeros (<em>Zero-Inflation</em>)</td><td><strong>ZIP</strong></td><td><code>pscl::zeroinfl(..., dist="poisson")</code></td></tr>
+              <tr><td>Superdispersão + excesso de zeros</td><td><strong>ZINB</strong></td><td><code>pscl::zeroinfl(..., dist="negbin")</code></td></tr>
+              <tr><td>Estrutura hierárquica / clusters</td><td><strong>Poisson GLMM</strong> (Poisson-Normal)</td><td><code>lme4::glmer(..., family = poisson)</code></td></tr>
+              <tr><td>Superdispersão muito forte</td><td><strong>Poisson-Lognormal / PIG</strong></td><td><code>gamlss</code> / GLMM</td></tr>
+              <tr><td>Subdispersão ($\text{Var} < \text{Média}$)</td><td><strong>COM-Poisson</strong></td><td><code>COMPoissonReg</code> / <code>glmmTMB</code></td></tr>
+              <tr><td>Processos distintos para $y=0$ e $y>0$</td><td><strong>Hurdle</strong></td><td><code>pscl::hurdle(...)</code></td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="s-foot"><span>Nota da Rose (Slide 46): superdispersão e excesso de zeros às vezes produzem ajustes semelhantes; métodos Bayesianos também são usados.</span><span>9 / 14</span></div>
+      </section>
 
-          <div class="card teal">
-            <h2>Binomial Negativa (Mistura Poisson-Gama)</h2>
-            <div class="formula">$$Y\mid Z \sim \text{Pois}(Z), \quad Z \sim \text{Gama}(\mu, \phi) \implies E(Y)=\mu, \quad V(Y) = \mu + \frac{\mu^2}{\phi}$$</div>
-            <ul class="bullets">
-              <li><strong>Ligação na prática:</strong> $\log(\mu) = X\beta \rightarrow$ <strong>mesma interpretação multiplicativa $\exp(\hat{\beta})$ da Poisson!</strong></li>
-              <li><strong>Células T4 (Lindsey, 1997 — Slide 26):</strong><br/>Poisson: $\chi^2/\text{gl} = \mathbf{296{,}94}$, $\text{EP}(\hat{\beta}) = \mathbf{0{,}0125}$.<br/>BN: $\chi^2/\text{gl} = \mathbf{1{,}06}$, $\text{EP}(\hat{\beta}) = \mathbf{0{,}1929}$ ($15\times$ maior!).<br/>$\exp(0{,}4572) = \mathbf{1{,}58}$ ($+58\%$ células T4 em Hodgkin).</li>
-              <li><strong>Suécia 1961 vs 1962 (Slide 37):</strong> Poisson $\text{AIC} = 656{,}94$ ($D=235{,}2, p<0{,}0001$) $\rightarrow$ BN $\text{AIC} = \mathbf{595{,}37}$ ($D=86{,}7, p=0{,}40$; $\exp(-0{,}37)=0{,}69 \Rightarrow -31\%$).</li>
-            </ul>
+      <!-- SLIDE 10: BINOMIAL NEGATIVA -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">09 · Mistura Poisson-Gama (Aula 23, Slides 11–21 e 44)</div>
+          <h1 class="s-title">Modelo Binomial Negativa e a Pegadinha do <code>Theta</code></h1>
+        </div>
+        <div class="s-body">
+          <div class="math-hero">
+            $$Y \mid Z \sim \text{Pois}(Z), \quad Z \sim \text{Gama}(\mu, \phi) \quad \Longrightarrow \quad E(Y) = \mu, \quad V(Y) = \mu + \frac{\mu^2}{\phi} = \mu + \alpha\mu^2$$
+          </div>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Propriedades Fundamentais</div>
+              <ul class="list">
+                <li><strong>Variância geral:</strong> $\text{Var}(Y) = \mu(1 + \phi\mu^\delta)$ $\rightarrow \phi=0$ (Poisson), $\delta=0$ (NB1/Quasi), $\delta=1$ (<strong>NB2 quadrática</strong>).</li>
+                <li><strong>Quando $\phi \to \infty$ ($\alpha \to 0$):</strong> recupera a <strong>Poisson</strong>!</li>
+                <li><strong>Ligação na prática:</strong> $\log(\mu_i) = x_i^T\beta \Rightarrow$ <strong>mesma interpretação multiplicativa $\exp(\hat{\beta}_j)$ da Poisson!</strong></li>
+                <li>Estimação via <strong>Escore de Fisher</strong> (equação de $\phi$ usa função digama $\Psi$).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="callout bad">
+                <strong>PEGADINHA DO R (<code>MASS::glm.nb</code> — Slide 44):</strong><br/>
+                <em>"O parâmetro <strong>Theta</strong> é igual ao <strong>inverso do parâmetro de dispersão ($\alpha$)</strong>. Verifique que $15{,}40 = 1 / 0{,}0649524$."</em><br/><br/>
+                $$\text{Var}(Y) = \mu + \frac{\mu^2}{\text{Theta}}$$
+                <strong>Quanto MAIOR <code>Theta</code></strong>, menos superdispersão (mais perto da Poisson). <strong>Quanto MENOR <code>Theta</code></strong>, mais superdispersão!
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>Função de variância geral em contagens: $\text{Var}(Y) = \mu(1 + \phi\mu^\delta) \rightarrow \phi=0$ Poisson; $\delta=0$ NB1/Quasi; $\delta=1$ NB2.</span>
-        <span>Slide 4 de 6</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Superdispersão · Binomial Negativa</span><span>10 / 14</span></div>
+      </section>
 
-    <!-- SLIDE 5 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>5. Gráficos de Superdispersão (Envelopes &amp; Worm Plot)</h1>
-        <span class="slide-tag">Superdispersão · 5/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="svg-box">
-            <svg viewBox="0 0 420 220" aria-label="Envelope Poisson vs Binomial Negativa">
-              <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
-              <text x="108" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#9b2226">Poisson (Superdispersão)</text>
-              <rect x="20" y="24" width="176" height="162" fill="#fdf2f2" stroke="#ecc6c7"/>
-              <path d="M 32 146 L 184 64" stroke="#94a3b8" stroke-width="1"/>
-              <path d="M 32 164 L 184 82" stroke="#94a3b8" stroke-width="1"/>
-              <circle cx="36" cy="180" r="2.7" fill="#9b2226"/><circle cx="52" cy="168" r="2.7" fill="#9b2226"/>
-              <circle cx="76" cy="140" r="2.5" fill="#334155"/><circle cx="106" cy="108" r="2.5" fill="#334155"/>
-              <circle cx="136" cy="78" r="2.5" fill="#334155"/><circle cx="162" cy="52" r="2.7" fill="#9b2226"/>
-              <circle cx="180" cy="34" r="2.7" fill="#9b2226"/>
-              <text x="108" y="203" font-size="9" text-anchor="middle" fill="#9b2226">Pontos escapam nas caudas (inclinação &gt; bandas)</text>
-
-              <text x="314" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1d6f5c">Binomial Negativa (Corrigido)</text>
-              <rect x="226" y="24" width="176" height="162" fill="#edf7f4" stroke="#bfe0d6"/>
-              <path d="M 238 156 L 390 44" stroke="#94a3b8" stroke-width="1"/>
-              <path d="M 238 176 L 390 66" stroke="#94a3b8" stroke-width="1"/>
-              <circle cx="246" cy="166" r="2.6" fill="#1d6f5c"/><circle cx="272" cy="146" r="2.6" fill="#1d6f5c"/>
-              <circle cx="298" cy="124" r="2.6" fill="#1d6f5c"/><circle cx="326" cy="102" r="2.6" fill="#1d6f5c"/>
-              <circle cx="354" cy="80" r="2.6" fill="#1d6f5c"/><circle cx="380" cy="58" r="2.6" fill="#1d6f5c"/>
-              <text x="314" y="203" font-size="9" text-anchor="middle" fill="#1d6f5c">Todos os pontos dentro das bandas</text>
-            </svg>
-            <div class="svg-cap"><strong>Envelopes (Aula 23 Slide 39 / Lista 7 Q4):</strong> A assinatura visual clássica da superdispersão e sua correção via BN.</div>
-          </div>
-
-          <div class="svg-box">
-            <svg viewBox="0 0 420 220" aria-label="Worm Plot gamlss">
-              <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
-              <text x="210" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">Worm Plot — wp(fit_bb) (Beta-Binomial / GAMLSS)</text>
-              <rect x="44" y="26" width="346" height="156" fill="#fafbfd" stroke="#94a3b8"/>
-              <line x1="44" y1="104" x2="390" y2="104" stroke="#64748b" stroke-width="1.2"/>
-              <line x1="217" y1="26" x2="217" y2="182" stroke="#cbd5e1" stroke-dasharray="3,3"/>
-              <path d="M 60 56 Q 217 82 374 56" fill="none" stroke="#1e3a5f" stroke-dasharray="4,3" stroke-width="1.2"/>
-              <path d="M 60 152 Q 217 126 374 152" fill="none" stroke="#1e3a5f" stroke-dasharray="4,3" stroke-width="1.2"/>
-              <circle cx="84" cy="100" r="2.8" fill="#1d6f5c"/><circle cx="118" cy="108" r="2.8" fill="#1d6f5c"/>
-              <circle cx="152" cy="102" r="2.8" fill="#1d6f5c"/><circle cx="186" cy="99" r="2.8" fill="#1d6f5c"/>
-              <circle cx="217" cy="105" r="2.8" fill="#1d6f5c"/><circle cx="250" cy="101" r="2.8" fill="#1d6f5c"/>
-              <circle cx="284" cy="107" r="2.8" fill="#1d6f5c"/><circle cx="318" cy="100" r="2.8" fill="#1d6f5c"/>
-              <circle cx="352" cy="105" r="2.8" fill="#1d6f5c"/>
-              <text x="217" y="202" font-size="9.5" text-anchor="middle" fill="#475569">Quantis teóricos N(0,1) — Resíduos quantil aleatorizados</text>
-            </svg>
-            <div class="svg-cap"><strong>Worm Plot (<code>wp</code>):</strong> Pontos alinhados no eixo 0 e dentro das curvas elípticas confirmam ajuste adequado da Beta-Binomial.</div>
+      <!-- SLIDE 11: CASOS T4 E SUÉCIA -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">10 · Exemplos Clássicos dos Slides (Aula 23, Slides 24–40)</div>
+          <h1 class="s-title">Células T4 (Hodgkin) e Acidentes na Suécia (1961 vs. 1962)</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Células T4 (Lindsey, 1997 — Slide 26)</div>
+              <table class="clean">
+                <thead>
+                  <tr><th>Modelo</th><th>$\chi^2/\text{gl}$</th><th>$\hat{\beta}$ (EP)</th><th>Wald</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Poisson</td><td><strong>296,94</strong></td><td>$0{,}4572$ (<strong>0,0125</strong>)</td><td>1333,9</td></tr>
+                  <tr><td><strong>BN</strong></td><td><strong>1,06</strong></td><td>$0{,}4572$ (<strong>0,1929</strong>)</td><td>5,62</td></tr>
+                </tbody>
+              </table>
+              <p style="font-size:0.9rem; color:var(--ink-2); margin-top:10px;">
+                A Poisson subestimou o EP em <strong>15 vezes</strong>! Interpretação: $\exp(0{,}4572) = \mathbf{1{,}58}$ (+58% células T4 em Hodgkin).
+              </p>
+            </div>
+            <div>
+              <div class="sec-h good">Acidentes na Suécia (1961 vs 1962 — Slide 37)</div>
+              <table class="clean">
+                <thead>
+                  <tr><th>Modelo</th><th>Desvio ($p$)</th><th>EP ($\hat{\beta}_1$)</th><th>AIC</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Poisson</td><td>$235{,}17$ ($<0{,}0001$)</td><td>$0{,}05$</td><td>656,94</td></tr>
+                  <tr><td><strong>BN ($\hat{\phi}=12{,}61$)</strong></td><td><strong>$86{,}66$ ($0{,}3996$)</strong></td><td><strong>$0{,}08$</strong></td><td><strong>595,37</strong></td></tr>
+                </tbody>
+              </table>
+              <p style="font-size:0.9rem; color:var(--ink-2); margin-top:10px;">
+                $\hat{\beta}_1 = -0{,}37 \Rightarrow \exp(-0{,}37) = \mathbf{0{,}69}$ (redução de ~31% nos acidentes com limite de velocidade; $\Delta\text{AIC} = 61{,}6$).
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>MATD50 · Diagnóstico Visual de Superdispersão</span>
-        <span>Slide 5 de 6</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Superdispersão · Poisson vs. Binomial Negativa</span><span>11 / 14</span></div>
+      </section>
 
-    <!-- SLIDE 6 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>6. Passo a Passo da Análise Completa (Superdispersão)</h1>
-        <span class="slide-tag">Superdispersão · 6/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="steps">
-          <div class="step">
-            <span class="num">Passo 1</span>
-            <h3>Ajustar Nominal ($\phi=1$)</h3>
-            Ajustar Binomial ($n_i>1$) ou Poisson e calcular $D/\text{gl}$ e $\chi_P^2/\text{gl}$. Conferir p-valor $\chi^2$ e envelope <code>hnp</code>.
-          </div>
-          <div class="step">
-            <span class="num">Passo 2</span>
-            <h3>Etapa 0 (Auditoria)</h3>
-            Antes de trocar de família: checar <strong>variáveis omitidas, interações, função de ligação, offset e outliers</strong>!
-          </div>
-          <div class="step">
-            <span class="num">Passo 3</span>
-            <h3>Teste Formal</h3>
-            Binomial: <strong>Pearson / Dean / Escore</strong>. Contagem: <strong><code>AER::dispersiontest()</code></strong>. Confirmar se $\phi > 1$ é significativo.
-          </div>
-          <div class="step">
-            <span class="num">Passo 4</span>
-            <h3>Escolher Estratégia</h3>
-            <strong>Binomial:</strong> Quasi-Bin, Beta-Binomial (<code>gamlss</code>) ou GLMM (<code>glmer</code>).<br/><strong>Contagem:</strong> Quasi-Pois, Binomial Negativa (<code>glm.nb</code>), ZIP/ZINB ou Hurdle.
-          </div>
-          <div class="step">
-            <span class="num">Passo 5</span>
-            <h3>Comparar &amp; Revalidar</h3>
-            Comparar <strong>AIC/BIC</strong> (apenas modelos com verossimilhança plena — Quasi dá <code>NA</code>!), rechecar $D/\text{gl}$, <code>hnp</code> ou <code>wp()</code>.
-          </div>
-          <div class="step">
-            <span class="num">Passo 6</span>
-            <h3>Interpretar Corretamente</h3>
-            RM/IRR em BN e Quasi-Poisson; OR marginal em Quasi/Beta-Binomial; OR <strong>condicional (subject-specific)</strong> no GLMM.
+      <!-- SLIDE 12: SAÍDA STORE.DTA E ROLOS -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">11 · Leitura de Saída no R (Aula 23 Slides 43–45 + Lista 7 Q4)</div>
+          <h1 class="s-title">Comparando <code>glm(..., poisson)</code> e <code>MASS::glm.nb()</code></h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2-wide">
+            <pre class="code"># Loja (store.dta): mean = 11.2, var = 44.09 (~4x)
+m1 &lt;- glm.nb(Nclientes ~ Dist1, data = dados)
+
+Coefficients:
+            Estimate Std. Error z value Pr(&gt;|z|)
+(Intercept)  1.47053    0.09449   15.56   &lt;2e-16 ***
+Dist1        0.27921    0.02516   11.10   &lt;2e-16 ***
+
+Residual deviance: 124.72 on 108 df  (Poisson: 201.90)
+AIC: 632.22                          (Poisson: 649.93)
+Theta: 15.40  (Std. Err.: 5.21)   -&gt; alpha = 0.065</pre>
+            <div>
+              <div class="sec-h good">Por que Escolher BN na Lista 7 Q4 (Rolos)?</div>
+              <ul class="list">
+                <li><strong>Poisson:</strong> $D/\text{gl} = 2{,}06$ ($p = 0{,}0006$), <code>dispersiontest</code> $p = 0{,}027$, <code>hnp</code> fora das bandas, $\text{AIC} = 189{,}06$.</li>
+                <li><strong>Quasi-Poisson:</strong> corrige EPs ($\hat{\phi} = 2{,}12$), mas <strong>sem AIC</strong> e sem distribuição completa.</li>
+                <li><strong>Binomial Negativa (ESCOLHIDA):</strong> $D = 31{,}31$ em $30$ g.l. ($p = 0{,}40$), <strong>todos os pontos no <code>hnp</code></strong>, menor AIC ($180{,}55$), $\text{RM}_{+100\text{m}} = 1{,}207$ ($+20{,}7\%$).</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>Fim do Deck 04 — Volte ao Portal P3 para o Resumo em 1 Folha e Quiz Pré-Prova!</span>
-        <span>Slide 6 de 6</span>
-      </div>
-    </section>
-  </main>
+        <div class="s-foot"><span>Superdispersão · Saídas do R</span><span>12 / 14</span></div>
+      </section>
 
-  <script>
-    (function(){
-      if(localStorage.getItem('matd50_theme')==='dark') document.body.classList.add('dark-soft');
-      const slides = Array.from(document.querySelectorAll('.slide'));
-      let idx = 0, present = false;
-      const counter = document.getElementById('counter');
-      const btnMode = document.getElementById('btnMode');
-      function render(){
-        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-        counter.textContent = present ? `${idx + 1} / ${slides.length}` : `Todos (${slides.length})`;
-        btnMode.textContent = present ? 'Ver Todos' : 'Modo Apresentação';
-      }
-      document.getElementById('btnPrev').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx - 1 + slides.length) % slides.length; render(); };
-      document.getElementById('btnNext').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx + 1) % slides.length; render(); };
-      btnMode.onclick = () => { present = !present; document.body.classList.toggle('present-mode', present); render(); };
-      document.addEventListener('keydown', e => {
-        if(!present) return;
-        if(e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); idx = Math.min(slides.length - 1, idx + 1); render(); }
-        if(e.key === 'ArrowLeft') { e.preventDefault(); idx = Math.max(0, idx - 1); render(); }
-        if(e.key === 'Escape') { present = false; document.body.classList.remove('present-mode'); render(); }
-      });
-      render();
-    })();
-  </script>
+      <!-- SLIDE 13: GRÁFICOS SVG ENVELOPE E WORM PLOT -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">12 · Diagnóstico Visual</div>
+          <h1 class="s-title">Envelopes Simulados (Poisson vs. BN) &amp; Worm Plot (<code>wp</code>)</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div class="fig">
+              <svg viewBox="0 0 430 230" aria-label="Envelope Poisson vs BN">
+                <rect x="0" y="0" width="430" height="230" fill="#ffffff"/>
+                <text x="108" y="18" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9b1c1c">Poisson (Superdispersão)</text>
+                <rect x="16" y="28" width="184" height="168" fill="#fef2f2" stroke="#ecc6c7" rx="5"/>
+                <path d="M 30 154 L 186 70" stroke="#94a3b8" stroke-width="1.1"/>
+                <path d="M 30 172 L 186 88" stroke="#94a3b8" stroke-width="1.1"/>
+                <circle cx="34" cy="186" r="3" fill="#9b1c1c"/><circle cx="52" cy="172" r="3" fill="#9b1c1c"/>
+                <circle cx="80" cy="142" r="2.7" fill="#334155"/><circle cx="110" cy="112" r="2.7" fill="#334155"/>
+                <circle cx="140" cy="82" r="2.7" fill="#334155"/><circle cx="166" cy="54" r="3" fill="#9b1c1c"/>
+                <circle cx="184" cy="36" r="3" fill="#9b1c1c"/>
+                <text x="108" y="214" font-size="10" text-anchor="middle" fill="#9b1c1c">Escapa nas duas caudas</text>
+
+                <text x="322" y="18" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f6b52">Binomial Negativa</text>
+                <rect x="230" y="28" width="184" height="168" fill="#eff8f5" stroke="#bfe0d6" rx="5"/>
+                <path d="M 244 164 L 400 50" stroke="#94a3b8" stroke-width="1.1"/>
+                <path d="M 244 184 L 400 70" stroke="#94a3b8" stroke-width="1.1"/>
+                <circle cx="254" cy="174" r="2.8" fill="#0f6b52"/><circle cx="282" cy="152" r="2.8" fill="#0f6b52"/>
+                <circle cx="310" cy="128" r="2.8" fill="#0f6b52"/><circle cx="338" cy="106" r="2.8" fill="#0f6b52"/>
+                <circle cx="366" cy="84" r="2.8" fill="#0f6b52"/><circle cx="392" cy="64" r="2.8" fill="#0f6b52"/>
+                <text x="322" y="214" font-size="10" text-anchor="middle" fill="#0f6b52">Totalmente acomodado</text>
+              </svg>
+              <div class="fig-cap"><strong>Envelopes (Suécia / Rolos):</strong> Na superdispersão, os pontos são mais íngremes que as bandas; na BN, entram todos.</div>
+            </div>
+
+            <div class="fig">
+              <svg viewBox="0 0 430 230" aria-label="Worm Plot gamlss">
+                <rect x="0" y="0" width="430" height="230" fill="#ffffff"/>
+                <text x="215" y="18" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f2d52">Worm Plot — wp(fit_bb) (Beta-Binomial)</text>
+                <rect x="36" y="28" width="360" height="168" fill="#f8fafc" stroke="#cbd5e1" rx="5"/>
+                <line x1="36" y1="112" x2="396" y2="112" stroke="#64748b" stroke-width="1.2"/>
+                <line x1="216" y1="28" x2="216" y2="196" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+                <path d="M 54 62 Q 216 90 378 62" fill="none" stroke="#0f2d52" stroke-dasharray="5,4" stroke-width="1.3"/>
+                <path d="M 54 162 Q 216 134 378 162" fill="none" stroke="#0f2d52" stroke-dasharray="5,4" stroke-width="1.3"/>
+                <circle cx="80" cy="108" r="3" fill="#0f6b52"/><circle cx="116" cy="116" r="3" fill="#0f6b52"/>
+                <circle cx="152" cy="110" r="3" fill="#0f6b52"/><circle cx="184" cy="107" r="3" fill="#0f6b52"/>
+                <circle cx="216" cy="113" r="3" fill="#0f6b52"/><circle cx="252" cy="109" r="3" fill="#0f6b52"/>
+                <circle cx="288" cy="115" r="3" fill="#0f6b52"/><circle cx="324" cy="108" r="3" fill="#0f6b52"/>
+                <circle cx="358" cy="113" r="3" fill="#0f6b52"/>
+                <text x="216" y="214" font-size="10" text-anchor="middle" fill="#475569">Resíduos quantil aleatorizados dentro das curvas elípticas</text>
+              </svg>
+              <div class="fig-cap"><strong>Worm Plot (<code>wp</code>):</strong> Pontos próximos de 0 e dentro das bandas elípticas validam a Beta-Binomial.</div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Superdispersão · Diagnóstico Gráfico</span><span>13 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 14: PASSO A PASSO -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">13 · Roteiro Completo</div>
+          <h1 class="s-title">Passo a Passo para Diagnosticar e Controlar Superdispersão</h1>
+        </div>
+        <div class="s-body">
+          <div class="flow">
+            <div class="flow-item">
+              <div class="flow-num">Passo 1</div>
+              <h3>Ajustar Nominal ($\phi=1$)</h3>
+              <p>Ajustar Binomial ($n_i>1$) ou Poisson e calcular $D/\text{gl}$ e $\chi_P^2/\text{gl}$. Inspecionar envelope <code>hnp</code>.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 2</div>
+              <h3>Etapa 0 (Auditoria)</h3>
+              <p>Checar <strong>variáveis omitidas, interações, ligação, offset e outliers</strong> antes de assumir superdispersão genuína.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 3</div>
+              <h3>Teste Formal</h3>
+              <p>Binomial: <strong>Pearson / Dean / Escore</strong>. Contagem: <code>AER::dispersiontest()</code>.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 4</div>
+              <h3>Escolher Família</h3>
+              <p>Binomial: Quasi, <strong>Beta-Binomial</strong> ou <strong>GLMM</strong>. Contagem: Quasi, <strong>BN</strong>, ZIP/ZINB ou Hurdle.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 5</div>
+              <h3>Comparar &amp; Revalidar</h3>
+              <p>Comparar AIC/BIC (Quasi dá <code>NA</code>!), rechecar $D/\text{gl}$, <code>hnp</code> ou <code>wp()</code>.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 6</div>
+              <h3>Interpretar Corretamente</h3>
+              <p>RM/IRR (BN/Quasi-Pois); OR marginal (Quasi/Beta-Bin); OR <strong>condicional</strong> (GLMM).</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Fim do Bloco 04 — Volte ao Portal P3 para o Resumo 1 Folha e Quiz Manual (25 questões)!</span><span>14 / 14</span></div>
+      </section>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <script src="slides.js"></script>
 </body>
 </html>

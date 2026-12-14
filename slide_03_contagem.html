@@ -3,376 +3,526 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slide 03 — Contagem, Taxas (Offset) e Log-Linear | MATD50 MLG</title>
-  <link rel="stylesheet" href="shared.css" />
+  <title>Aula 03 — Contagem, Taxas (Offset) e Log-Linear | MATD50 MLG</title>
+  <link rel="stylesheet" href="slides.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="initSlideMath()"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <a class="back-link" href="index.html">← Portal P3</a>
-      <span class="deck-title">03 · Dados de Contagem: Poisson, Taxas (Offset) e Log-Linear (Aulas 20–21 + Listas 6–7)</span>
+  <nav class="deck-nav">
+    <div class="nav-left">
+      <a class="nav-back" href="index.html">← Portal P3</a>
+      <span class="nav-title">03 · Contagem: Poisson, Taxas (Offset) e Log-Linear</span>
     </div>
-    <div class="topbar-controls">
-      <button class="btn" id="btnPrev">← Anterior</button>
-      <span class="counter" id="counter">Todos (6)</span>
-      <button class="btn" id="btnNext">Próximo →</button>
-      <button class="btn btn-primary" id="btnMode">Modo Apresentação</button>
-      <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+    <div class="nav-right">
+      <button class="nav-btn" id="btnPrev">← Anterior</button>
+      <span class="nav-counter" id="navCounter">1 / 14</span>
+      <button class="nav-btn" id="btnNext">Próximo →</button>
+      <button class="nav-btn" id="btnOverview">Ver Todos</button>
+      <button class="nav-btn" onclick="window.print()">PDF</button>
     </div>
-  </header>
+  </nav>
 
-  <main class="deck" id="deck">
-    <!-- SLIDE 1 -->
-    <section class="slide active">
-      <div class="slide-header">
-        <h1>1. Conceitos, Distribuição de Poisson e os 3 Cenários</h1>
-        <span class="slide-tag">Contagem · 1/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card navy">
-            <h2>Natureza dos Dados de Contagem (Palavras da Rose)</h2>
-            <div class="quote">
-              "Contagens: <strong>intrinsecamente heterocedásticas, assimétricas positivas e uma variância que aumenta com a média da distribuição</strong>."
-              <span class="src">Profa. Rose — Aula 20 (Slide 3)</span>
+  <div class="stage-wrap">
+    <div class="slide-frame">
+
+      <!-- SLIDE 1: CAPA -->
+      <section class="slide cover active">
+        <div class="s-kicker">MATD50 · Modelos Lineares Generalizados · Bloco 03</div>
+        <h1 class="s-title">Dados de Contagem, Taxas e Modelos Log-Lineares</h1>
+        <p class="s-sub">Regressão de Poisson, efeitos multiplicativos, bondade de ajuste, resíduos recomendados, termo <em>offset</em> e IRR com interação, e tabelas de contingência via modelos log-lineares.</p>
+        <div class="cover-meta">
+          <span><strong>Referência:</strong> Aulas 20 e 21 (Profa. Rosemeire L. Fiaccone — UFBA)</span>
+          <span><strong>Listas:</strong> Lista 6 (Q4) · Lista 7 (Q2, Q3 e Q4)</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: NATUREZA DAS CONTAGENS -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">01 · Natureza dos Dados</div>
+          <h1 class="s-title">Características das Contagens &amp; Os 3 Cenários</h1>
+        </div>
+        <div class="s-body">
+          <div class="rose-quote">
+            "Contagens: <strong>intrinsecamente heterocedásticas, assimétricas positivas e uma variância que aumenta com a média da distribuição</strong>."
+            <span class="who">Profa. Rose — Aula 20 (Slide 3)</span>
+          </div>
+          <table class="clean">
+            <thead>
+              <tr><th>Cenário</th><th>Quando Usar</th><th>Fórmula no R</th><th>O que $\exp(\hat{\beta})$ mede</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Regressão de Poisson</strong></td>
+                <td>Exposição fixa/igual (ex.: quedas em 6 meses, clientes por área).</td>
+                <td><code>glm(y ~ x1 + x2, family = poisson)</code></td>
+                <td><strong>Razão de Médias (RM)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>2. Taxas (Offset)</strong></td>
+                <td>Exposição $t_i$ variável (pessoa-tempo, população <code>Pop</code>, horas).</td>
+                <td><code>glm(y ~ x1 + offset(log(t)), family = poisson)</code></td>
+                <td><strong>Razão de Taxas (IRR)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>3. Modelo Log-Linear</strong></td>
+                <td>Tabela de contingência $I \times J$ (<strong>não distingue resposta de explicativa</strong>).</td>
+                <td><code>y ~ A + B</code> vs <code>y ~ A * B</code></td>
+                <td>Razão de freq. ou <strong>OR</strong> (interação)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="s-foot"><span>Contagem · Panorama Geral</span><span>2 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 3: POISSON NA FAMÍLIA EXPONENCIAL -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">02 · Estrutura do MLG de Poisson</div>
+          <h1 class="s-title">Família Exponencial, Ligação Log e Pesos IWLS</h1>
+        </div>
+        <div class="s-body">
+          <div class="math-hero">
+            $$f(y; \mu) = \frac{e^{-\mu}\mu^y}{y!} = \exp\big\{ y\ln\mu - \mu - \ln(y!) \big\}, \qquad E(Y) = \text{Var}(Y) = \mu$$
+          </div>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Parâmetros da Família Exponencial</div>
+              <ul class="list">
+                <li><strong>Parâmetro canônico:</strong> $\theta = \ln\mu$ &nbsp;|&nbsp; Cumulante: $b(\theta) = e^\theta = \mu$.</li>
+                <li><strong>Equidispersão:</strong> $V(\mu) = \mu$ e $\phi = 1$ (conhecido).</li>
+                <li><strong>Ligação canônica (Log):</strong> $\ln(\mu_i) = x_i^T\beta \iff \mu_i = \exp(x_i^T\beta) > 0$.</li>
+              </ul>
             </div>
-            <ul class="bullets" style="margin-top:7px;">
-              <li><strong>Poisson na Família Exponencial:</strong> $f(y; \mu) = \exp\{ y\ln\mu - \mu - \ln(y!) \}$.</li>
-              <li><strong>Equidispersão:</strong> $E(Y) = \text{Var}(Y) = \mu \Rightarrow V(\mu) = \mu$ e $\phi = 1$.</li>
-              <li><strong>Ligação Canônica (Log):</strong> $\ln(\mu_i) = x_i^T\beta \iff \mu_i = \exp(x_i^T\beta) > 0$.</li>
-              <li><strong>Pesos IWLS (Slide 16):</strong> $\omega_i = \mu_i$ (log), $\omega_i = 4$ (raiz quadrada), $\omega_i = \mu_i^{-1}$ (identidade).</li>
-            </ul>
-          </div>
-
-          <div class="card teal">
-            <h2>Por que NÃO usar Regressão Normal ($Y$ ou $\sqrt{Y}$)?</h2>
-            <ul class="bullets">
-              <li>Viola normalidade e homocedasticidade (erros assimétricos; variância cresce com $\mu$).</li>
-              <li>Pode predizer contagens negativas (sem sentido físico).</li>
-              <li><strong>Exemplo Bactérias a 300°F (Aula 20, Slides 39–45):</strong> nos 4 modelos normais (linear/quadrático em $Y$ e $\sqrt{Y}$), o envelope viola suposições e marca a <strong>obs. #1 como aberrante</strong>. No MLG Poisson (Desvio $= 8{,}42$; $10$ g.l.), <strong>a obs. #1 fica acomodada dentro do envelope</strong>!</li>
-            </ul>
+            <div>
+              <div class="sec-h">Estimação &amp; Pesos IWLS (Aula 20, Slide 16)</div>
+              <ul class="list">
+                <li><strong>Equações escore (log):</strong> $\sum_{i=1}^n (y_i - \mu_i)x_{ij} = 0$.</li>
+                <li>Com intercepto no modelo: $\sum_{i=1}^n y_i = \sum_{i=1}^n \hat{\mu}_i$.</li>
+                <li><strong>Pesos IWLS:</strong> $\omega_i = \mu_i$ (log), $\omega_i = 4$ (raiz quadrada), $\omega_i = \mu_i^{-1}$ (identidade).</li>
+              </ul>
+            </div>
           </div>
         </div>
+        <div class="s-foot"><span>Contagem · Estrutura Matemática</span><span>3 / 14</span></div>
+      </section>
 
-        <table class="tbl">
-          <thead>
-            <tr><th>Cenário</th><th>Quando Usar</th><th>Modelo no R</th><th>O que $\exp(\hat{\beta})$ mede</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. Regressão de Poisson</strong></td>
-              <td>Exposição fixa/igual para todos (ex.: quedas em 6 meses, clientes por área).</td>
-              <td><code>glm(y ~ x1 + x2, family = poisson)</code></td>
-              <td><strong>Razão de Médias (RM)</strong></td>
-            </tr>
-            <tr>
-              <td><strong>2. Taxas com Offset</strong></td>
-              <td>Exposição $t_i$ varia (pessoa-tempo, população sob risco <code>Pop</code>, horas).</td>
-              <td><code>glm(y ~ x1 + offset(log(t)), family = poisson)</code></td>
-              <td><strong>Razão de Taxas (IRR)</strong></td>
-            </tr>
-            <tr>
-              <td><strong>3. Modelo Log-Linear</strong></td>
-              <td>Tabela de contingência $I\times J$ (só categóricas; <strong>não distingue resposta de explicativa</strong>).</td>
-              <td><code>y ~ A + B</code> (indep.) vs <code>y ~ A * B</code> (sat.)</td>
-              <td>Razão de freq. (sem inter.) ou <strong>OR</strong> (na interação)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="slide-footer">
-        <span>MATD50 · Modelos Lineares Generalizados — Profa. Rosemeire L. Fiaccone (UFBA)</span>
-        <span>Slide 1 de 6</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 2 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>2. Fórmulas na Mão: Efeitos Multiplicativos, Bondade de Ajuste e Resíduos</h1>
-        <span class="slide-tag">Contagem · 2/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card">
-            <h2>Efeitos Multiplicativos (Ligação Log)</h2>
-            <div class="formula">$$\mu_i = \exp(\beta_0 + \beta_1 x_1 + \dots) = e^{\beta_0}\cdot(e^{\beta_1})^{x_1}\cdots$$</div>
-            <ul class="bullets">
-              <li><strong>$+1$ unidade em $x$:</strong> multiplica $\mu$ por $e^{\beta_1}$ $\rightarrow$ variação $\% = (e^{\beta_1} - 1)\times 100\%$.</li>
-              <li><strong>$+k$ unidades em $x$:</strong> multiplica $\mu$ por $e^{k\beta_1}$ (ex.: $+100\text{ m}$ nos rolos).</li>
-              <li><strong>$-1$ unidade em $x$:</strong> $\frac{\mu(x-1)}{\mu(x)} = e^{-\beta_1}$ (ex.: bactérias: $e^{0{,}23} = 1{,}259 \Rightarrow +25{,}9\%$).</li>
-              <li><strong>Dicotômica ($B=1$ vs $A=0$):</strong> $\frac{\mu_B}{\mu_A} = e^{\beta_1}$ (Razão de Médias).</li>
-            </ul>
+      <!-- SLIDE 4: INTERPRETAÇÃO MULTIPLICATIVA -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">03 · Interpretação dos Coeficientes</div>
+          <h1 class="s-title">Efeitos Multiplicativos na Escala da Média ($\mu$)</h1>
+        </div>
+        <div class="s-body">
+          <div class="math-hero">
+            $$\mu_i = \exp(\beta_0 + \beta_1 x_{i1} + \dots + \beta_p x_{ip}) = e^{\beta_0}\cdot(e^{\beta_1})^{x_{i1}}\cdots(e^{\beta_p})^{x_{ip}}$$
           </div>
-
-          <div class="card amber">
-            <h2>Bondade de Ajuste ($H_0$: modelo ajusta bem)</h2>
-            <div class="formula">$$D = 2\sum_{i=1}^n \left[y_i\ln\!\left(\frac{y_i}{\hat{\mu}_i}\right) - (y_i - \hat{\mu}_i)\right], \qquad \chi_P^2 = \sum_{i=1}^n \frac{(y_i - \hat{\mu}_i)^2}{\hat{\mu}_i}$$</div>
-            <ul class="bullets">
-              <li><strong>Simplificação (ligação log + intercepto):</strong> $\sum(y_i - \hat{\mu}_i) = 0$, logo o 2º termo da Deviance some!</li>
-              <li><strong>Distribuição sob $H_0$:</strong> $\chi^2$ com $\text{g.l.} = n - p$ (espera-se $D/\text{gl} \approx 1$).</li>
-              <li><strong>CONDIÇÃO OBRIGATÓRIA (Slide 9):</strong> $\hat{\mu}_i \ge 5$!</li>
-              <li><strong>TRV (modelos encaixados):</strong> $D_{\text{restrito}} - D_{\text{completo}} \sim \chi^2_{\Delta\text{gl}}$.</li>
-            </ul>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Fórmulas na Mão (Aula 20, Slides 19–20)</div>
+              <ul class="list">
+                <li><strong>Aumento de $1$ unidade em $x$:</strong> multiplica $\mu$ por $e^{\beta_1}$ $\rightarrow$ variação $\% = (e^{\beta_1} - 1)\times 100\%$.</li>
+                <li><strong>Aumento de $k$ unidades em $x$:</strong> multiplica $\mu$ por $e^{k\beta_1}$ (ex.: $+100\text{ m}$ nos rolos: $e^{100\beta_1}$).</li>
+                <li><strong>Redução de $1$ unidade em $x$:</strong> $\frac{\mu(x-1)}{\mu(x)} = e^{-\beta_1}$.</li>
+                <li><strong>Dicotômica ($B=1$ vs $A=0$):</strong> $\frac{\mu_B}{\mu_A} = e^{\beta_1}$ (<strong>Razão de Médias</strong>).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h good">Palavras Exatas da Rose (<code>store.dta</code>)</div>
+              <div class="rose-quote">
+                "Aumentando em 1 mil USD a renda média dos domicílios, <strong>esperamos aumento relativo no número de clientes de $\exp(-0{,}012) = 0{,}988$. Ou seja, decrescimento de 1,2%.</strong>"
+                <span class="who">Profa. Rose — Aula 20 (Slide 30)</span>
+              </div>
+              <div class="callout" style="margin-top:10px;">
+                <strong>Dist1 ($\hat{\beta} = 0{,}168$):</strong> $+1$ milha até o concorrente $\Rightarrow \exp(0{,}168) = \mathbf{1{,}183}$ (<strong>aumento de 18,3%</strong> nos clientes).
+              </div>
+            </div>
           </div>
         </div>
+        <div class="s-foot"><span>Na escala $\ln\mu$, o efeito é aditivo ($\pm\beta_j$); na escala de $\mu$, é sempre multiplicativo!</span><span>4 / 14</span></div>
+      </section>
 
-        <div class="grid-2">
-          <div class="card teal">
-            <h2>Interpretações Exatas dos Slides (<code>store.dta</code>)</h2>
-            <ul class="bullets">
-              <li><strong>Renda ($\hat{\beta} = -0{,}012$):</strong> <em>"Aumentando em 1 mil USD a renda média, esperamos aumento relativo no nº de clientes de $\exp(-0{,}012) = \mathbf{0{,}988}$. Ou seja, <strong>decrescimento de 1,2%</strong>."</em></li>
-              <li><strong>Dist1 ($\hat{\beta} = 0{,}168$):</strong> <em>"Aumentando em 1 milha a distância ao concorrente, esperamos $\exp(0{,}168) = \mathbf{1{,}183}$. Ou seja, <strong>aumento de 18,3%</strong>."</em></li>
-            </ul>
+      <!-- SLIDE 5: BONDADE DE AJUSTE -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">04 · Qualidade do Ajuste</div>
+          <h1 class="s-title">Deviance ($G^2$), Pearson ($\chi_P^2$) e a Condição $\hat{\mu}_i \ge 5$</h1>
+        </div>
+        <div class="s-body">
+          <div class="math-hero">
+            $$D(y; \hat{\mu}) = 2\sum_{i=1}^{n}\left[y_i\ln\!\left(\frac{y_i}{\hat{\mu}_i}\right) - (y_i - \hat{\mu}_i)\right], \qquad \chi_P^2 = \sum_{i=1}^{n}\frac{(y_i - \hat{\mu}_i)^2}{\hat{\mu}_i}$$
           </div>
-          <div class="card">
-            <h2>Resíduos na Poisson (Mais Indicados pela Rose)</h2>
-            <ul class="bullets">
-              <li><strong>Pearson:</strong> $e_i = \frac{y_i - \hat{\mu}_i}{\sqrt{\hat{\mu}_i}}$ | <strong>Ajustado:</strong> divide por $\sqrt{1 - h_{ii}}$.</li>
-              <li><strong>Componente do Desvio Padronizado (MAIS INDICADO):</strong><br/>Se $y_i = 0$: $t_{D_i} = -\dfrac{\sqrt{2\hat{\mu}_i}}{\sqrt{1 - h_{ii}}}$.</li>
-              <li><strong>Anscombe:</strong> valores similares ao deviance padronizado (normaliza resíduos para detectar outliers).</li>
-            </ul>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Regras Práticas (Aula 20–21)</div>
+              <ul class="list">
+                <li><strong>Hipótese nula ($H_0$):</strong> <em>"O modelo ajusta bem os dados."</em></li>
+                <li><strong>Simplificação (log + intercepto):</strong> como $\sum(y_i - \hat{\mu}_i) = 0$, o segundo termo da Deviance anula-se!</li>
+                <li><strong>Distribuição sob $H_0$:</strong> $\chi^2$ com $\text{g.l.} = n - p$ (espera-se $D/\text{gl} \approx 1$ e $p > 0{,}05$).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="callout warn">
+                <strong>CONDIÇÃO OBRIGATÓRIA (Aula 21, Slide 9):</strong><br/>
+                A aproximação qui-quadrado de $D$ e $\chi_P^2$ exige que as contagens esperadas satisfaçam <strong>$\hat{\mu}_i \ge 5$</strong>!
+              </div>
+              <div class="callout" style="margin-top:10px;">
+                <strong>Comparação de modelos encaixados (TRV):</strong><br/>
+                $TRV = D_{\text{restrito}} - D_{\text{completo}} \sim \chi^2_{\Delta\text{gl}}$ (no R: <code>anova(m1, m2, test="Chisq")</code>).
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>Pseudo-$R^2$ no R: <code>pscl::pR2(modelo)</code> (McFadden, r2ML, r2CU)</span>
-        <span>Slide 2 de 6</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Pseudo-$R^2$ no R: <code>pscl::pR2(modelo)</code> (McFadden, r2ML, r2CU)</span><span>5 / 14</span></div>
+      </section>
 
-    <!-- SLIDE 3 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>3. Modelagem de Taxas (Offset) e IRR com Interação</h1>
-        <span class="slide-tag">Contagem · 3/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card navy">
-            <h2>Derivação do Offset (Aula 21, Slides 17–19)</h2>
-            <div class="formula">$$\ln\!\left(\frac{\mu_i}{t_i}\right) = x_i^T\beta \iff \ln(\mu_i) = x_i^T\beta + \ln(t_i)$$</div>
-            <ul class="bullets">
-              <li><strong>O que é $\ln(t_i)$?</strong> Termo de ajuste (<strong>offset</strong>) com <strong>coeficiente fixo igual a 1</strong> (não estimado).</li>
-              <li><strong>Como testar se deve entrar como offset (Slide 26)?</strong> Ajustar $\ln(\mu_i) = \theta\ln(t_i) + x_i^T\beta$ e testar $H_0: \theta = 1$. Não rejeitar confirma taxa constante (tempos exponenciais).</li>
-              <li><strong>Interpretação:</strong> $\exp(\hat{\beta})$ = <strong>IRR (Incidence Rate Ratio)</strong> — razão de taxas de incidência por pessoa-tempo.</li>
-            </ul>
-          </div>
+      <!-- SLIDE 6: RESÍDUOS NA POISSON -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">05 · Análise de Resíduos (Aula 21, Slides 10–12)</div>
+          <h1 class="s-title">Quais Resíduos Usar na Regressão de Poisson?</h1>
+        </div>
+        <div class="s-body">
+          <table class="clean">
+            <thead>
+              <tr><th>Resíduo</th><th>Expressão</th><th>Papel no Diagnóstico (Palavras da Rose)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pearson</strong></td>
+                <td>$e_i = \dfrac{y_i - \hat{\mu}_i}{\sqrt{\hat{\mu}_i}}$</td>
+                <td>$\sum e_i^2 = \chi_P^2$. Observações com $|e_i|$ grande contribuem mais para a falta de ajuste.</td>
+              </tr>
+              <tr>
+                <td><strong>Pearson Ajustado</strong></td>
+                <td>$e_i^* = \dfrac{y_i - \hat{\mu}_i}{\sqrt{\hat{\mu}_i(1 - h_{ii})}}$</td>
+                <td>Usa alavancagem $h_{ii}$ para estabilizar a variância dos resíduos.</td>
+              </tr>
+              <tr>
+                <td><strong>Desvio Padronizado</strong><br/>*(MAIS RECOMENDADO)*</td>
+                <td>$t_{D_i} = \pm\dfrac{\sqrt{2}}{\sqrt{1 - h_{ii}}}\left\{y_i\ln\!\left(\dfrac{y_i}{\hat{\mu}_i}\right) - (y_i - \hat{\mu}_i)\right\}^{1/2}$</td>
+                <td><strong>Caso $y_i = 0$:</strong> $t_{D_i} = -\dfrac{\sqrt{2\hat{\mu}_i}}{\sqrt{1 - h_{ii}}}$. Mais indicado para detectar heterogeneidade e outliers!</td>
+              </tr>
+              <tr>
+                <td><strong>Anscombe</strong></td>
+                <td>Transformação da função de variância</td>
+                <td>Valores muito similares ao desvio padronizado (também <strong>mais indicado</strong>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="s-foot"><span>Contagem · Resíduos</span><span>6 / 14</span></div>
+      </section>
 
-          <div class="card teal">
-            <h2>IRR com Interação (Lista 7 Q3 — Médicos Ingleses)</h2>
-            <ul class="bullets">
-              <li><strong>Modelo aditivo:</strong> <code>fumantesim</code> $\hat{\beta} = 0{,}3545$ ($p = 0{,}00096$) $\rightarrow \widehat{\text{IRR}} = \mathbf{1{,}43}$ (IC 95%: $1{,}16\text{--}1{,}77$; $+42{,}6\%$).</li>
-              <li><strong>TRV da interação <code>fumante * idade</code>:</strong> $\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}0164$) $\Rightarrow$ <strong>interação significativa!</strong></li>
-              <li><strong>Conta na mão por faixa etária $k$:</strong> $\widehat{\text{IRR}}_k = \exp\!\left(\hat{\beta}_{\text{fumante}} + \hat{\beta}_{\text{fumante:idade}_k}\right)$.</li>
-              <li><strong>Resultado:</strong> 35–44 $= \mathbf{5{,}74}$ | 45–54 $= \mathbf{2{,}14}$ | 55–64 $= \mathbf{1{,}47}$ | 65–74 $= \mathbf{1{,}36}$ | 75–84 $= \mathbf{0{,}90}$.</li>
-              <li><strong>Por que o aditivo ajusta mal (Q3e)?</strong> $D = 12{,}13$ ($p = 0{,}0164$) rejeita bom ajuste justamente pela <strong>falta da interação</strong>!</li>
-            </ul>
+      <!-- SLIDE 7: BACTÉRIAS NORMAL VS POISSON (SVG) -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">06 · Por que MLG e Não Regressão Normal? (Aula 20, Slides 39–45)</div>
+          <h1 class="s-title">Bactérias a 300°F: O Falso Outlier (#1) Resolvido pela Poisson</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2-wide">
+            <div class="fig">
+              <svg viewBox="0 0 480 250" aria-label="Envelope Normal vs Poisson">
+                <rect x="0" y="0" width="480" height="250" fill="#ffffff"/>
+                <text x="120" y="18" font-size="12" font-weight="700" text-anchor="middle" fill="#9b1c1c">Normal (Y ou sqrt(Y))</text>
+                <rect x="20" y="28" width="200" height="184" fill="#fef2f2" stroke="#ecc6c7" rx="6"/>
+                <path d="M 34 186 L 206 94" stroke="#94a3b8" stroke-width="1.2"/>
+                <path d="M 34 204 L 206 112" stroke="#94a3b8" stroke-width="1.2"/>
+                <circle cx="48" cy="194" r="3" fill="#334155"/><circle cx="76" cy="178" r="3" fill="#334155"/>
+                <circle cx="108" cy="160" r="3" fill="#334155"/><circle cx="142" cy="142" r="3" fill="#334155"/>
+                <circle cx="174" cy="126" r="3" fill="#334155"/>
+                <circle cx="198" cy="48" r="4.8" fill="#9b1c1c"/>
+                <text x="188" y="52" font-size="10.5" text-anchor="end" fill="#9b1c1c" font-weight="700">Obs #1 fora!</text>
+                <text x="120" y="232" font-size="10.5" text-anchor="middle" fill="#9b1c1c">Viola suposições em todos os 4 modelos</text>
+
+                <text x="360" y="18" font-size="12" font-weight="700" text-anchor="middle" fill="#0f6b52">MLG Poisson (Ligação Log)</text>
+                <rect x="260" y="28" width="200" height="184" fill="#eff8f5" stroke="#bfe0d6" rx="6"/>
+                <path d="M 274 180 L 446 50" stroke="#94a3b8" stroke-width="1.2"/>
+                <path d="M 274 202 L 446 72" stroke="#94a3b8" stroke-width="1.2"/>
+                <circle cx="290" cy="188" r="3" fill="#0f6b52"/><circle cx="320" cy="166" r="3" fill="#0f6b52"/>
+                <circle cx="352" cy="142" r="3" fill="#0f6b52"/><circle cx="384" cy="116" r="3" fill="#0f6b52"/>
+                <circle cx="414" cy="92" r="3" fill="#0f6b52"/><circle cx="438" cy="68" r="4.2" fill="#0f2d52"/>
+                <text x="428" y="64" font-size="10.5" text-anchor="end" fill="#0f2d52" font-weight="700">Obs #1 dentro</text>
+                <text x="360" y="232" font-size="10.5" text-anchor="middle" fill="#0f6b52">Desvio = 8,42 (10 g.l.) — Excelente!</text>
+              </svg>
+            </div>
+            <div>
+              <div class="sec-h good">Modelo Final &amp; Interpretação Literal</div>
+              <div class="math-hero" style="padding:4px 0;">$$\hat{\mu}(x) = e^{5{,}30 - 0{,}23 x}$$</div>
+              <div class="rose-quote">
+                "Notamos também que a <strong>observação #1 foi acomodada dentro do envelope gerado</strong>. Se diminuirmos de uma unidade o tempo de exposição, o número esperado de sobreviventes aumenta aproximadamente <strong>25,9%</strong> ($e^{0{,}23} = 1{,}259$)."
+                <span class="who">Profa. Rose — Aula 20 (Slide 45)</span>
+              </div>
+            </div>
           </div>
         </div>
+        <div class="s-foot"><span>Contagem · Superioridade do MLG Poisson</span><span>7 / 14</span></div>
+      </section>
 
-        <div class="card">
-          <h2>Saída Real — Câncer de Pulmão na Dinamarca (Andersen, 1977 — Aula 21, Slides 24–25)</h2>
-          <pre class="rout">glm(Cases ~ relevel(Age, "40-54") + factor(City) + offset(log(Pop)), family = poisson)
-Age 55-59: beta = 1.1010 -> IRR = 3.01 (1.84–4.90)  |  Age 70-74: beta = 1.8569 -> IRR = 6.40 (4.04–10.21)
-City Kolding (vs Fredericia): beta = -0.3715 (p = 0.0479) -> IRR = 0.690 (IC 95%: 0.476–0.995)
+      <!-- SLIDE 8: TAXAS E OFFSET -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">07 · Modelagem de Taxas (Aula 21, Slides 17–19 e 26)</div>
+          <h1 class="s-title">O Termo <em>Offset</em>, Pessoa-Tempo e Razão de Taxas (IRR)</h1>
+        </div>
+        <div class="s-body">
+          <div class="math-hero">
+            $$\ln\!\left(\frac{\mu_i}{t_i}\right) = x_i^T\beta \quad \Longleftrightarrow \quad \ln(\mu_i) = x_i^T\beta + \underbrace{\ln(t_i)}_{\text{offset (coef. fixo = 1)}}$$
+          </div>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Regras do Offset (Palavras da Rose)</div>
+              <ul class="list">
+                <li>Usado quando as unidades têm <strong>diferentes exposições $t_i$</strong> (dias fora do hospital, população sob risco, horas de máquina).</li>
+                <li>O termo <code>offset(log(t))</code> tem <strong>coeficiente fixado em 1</strong> (não é estimado).</li>
+                <li><strong>Interpretação:</strong> $\exp(\hat{\beta}_j) = \mathbf{IRR}$ (<em>Incidence Rate Ratio</em> — razão de taxas de incidência).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h warn">Como Testar se $\ln(t_i)$ Deve Ser Offset?</div>
+              <div class="callout warn">
+                Inclua $\ln(t_i)$ como covariável livre:
+                $$\ln(\mu_i) = \theta\ln(t_i) + x_i^T\beta$$
+                e teste <strong>$H_0: \theta = 1$ vs $H_1: \theta \neq 1$</strong>.<br/>
+                Não rejeitar $H_0$ confirma que $\ln(t_i)$ entra como <em>offset</em> (taxa constante / tempos exponenciais).
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Contagem · Taxas e Offset</span><span>8 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 9: SAÍDA DINAMARCA -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">08 · Saída Real no R (Aula 21, Slides 22–25)</div>
+          <h1 class="s-title">Taxas de Câncer de Pulmão na Dinamarca (Andersen, 1977)</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2-wide">
+            <pre class="code">aggr &lt;- glm(Cases ~ relevel(Age, "40-54") +
+            factor(City) + offset(log(Pop)),
+            family = poisson, data = dados.agg)
+
+exp(cbind(IRR = coef(aggr), confint(aggr)))
+                       IRR    2.5 %   97.5 %
+Age 55-59            3.007    1.843    4.901
+Age 60-64            4.566    2.907    7.236
+Age 65-69            5.857    3.748    9.249
+Age 70-74            6.404    4.043   10.212
+City Kolding         0.690    0.476    0.995 (p=0.048)
+
 Residual deviance: 23.447 on 15 df | AIC: 137.84</pre>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>Na Lista 7 Q3d, significância global compara <code>mortes ~ 1 + offset(log(pop))</code> vs modelo com preditores!</span>
-        <span>Slide 3 de 6</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 4 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>4. Modelos Log-Lineares em Tabelas de Contingência</h1>
-        <span class="slide-tag">Contagem · 4/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card navy">
-            <h2>Conceito e 3 Esquemas Amostrais (Aula 21, Slides 28–34)</h2>
-            <ul class="bullets">
-              <li><strong>3 amostragens equivalentes na tabela $I\times J$:</strong> (1) <strong>Poisson</strong> ($n$ não fixo); (2) <strong>Multinomial</strong> ($n$ total fixo); (3) <strong>Binomial / Produto de Multinomiais</strong> (totais de linha $n_{i+}$ fixos).</li>
-              <li><strong>Sem distinção resposta/explicativa:</strong> as observações são as <strong>contagens das caselas</strong>.</li>
-              <li><strong>Independência (não saturado):</strong> $\ln\lambda_{ij} = \mu + \mu_i^A + \mu_j^B$ (<code>y ~ A + B</code>).</li>
-              <li><strong>Saturado (com associação):</strong> $\ln\lambda_{ij} = \mu + \mu_i^A + \mu_j^B + \mu_{ij}^{AB}$ (<code>y ~ A * B</code>).</li>
-              <li><strong>Restrições:</strong> zera-se a categoria de referência $\Rightarrow$ vira Poisson com dummies.</li>
-            </ul>
+            <div>
+              <div class="sec-h good">Leitura Direta da Saída</div>
+              <ul class="list">
+                <li><strong>Faixa 70–74 vs 40–54:</strong> controlando pela cidade, a taxa de incidência é <strong>6,40 vezes</strong> a da faixa de referência (IC 95%: $4{,}04\text{--}10{,}21$).</li>
+                <li><strong>Kolding vs Fredericia:</strong> taxa <strong>31% menor</strong> ($\text{IRR} = 0{,}690$; IC 95% abaixo de 1: $0{,}476\text{--}0{,}995$).</li>
+                <li><strong>Horsens e Vejle:</strong> IC 95% inclui 1 $\Rightarrow$ sem diferença significativa em relação a Fredericia.</li>
+              </ul>
+            </div>
           </div>
+        </div>
+        <div class="s-foot"><span>Contagem · Taxas com Offset no R</span><span>9 / 14</span></div>
+      </section>
 
-          <div class="card">
-            <h2>Saída Real — Gênero vs Crença (Agresti — Slides 35–38)</h2>
-            <pre class="rout">mod.0 &lt;- glm(y ~ genero + crenca, family = poisson) # Dev = 0.162 (1 gl), AIC = 35.41
-mod.1 &lt;- glm(y ~ genero * crenca, family = poisson) # Dev = 0.000 (0 gl), AIC = 37.25
+      <!-- SLIDE 10: IRR COM INTERAÇÃO (MÉDICOS) -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">09 · IRR na Presença de Interação (Lista 7 Q3 — Médicos Ingleses)</div>
+          <h1 class="s-title">Quando o Efeito de Fumar Depende da Idade</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2-wide">
+            <div class="fig">
+              <svg viewBox="0 0 460 245" aria-label="IRR por faixa etária">
+                <rect x="0" y="0" width="460" height="245" fill="#ffffff"/>
+                <line x1="52" y1="204" x2="435" y2="204" stroke="#334155" stroke-width="1.4"/>
+                <line x1="52" y1="20" x2="52" y2="204" stroke="#334155" stroke-width="1.4"/>
+                <line x1="52" y1="174" x2="435" y2="174" stroke="#9b1c1c" stroke-dasharray="5,4" stroke-width="1.3"/>
+                <text x="44" y="178" font-size="10.5" text-anchor="end" fill="#9b1c1c" font-weight="700">1,0</text>
+                <text x="44" y="34" font-size="10.5" text-anchor="end" fill="#64748b">6,0</text>
+
+                <rect x="76" y="34" width="52" height="170" fill="#0f2d52" rx="4"/>
+                <text x="102" y="27" font-size="11" font-weight="700" text-anchor="middle" fill="#0f2d52">5,74</text>
+                <text x="102" y="222" font-size="10.5" text-anchor="middle" fill="#334155">35–44</text>
+
+                <rect x="150" y="140" width="52" height="64" fill="#1e4976" rx="4"/>
+                <text x="176" y="133" font-size="11" font-weight="700" text-anchor="middle" fill="#0f2d52">2,14</text>
+                <text x="176" y="222" font-size="10.5" text-anchor="middle" fill="#334155">45–54</text>
+
+                <rect x="224" y="160" width="52" height="44" fill="#3b6ea5" rx="4"/>
+                <text x="250" y="153" font-size="11" font-weight="700" text-anchor="middle" fill="#0f2d52">1,47</text>
+                <text x="250" y="222" font-size="10.5" text-anchor="middle" fill="#334155">55–64</text>
+
+                <rect x="298" y="164" width="52" height="40" fill="#6b93bc" rx="4"/>
+                <text x="324" y="157" font-size="11" font-weight="700" text-anchor="middle" fill="#0f2d52">1,36</text>
+                <text x="324" y="222" font-size="10.5" text-anchor="middle" fill="#334155">65–74</text>
+
+                <rect x="372" y="177" width="52" height="27" fill="#94a3b8" rx="4"/>
+                <text x="398" y="169" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">0,90</text>
+                <text x="398" y="222" font-size="10.5" text-anchor="middle" fill="#334155">75–84</text>
+              </svg>
+              <div class="fig-cap">Razão de taxas (IRR) de mortalidade coronariana (Fumantes vs Não-Fumantes) por faixa etária.</div>
+            </div>
+            <div>
+              <div class="sec-h">Cálculo na Mão &amp; Lições da Q3</div>
+              <ul class="list">
+                <li><strong>TRV da interação:</strong> $\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}0164$) $\Rightarrow$ interação significativa!</li>
+                <li><strong>Fórmula por estrato $k$:</strong><br/>$\widehat{\text{IRR}}_k = \exp\!\left(\hat{\beta}_{\text{fumante}} + \hat{\beta}_{\text{fumante:idade}_k}\right)$.</li>
+                <li><strong>Por que o modelo aditivo ajustou mal?</strong> Sua Deviance ($12{,}13$, $p=0{,}016$) e Pearson ($11{,}16$, $p=0{,}025$) rejeitaram bom ajuste justamente por <strong>omitir a interação</strong>!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Na Q3d, significância global compara <code>mortes ~ 1 + offset(log(pop))</code> vs modelo completo.</span><span>10 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 11: MODELOS LOG-LINEARES CONCEITO -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">10 · Modelos Log-Lineares (Aula 21, Slides 27–34)</div>
+          <h1 class="s-title">Tabelas de Contingência $I \times J$ como Regressão de Poisson</h1>
+        </div>
+        <div class="s-body">
+          <div class="rose-quote">
+            "Os modelos log-lineares para tabelas de contingência <strong>não distinguem entre variável resposta e variáveis explanatórias</strong>. As observações são as <strong>contagens das caselas da tabela</strong>."
+            <span class="who">Profa. Rose — Aula 21 (Slide 29)</span>
+          </div>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">3 Esquemas Amostrais Equivalentes</div>
+              <ul class="list">
+                <li><strong>Poisson:</strong> $n$ total não fixo ($n_{ij} \sim \text{ind. Pois}(\mu_{ij})$).</li>
+                <li><strong>Multinomial:</strong> $n$ total fixo.</li>
+                <li><strong>Binomial / Produto de Multinomiais:</strong> totais de linha $n_{i+}$ fixos pelo desenho amostral.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h">Independência vs. Saturado</div>
+              <ul class="list">
+                <li><strong>Independência (não saturado):</strong> $\ln\lambda_{ij} = \mu + \mu_i^A + \mu_j^B$ (<code>y ~ A + B</code>).</li>
+                <li><strong>Saturado (com associação):</strong> $\ln\lambda_{ij} = \mu + \mu_i^A + \mu_j^B + \mu_{ij}^{AB}$ (<code>y ~ A * B</code>), onde $\mu_{ij}^{AB}$ mede o desvio da independência.</li>
+                <li>Restrições na referência reduzem à Poisson com <em>dummies</em>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Contagem · Modelos Log-Lineares</span><span>11 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 12: LOG-LINEAR SAÍDA -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">11 · Log-Linear na Prática (Aula 21 Slides 35–38 &amp; Lista 7 Q2)</div>
+          <h1 class="s-title">Teste de Independência via TRV (<code>anova</code>) e Interpretação</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2-wide">
+            <pre class="code"># Gênero vs Crença na Vida Após a Morte (Agresti, 1996)
+mod.0 &lt;- glm(y ~ genero + crenca, family = poisson)
+mod.1 &lt;- glm(y ~ genero * crenca, family = poisson)
+
 anova(mod.0, mod.1, test = "Chisq")
   Resid.Df Resid.Dev Df Deviance Pr(&gt;Chi)
 1        1     0.162
-2        0     0.000  1    0.162  0.68733</pre>
-            <ul class="bullets" style="margin-top:7px;">
-              <li><strong>Conclusão ($p = 0{,}687 > 0{,}05$ e AIC menor em <code>mod.0</code>):</strong> <strong>não se rejeita independência</strong> (não há associação entre gênero e crença).</li>
-              <li><strong>Lista 7 Q2 (IME-USP, $3\times 3$):</strong> $\Delta D = 7{,}20$ ($4$ g.l., $p = 0{,}1257$) $\Rightarrow$ não rejeita independência; interpreta-se <code>exp(coef)</code> do modelo aditivo (Reprovado $= 48{,}5\%$ dos Aprovados; Reavaliação $= 27{,}3\%$).</li>
-            </ul>
+2        0     0.000  1    0.162  0.68733
+
+AIC(mod.0, mod.1) # mod.0 = 35.41 | mod.1 = 37.25</pre>
+            <div>
+              <div class="sec-h good">Como Concluir e Interpretar</div>
+              <ul class="list">
+                <li><strong>Agresti ($2\times 2$):</strong> $p = 0{,}6873 > 0{,}05$ e menor AIC em <code>mod.0</code> $\Rightarrow$ <strong>não se rejeita independência</strong> (sem associação).</li>
+                <li><strong>Lista 7 Q2 (IME-USP, $3\times 3$):</strong> $\Delta D = 7{,}20$ ($4$ g.l., $p = 0{,}1257$) $\Rightarrow$ não rejeita independência; interpreta-se <code>exp(coef)</code> de <code>mod.0</code> (Reprovado $= 48{,}5\%$ dos Aprovados; Reavaliação $= 27{,}3\%$).</li>
+                <li><strong>Se rejeitasse independência:</strong> $\exp(\hat{\mu}_{ij}^{AB})$ na interação é a <strong>Razão de Chances (OR)</strong>!</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>Se a interação $A:B$ FOR significativa, $\exp(\hat{\mu}_{ij}^{AB})$ é a Razão de Chances (OR) na tabela!</span>
-        <span>Slide 4 de 6</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Contagem · Teste de Independência</span><span>12 / 14</span></div>
+      </section>
 
-    <!-- SLIDE 5 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>5. Gráficos Essenciais em Contagens (SVG)</h1>
-        <span class="slide-tag">Contagem · 5/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="svg-box">
-            <svg viewBox="0 0 420 220" aria-label="Envelope Normal vs Poisson">
-              <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
-              <text x="108" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#9b2226">Modelo Normal (Y ou sqrt(Y))</text>
-              <rect x="20" y="24" width="176" height="162" fill="#fdf2f2" stroke="#ecc6c7"/>
-              <path d="M 32 162 L 184 82" stroke="#94a3b8" stroke-width="1"/>
-              <path d="M 32 178 L 184 102" stroke="#94a3b8" stroke-width="1"/>
-              <circle cx="46" cy="170" r="2.6" fill="#334155"/><circle cx="68" cy="156" r="2.6" fill="#334155"/>
-              <circle cx="94" cy="142" r="2.6" fill="#334155"/><circle cx="122" cy="128" r="2.6" fill="#334155"/>
-              <circle cx="152" cy="112" r="2.6" fill="#334155"/>
-              <circle cx="176" cy="40" r="4" fill="#9b2226"/>
-              <text x="168" y="44" font-size="9" text-anchor="end" fill="#9b2226" font-weight="bold">Obs #1 fora!</text>
-              <text x="108" y="203" font-size="9" text-anchor="middle" fill="#9b2226">Viola suposições</text>
-
-              <text x="314" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1d6f5c">MLG Poisson (Ligação Log)</text>
-              <rect x="226" y="24" width="176" height="162" fill="#edf7f4" stroke="#bfe0d6"/>
-              <path d="M 238 156 L 390 42" stroke="#94a3b8" stroke-width="1"/>
-              <path d="M 238 176 L 390 64" stroke="#94a3b8" stroke-width="1"/>
-              <circle cx="252" cy="164" r="2.6" fill="#1d6f5c"/><circle cx="276" cy="144" r="2.6" fill="#1d6f5c"/>
-              <circle cx="304" cy="124" r="2.6" fill="#1d6f5c"/><circle cx="332" cy="100" r="2.6" fill="#1d6f5c"/>
-              <circle cx="360" cy="78" r="2.6" fill="#1d6f5c"/><circle cx="382" cy="56" r="3.5" fill="#1e3a5f"/>
-              <text x="374" y="52" font-size="9" text-anchor="end" fill="#1e3a5f" font-weight="bold">Obs #1 dentro</text>
-              <text x="314" y="203" font-size="9" text-anchor="middle" fill="#1d6f5c">Desvio = 8,42 (10 g.l.) — OK</text>
-            </svg>
-            <div class="svg-cap"><strong>Bactérias (Aula 20, Slides 42–45):</strong> Trocar para MLG Poisson elimina o falso outlier (#1).</div>
-          </div>
-
-          <div class="svg-box">
-            <svg viewBox="0 0 420 220" aria-label="IRR por Faixa Etária">
-              <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
-              <text x="210" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">Efeito do Fumo por Idade — Interação (Lista 7 Q3)</text>
-              <line x1="48" y1="184" x2="395" y2="184" stroke="#334155" stroke-width="1.3"/>
-              <line x1="48" y1="26" x2="48" y2="184" stroke="#334155" stroke-width="1.3"/>
-              <line x1="48" y1="158" x2="395" y2="158" stroke="#9b2226" stroke-dasharray="4,3" stroke-width="1.2"/>
-              <text x="42" y="161" font-size="9" text-anchor="end" fill="#9b2226" font-weight="bold">1,0</text>
-              <text x="42" y="42" font-size="9" text-anchor="end" fill="#475569">6,0</text>
-              <rect x="70" y="42" width="44" height="142" fill="#1e3a5f" rx="3"/>
-              <text x="92" y="37" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">5,74</text>
-              <text x="92" y="198" font-size="9" text-anchor="middle" fill="#334155">35-44</text>
-
-              <rect x="138" y="131" width="44" height="53" fill="#2c5282" rx="3"/>
-              <text x="160" y="126" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">2,14</text>
-              <text x="160" y="198" font-size="9" text-anchor="middle" fill="#334155">45-54</text>
-
-              <rect x="206" y="147" width="44" height="37" fill="#3b6ea5" rx="3"/>
-              <text x="228" y="142" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">1,47</text>
-              <text x="228" y="198" font-size="9" text-anchor="middle" fill="#334155">55-64</text>
-
-              <rect x="274" y="150" width="44" height="34" fill="#648cb8" rx="3"/>
-              <text x="296" y="145" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">1,36</text>
-              <text x="296" y="198" font-size="9" text-anchor="middle" fill="#334155">65-74</text>
-
-              <rect x="342" y="162" width="44" height="22" fill="#94a3b8" rx="3"/>
-              <text x="364" y="155" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#475569">0,90</text>
-              <text x="364" y="198" font-size="9" text-anchor="middle" fill="#334155">75-84</text>
-            </svg>
-            <div class="svg-cap"><strong>Modificação de efeito:</strong> O impacto relativo do fumo cai drasticamente com o avanço da idade.</div>
+      <!-- SLIDE 13: DIAGNÓSTICO E INFLUENTES -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">12 · Diagnóstico &amp; Influentes (Lista 6 Q4 + Aula 20 Slide 37)</div>
+          <h1 class="s-title">Como Identificar e Provar Observações Influentes</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Ferramentas de Diagnóstico</div>
+              <ul class="list">
+                <li><code>plot(modelo)</code>: Resíduos vs Ajustados, Q-Q, Scale-Location, Cook.</li>
+                <li>Rotinas do Prof. Gilberto Paula: <code>diag_cook_pois</code> (alavancagem $h_{ii}$, Distância de Cook $LD_i$, resíduos) e <code>envel_pois</code>.</li>
+                <li><code>hnp(modelo, halfnormal = TRUE)</code>: envelope meio-normal simulado.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h warn">Estratégia Obrigatória para Influentes (Q4h)</div>
+              <div class="callout warn">
+                <strong>Não basta apontar o ponto no gráfico de Cook!</strong><br/>
+                1) Retirar a(s) observação(ões) candidata(s) (uma a uma e em conjunto);<br/>
+                2) Reajustar o modelo;<br/>
+                3) Calcular a variação percentual nos $\hat{\beta}$ e verificar se há <strong>mudança inferencial</strong> (ex.: áreas #20 e #43 da loja variaram $\hat{\beta}$, <em>"porém não houve mudança inferencial"</em>).
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>MATD50 · Diagnóstico Gráfico em Contagens</span>
-        <span>Slide 5 de 6</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Contagem · Diagnóstico de Influência</span><span>13 / 14</span></div>
+      </section>
 
-    <!-- SLIDE 6 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>6. Passo a Passo da Análise Completa (Contagem)</h1>
-        <span class="slide-tag">Contagem · 6/6</span>
-      </div>
-      <div class="slide-body">
-        <div class="steps">
-          <div class="step">
-            <span class="num">Passo 1</span>
-            <h3>Descritiva: Média vs Var</h3>
-            Calcular média e variância geral e por grupo + gráficos. Se $\text{Var} \gg \text{Média}$, já anotar suspeita de superdispersão.
-          </div>
-          <div class="step">
-            <span class="num">Passo 2</span>
-            <h3>Definir Tipo de Modelo</h3>
-            Exposição fixa $\rightarrow$ Poisson; exposição variável $\rightarrow$ incluir <code>offset(log(t))</code> (ou testar $H_0: \theta=1$); tabela $I\times J \rightarrow$ Log-Linear.
-          </div>
-          <div class="step">
-            <span class="num">Passo 3</span>
-            <h3>Selecionar Preditores</h3>
-            Testar efeitos principais e interações via <strong>TRV / ANODEV</strong> (<code>anova(..., test="Chisq")</code>) e <strong>AIC</strong>.
-          </div>
-          <div class="step">
-            <span class="num">Passo 4</span>
-            <h3>Bondade de Ajuste</h3>
-            Checar $D/\text{gl}$, $\chi_P^2/\text{gl}$ (com $\hat{\mu}_i \ge 5$) e Pseudo-$R^2$ (<code>pR2</code>). Se $D \gg \text{gl}$, auditar modelo / testar superdispersão.
-          </div>
-          <div class="step">
-            <span class="num">Passo 5</span>
-            <h3>Resíduos &amp; Influentes</h3>
-            Olhar <code>plot()</code>, <code>diag_cook_pois</code>, <code>envel_pois</code> e <code>hnp</code>. Para candidatos a influentes: <strong>retirar, reajustar e ver se muda a inferência</strong>!
-          </div>
-          <div class="step">
-            <span class="num">Passo 6</span>
-            <h3>Interpretar na Escala Original</h3>
-            Reportar <strong>RM</strong> ou <strong>IRR</strong> $= \exp(\hat{\beta})$ (ou $\exp(k\hat{\beta})$) + IC 95%. Se houver interação, calcular por estrato!
+      <!-- SLIDE 14: PASSO A PASSO -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">13 · Roteiro Completo</div>
+          <h1 class="s-title">Passo a Passo da Análise de Dados de Contagem</h1>
+        </div>
+        <div class="s-body">
+          <div class="flow">
+            <div class="flow-item">
+              <div class="flow-num">Passo 1</div>
+              <h3>Descritiva: Média vs Var</h3>
+              <p>Comparar média e variância geral e por grupo. Se $\text{Var} \gg \text{Média}$, já sinalizar suspeita de superdispersão.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 2</div>
+              <h3>Escolher Estrutura</h3>
+              <p>Exposição fixa $\rightarrow$ Poisson; variável $\rightarrow$ <code>offset(log(t))</code> (testar $H_0:\theta=1$); tabela $I\times J \rightarrow$ Log-Linear.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 3</div>
+              <h3>Selecionar Termos</h3>
+              <p>Testar efeitos principais e interações via TRV (<code>anova(..., test="Chisq")</code>) e AIC.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 4</div>
+              <h3>Bondade de Ajuste</h3>
+              <p>Avaliar $D/\text{gl}$ e $\chi_P^2/\text{gl}$ (checar $\hat{\mu}_i \ge 5$). Se $D \gg \text{gl}$, checar especificação / superdispersão.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 5</div>
+              <h3>Resíduos &amp; Influentes</h3>
+              <p>Analisar <code>envel_pois</code> / <code>hnp</code> e <code>diag_cook_pois</code>. Reajustar sem candidatas para provar influência.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 6</div>
+              <h3>Interpretar (RM / IRR)</h3>
+              <p>Exponenciar coeficientes ($\exp(\hat{\beta})$ ou $\exp(k\hat{\beta})$) + IC 95%. Com interação, reportar por estrato!</p>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>Fim do Deck 03 — Próximo: 04 · Superdispersão (Binomial e Contagem)</span>
-        <span>Slide 6 de 6</span>
-      </div>
-    </section>
-  </main>
+        <div class="s-foot"><span>Fim do Bloco 03 — Próximo: 04 · Superdispersão</span><span>14 / 14</span></div>
+      </section>
 
-  <script>
-    (function(){
-      if(localStorage.getItem('matd50_theme')==='dark') document.body.classList.add('dark-soft');
-      const slides = Array.from(document.querySelectorAll('.slide'));
-      let idx = 0, present = false;
-      const counter = document.getElementById('counter');
-      const btnMode = document.getElementById('btnMode');
-      function render(){
-        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-        counter.textContent = present ? `${idx + 1} / ${slides.length}` : `Todos (${slides.length})`;
-        btnMode.textContent = present ? 'Ver Todos' : 'Modo Apresentação';
-      }
-      document.getElementById('btnPrev').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx - 1 + slides.length) % slides.length; render(); };
-      document.getElementById('btnNext').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx + 1) % slides.length; render(); };
-      btnMode.onclick = () => { present = !present; document.body.classList.toggle('present-mode', present); render(); };
-      document.addEventListener('keydown', e => {
-        if(!present) return;
-        if(e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); idx = Math.min(slides.length - 1, idx + 1); render(); }
-        if(e.key === 'ArrowLeft') { e.preventDefault(); idx = Math.max(0, idx - 1); render(); }
-        if(e.key === 'Escape') { present = false; document.body.classList.remove('present-mode'); render(); }
-      });
-      render();
-    })();
-  </script>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <script src="slides.js"></script>
 </body>
 </html>

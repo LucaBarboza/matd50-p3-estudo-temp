@@ -3,331 +3,440 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slide 02 — Logística Politômica / Multinomial | MATD50 MLG</title>
-  <link rel="stylesheet" href="shared.css" />
+  <title>Aula 02 — Regressão Logística Politômica / Multinomial | MATD50 MLG</title>
+  <link rel="stylesheet" href="slides.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="initSlideMath()"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <a class="back-link" href="index.html">← Portal P3</a>
-      <span class="deck-title">02 · Regressão Logística Multinomial / Politômica (Slide 19)</span>
+  <nav class="deck-nav">
+    <div class="nav-left">
+      <a class="nav-back" href="index.html">← Portal P3</a>
+      <span class="nav-title">02 · Regressão Logística Politômica / Multinomial</span>
     </div>
-    <div class="topbar-controls">
-      <button class="btn" id="btnPrev">← Anterior</button>
-      <span class="counter" id="counter">Todos (5)</span>
-      <button class="btn" id="btnNext">Próximo →</button>
-      <button class="btn btn-primary" id="btnMode">Modo Apresentação</button>
-      <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+    <div class="nav-right">
+      <button class="nav-btn" id="btnPrev">← Anterior</button>
+      <span class="nav-counter" id="navCounter">1 / 12</span>
+      <button class="nav-btn" id="btnNext">Próximo →</button>
+      <button class="nav-btn" id="btnOverview">Ver Todos</button>
+      <button class="nav-btn" onclick="window.print()">PDF</button>
     </div>
-  </header>
+  </nav>
 
-  <main class="deck" id="deck">
-    <!-- SLIDE 1 -->
-    <section class="slide active">
-      <div class="slide-header">
-        <h1>1. Conceitos, Nominal vs. Ordinal e Requisito Amostral</h1>
-        <span class="slide-tag">Politômica · 1/5</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card navy">
-            <h2>Quando Usar &amp; Nomenclatura (Hosmer &amp; Lemeshow, 1989)</h2>
-            <ul class="bullets">
-              <li><strong>Variável Resposta:</strong> categórica com <strong>3 ou mais categorias</strong> ($r \ge 3$, resposta politômica — ex.: programa escolar, transporte, plano de saúde, asma atópica vs. não-atópica).</li>
-              <li><strong>Área de Saúde:</strong> <em>Regressão Logística Politômica</em>.</li>
-              <li><strong>Área de Finanças:</strong> <em>Regressão Logística Multinomial</em>.</li>
-              <li><strong>Inferência &amp; Diagnóstico:</strong> similares à logística binária — <strong>TRV</strong>, <strong>ANODEV</strong> para seleção de variáveis e diagnóstico por logito.</li>
-            </ul>
+  <div class="stage-wrap">
+    <div class="slide-frame">
+
+      <!-- SLIDE 1: CAPA -->
+      <section class="slide cover active">
+        <div class="s-kicker">MATD50 · Modelos Lineares Generalizados · Bloco 02</div>
+        <h1 class="s-title">Regressão Logística Politômica (Multinomial)</h1>
+        <p class="s-sub">Respostas categóricas com 3 ou mais níveis, Logito Generalizado, multiplicação de graus de liberdade, Razões de Chances entre quaisquer categorias, <code>VGAM</code> vs <code>nnet</code> e diagnóstico por logito.</p>
+        <div class="cover-meta">
+          <span><strong>Referência:</strong> Slide 19 (Profa. Rosemeire L. Fiaccone — UFBA)</span>
+          <span><strong>Base:</strong> Hosmer &amp; Lemeshow (1989) · Barreto et al. (2010)</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: CONCEITO E NOMINAL VS ORDINAL -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">01 · Fundamentos</div>
+          <h1 class="s-title">Quando Usar &amp; Escala Nominal vs. Ordinal</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Definição &amp; Terminologia</div>
+              <ul class="list">
+                <li><strong>Variável resposta politômica:</strong> categórica com $r \ge 3$ níveis (ex.: plano de saúde, transporte, preferência escolar, 4 estados de asma/atopia).</li>
+                <li><strong>Área da Saúde:</strong> <em>Regressão Logística Politômica</em>.</li>
+                <li><strong>Área de Finanças:</strong> <em>Regressão Logística Multinomial</em>.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h">Inferência &amp; Diagnóstico (Slide 17)</div>
+              <ul class="list">
+                <li>Interpretação similar à logística binária (via <strong>Odds</strong> e <strong>OR</strong>).</li>
+                <li>Seleção de variáveis via <strong>TRV</strong> e <strong>ANODEV</strong>.</li>
+                <li>Diagnóstico feito <strong>separadamente em cada logito</strong>.</li>
+              </ul>
+            </div>
           </div>
+          <table class="clean">
+            <thead>
+              <tr><th>Escala da Resposta</th><th>Modelo</th><th>Observações Literais da Profa. Rose (Slide 4)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nominal</strong> (sem ordem)</td>
+                <td><strong>Logito Generalizado</strong></td>
+                <td>Ajuste simultâneo de $(r - 1)$ funções logito com escolha de uma categoria de referência. <strong>Tamanho grande de amostras.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Ordinal</strong> (com ordem)</td>
+                <td><strong>Logito Acumulativo / Odds Proporcionais</strong></td>
+                <td>Explora a ordenação (leve, moderado, grave), mas tem <em>"várias abordagens/pressupostos"</em> e <em>"difícil interpretabilidade"</em>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="s-foot"><span>Politômica · Fundamentos</span><span>2 / 12</span></div>
+      </section>
 
-          <div class="card amber">
-            <h2>Alerta Amostral (Palavras Exatas da Rose — Slide 15)</h2>
-            <div class="quote">
-              "Como mais de um logito está sendo definido para cada subpopulação $\Rightarrow$ <strong>necessário tamanho amostral grande</strong>. Quando não houver dados suficientes $\Rightarrow$ <strong>pode haver problemas quanto à estimação dos parâmetros</strong>. Alternativa: <strong>simplificar a estrutura da variável resposta (agrupar categorias)</strong> e utilizar regressão logística dicotômica."
-              <span class="src">Profa. Rose — Slide 19 (p. 15)</span>
+      <!-- SLIDE 3: ALERTA AMOSTRAL -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">02 · Requisito Amostral (Cai em Prova!)</div>
+          <h1 class="s-title">O que Fazer Quando a Amostra Não é Suficiente?</h1>
+        </div>
+        <div class="s-body">
+          <div class="rose-quote">
+            "Como mais de um logito está sendo definido para cada subpopulação $\Rightarrow$ <strong>necessário tamanho amostral grande</strong> para acomodar o nº de logitos sendo modelados."
+            <span class="who">Profa. Rose — Slide 19 (p. 15)</span>
+          </div>
+          <div class="cols-2">
+            <div class="callout bad">
+              <strong>Problema com amostra pequena:</strong><br/>
+              <em>"Quando não houver dados suficientes que justifiquem a análise por meio de logitos generalizados $\Rightarrow$ pode haver <strong>problemas quanto à estimação dos parâmetros</strong>"</em> (caselas esparsas, EPs gigantes, falha de convergência).
+            </div>
+            <div class="callout good">
+              <strong>Alternativa recomendada pela Rose:</strong><br/>
+              <em>"<strong>Simplificar a estrutura da variável resposta (agrupar categorias)</strong> e utilizar, por exemplo, o modelo de <strong>regressão logística dicotômica</strong>."</em>
             </div>
           </div>
         </div>
+        <div class="s-foot"><span>Politômica · Requisitos Amostrais</span><span>3 / 12</span></div>
+      </section>
 
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th>Escala da Resposta</th>
-              <th>Modelo Indicado</th>
-              <th>Estrutura</th>
-              <th>Observações da Profa. Rose</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Nominal</strong> (sem ordem natural)</td>
-              <td><strong>Logito Generalizado</strong></td>
-              <td>Ajusta simultaneamente <strong>$(r - 1)$ funções logito</strong> comparando cada categoria $k$ a uma referência $r$.</td>
-              <td>Cada logito tem <strong>intercepto e coeficientes próprios</strong>. Exige amostra grande.</td>
-            </tr>
-            <tr>
-              <td><strong>Ordinal</strong> (com ordem natural)</td>
-              <td><strong>Logito Acumulativo / Odds Proporcionais</strong></td>
-              <td>Usa a ordenação (ex.: leve, moderado, grave).</td>
-              <td><em>"Várias abordagens/pressupostos. Difícil interpretabilidade."</em> (Ref.: Abreu et al., 2009.)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="slide-footer">
-        <span>MATD50 · Modelos Lineares Generalizados — Profa. Rosemeire L. Fiaccone (UFBA)</span>
-        <span>Slide 1 de 5</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 2 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>2. Fórmulas na Mão: Logitos, Probabilidades, g.l. e OR</h1>
-        <span class="slide-tag">Politômica · 2/5</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card">
-            <h2>Modelo de Logito Generalizado ($r$ categorias, ref. $= r$)</h2>
-            <div class="formula">$$\text{logit}_{hik} = \ln\!\left(\frac{\pi_{hik}}{\pi_{hir}}\right) = \beta_{0k} + \beta_k^T X_{hi}, \quad k = 1, \dots, r - 1$$</div>
-            <div class="formula">$$\pi_{hik} = \frac{\exp(\eta_k)}{1 + \sum_{l=1}^{r-1} \exp(\eta_l)}, \qquad \pi_{hir} = \frac{1}{1 + \sum_{l=1}^{r-1} \exp(\eta_l)}$$</div>
-            <ul class="bullets" style="margin-top:6px;">
-              <li><strong>OR vs. referência da covariável:</strong> $\widehat{OR} = \exp(\hat{\beta}_{jk})$.</li>
-              <li><strong>OR entre 2 níveis NÃO-referência (ex. Escola 3 vs 2):</strong> $\widehat{OR}_{3/2}^{(k)} = \exp(\hat{\beta}_{2k} - \hat{\beta}_{1k})$ (subtrai no logito e exponencia!).</li>
-            </ul>
+      <!-- SLIDE 4: FORMULAÇÃO MATEMÁTICA -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">03 · Estrutura Matemática</div>
+          <h1 class="s-title">Os $(r - 1)$ Logitos Generalizados e as Probabilidades $\pi_{hik}$</h1>
+        </div>
+        <div class="s-body">
+          <div class="math-hero">
+            $$\text{logit}_{hik} = \ln\!\left(\frac{\pi_{hik}}{\pi_{hir}}\right) = \beta_{0k} + \boldsymbol{\beta}_k^T \mathbf{X}_{hi}, \qquad k = 1, 2, \dots, r - 1$$
           </div>
-
-          <div class="card navy">
-            <h2>Regra dos Graus de Liberdade (Cai em Prova! — Slide 18)</h2>
-            <div class="quote">
-              "Os graus de liberdade para modelar dois logitos são <strong>duas vezes</strong> os graus de liberdade esperados ao se modelar um único logito, pois o número de parâmetros é duplicado."
-              <span class="src">Profa. Rose — Slide 19 (p. 18)</span>
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Pontos-Chave da Estrutura</div>
+              <ul class="list">
+                <li>Escolhe-se uma categoria da resposta como <strong>referência</strong> (aqui, a última categoria $r$).</li>
+                <li>Cada logito $k$ tem <strong>seu próprio intercepto ($\beta_{0k}$)</strong> e <strong>seu próprio vetor de coeficientes ($\boldsymbol{\beta}_k$)</strong>!</li>
+                <li>As chances (odds) são $\dfrac{\pi_{hik}}{\pi_{hir}} = \exp(\beta_{0k} + \boldsymbol{\beta}_k^T \mathbf{X}_{hi})$.</li>
+              </ul>
             </div>
-            <table class="tbl" style="margin-top:8px;">
-              <thead>
-                <tr><th>Modelo (Escolas, $r=3 \Rightarrow 2$ logitos)</th><th>g.l.</th><th>Dev. Res.</th><th>$\Delta D$</th><th>$\Delta\text{g.l.}$</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Nulo ($2$ interceptos)</td><td>10</td><td>695,40</td><td>—</td><td>—</td></tr>
-                <tr><td>$X_1$ (Escola: $2$ dummies $\times 2$)</td><td>6</td><td>678,03</td><td>17,38</td><td><strong>4</strong></td></tr>
-                <tr><td>$X_1 + X_2$ (Período: $1$ dummy $\times 2$)</td><td>4</td><td>666,93</td><td>11,09</td><td><strong>2</strong></td></tr>
-                <tr><td>$X_1 + X_2 + X_1*X_2$ (Saturado)</td><td>0</td><td>665,16</td><td>1,78</td><td><strong>4</strong> (NS)</td></tr>
-              </tbody>
-            </table>
+            <div>
+              <div class="sec-h">Probabilidades Individuais</div>
+              <div class="math-hero" style="padding:4px 0;">
+                $$\pi_{hik} = \frac{\exp(\eta_k)}{1 + \sum_{l=1}^{r-1} \exp(\eta_l)}$$
+                $$\pi_{hir} = \frac{1}{1 + \sum_{l=1}^{r-1} \exp(\eta_l)}$$
+              </div>
+              <p style="font-size:0.86rem; color:var(--muted); text-align:center;">Garantindo sempre $\sum_{k=1}^{r} \pi_{hik} = 1$.</p>
+            </div>
           </div>
         </div>
+        <div class="s-foot"><span>Politômica · Formulação</span><span>4 / 12</span></div>
+      </section>
 
-        <div class="card teal">
-          <h2>Contas Resolvidas na Mão — Exemplo das Escolas (Slides 19–22, Ref. = Sala de Aula)</h2>
-          <div class="grid-2">
-            <ul class="bullets">
-              <li><strong>Logito 1 (Individual / Sala):</strong> Int $= -1{,}971$; Esc2 $= 1{,}083$; Esc3 $= 1{,}315$; PerPadrão $= 0{,}747$.</li>
-              <li><strong>Logito 2 (Grupo / Sala):</strong> Int $= -1{,}309$; Esc2 $= 0{,}180$; Esc3 $= 0{,}656$; PerPadrão $= 0{,}743$.</li>
-            </ul>
-            <ul class="bullets">
-              <li><strong>$\widehat{OR}_{P/I}$:</strong> Logito 1 $= e^{0{,}747} = \mathbf{2{,}11}$ ($\approx$ dobro); Logito 2 $= e^{0{,}743} = \mathbf{2{,}10}$.</li>
-              <li><strong>$\widehat{OR}_{2/1}$ (Logito 1):</strong> $e^{1{,}083} = \mathbf{2{,}95}$ ($\approx 3\times$). <strong>$\widehat{OR}_{3/1}$:</strong> $e^{1{,}315} = \mathbf{3{,}72}$ ($\approx 4\times$).</li>
-              <li><strong>$\widehat{OR}_{3/2}$ (Logito 1):</strong> $e^{1{,}315 - 1{,}083} = e^{0{,}232} = \mathbf{1{,}26}$ ($\approx 1{,}3\times$).</li>
-            </ul>
+      <!-- SLIDE 5: GRAUS DE LIBERDADE -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">04 · Regra dos Graus de Liberdade</div>
+          <h1 class="s-title">Por que os Graus de Liberdade Multiplicam por $(r - 1)$?</h1>
+        </div>
+        <div class="s-body">
+          <div class="rose-quote">
+            "Note que os graus de liberdade para modelar dois logitos são <strong>duas vezes</strong> os graus de liberdade esperados ao se modelar um único logito. Isso ocorre porque simultaneamente são modeladas duas funções resposta (logitos) em vez de uma e, consequentemente, o número de parâmetros a serem estimados são duplicados."
+            <span class="who">Profa. Rose — Slide 19 (p. 18)</span>
+          </div>
+          <div class="cols-3">
+            <div>
+              <div class="sec-h">Resposta $r = 3$ (2 logitos)</div>
+              <ul class="list">
+                <li>Variável dicotômica (1 dummy) consome <strong>$2$ g.l.</strong> (em vez de 1).</li>
+                <li>Variável com 3 níveis (2 dummies) consome <strong>$4$ g.l.</strong> (em vez de 2).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h">Resposta $r = 4$ (3 logitos)</div>
+              <ul class="list">
+                <li>Cada covariável numérica ou dummy consome <strong>$3$ g.l.</strong></li>
+                <li>Interação $2\times 1$ dummies consome $2 \times 3 = \mathbf{6\text{ g.l.}}$</li>
+              </ul>
+            </div>
+            <div class="callout warn">
+              <strong>Fórmula Geral:</strong><br/>
+              $$\Delta\text{g.l.} = (\text{nº de dummies}) \times (r - 1)$$
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>Sempre citar QUAL categoria está sendo comparada com QUAL referência da resposta!</span>
-        <span>Slide 2 de 5</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Politômica · Graus de Liberdade</span><span>5 / 12</span></div>
+      </section>
 
-    <!-- SLIDE 3 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>3. Interpretações e Saídas do R (<code>VGAM</code> vs <code>nnet::multinom</code>)</h1>
-        <span class="slide-tag">Politômica · 3/5</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card">
-            <h2>Saída do <code>nnet::multinom</code> (<code>prog.dta</code> — Slides 28–30)</h2>
-            <pre class="rout">prog2 &lt;- relevel(prog, ref = "academic")
-model &lt;- multinom(prog2 ~ factor(sexo) + factor(ses) + write)
+      <!-- SLIDE 6: ESCOLAS ANODEV -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">05 · Exemplo das Escolas (Slides 9–18)</div>
+          <h1 class="s-title">Tabela ANODEV e Seleção de Modelo</h1>
+          <p class="s-sub">Resposta: 1 = Individual, 2 = Grupo, 3 = Sala de Aula (ref.) · Explicativas: Escola ($X_1$: 3 níveis) e Período ($X_2$: Padrão vs Integral)</p>
+        </div>
+        <div class="s-body">
+          <table class="clean">
+            <thead>
+              <tr><th>Modelos</th><th>g.l.</th><th>Deviance Residual</th><th>Diferença de Deviance ($\Delta D$)</th><th>Diferença de g.l.</th><th>Decisão (TRV)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nulo (2 interceptos)</td><td>10</td><td>695,4043</td><td>—</td><td>—</td><td>Base ($6\times 2 - 2 = 10$ g.l.)</td></tr>
+              <tr><td>$X_1$ (Escola)</td><td>6</td><td>678,0278</td><td><strong>17,3765</strong></td><td>$10 - 6 = \mathbf{4}$</td><td>Significativo ($p < 0{,}05$)</td></tr>
+              <tr><td><strong>$X_1 + X_2$ (Escola + Período)</strong></td><td><strong>4</strong></td><td><strong>666,9338</strong></td><td><strong>11,0940</strong></td><td>$6 - 4 = \mathbf{2}$</td><td><strong>Significativo ($p < 0{,}05$)</strong></td></tr>
+              <tr><td>$X_1 + X_2 + X_1 * X_2$ (Saturado)</td><td>0</td><td>665,1562</td><td>1,7776</td><td>$4 - 0 = \mathbf{4}$</td><td>Não significativo $\rightarrow$ descartar interação</td></tr>
+            </tbody>
+          </table>
+          <div class="callout good">
+            <strong>Conclusão:</strong> A interação $X_1 * X_2$ não é significativa ($\Delta D = 1{,}78$ em $4$ g.l.). Adota-se o modelo aditivo <strong>$X_1 + X_2$</strong> (Escola + Período).
+          </div>
+        </div>
+        <div class="s-foot"><span>Politômica · ANODEV</span><span>6 / 12</span></div>
+      </section>
 
-Coefficients:
-         (Intercept) sexofemale sesmiddle seshigh    write
-general       2.8538     0.0799   -0.5190 -1.1473  -0.0590
-vocation      5.3429     0.6063    0.4069 -0.8192  -0.1246
+      <!-- SLIDE 7: ESCOLAS ESTIMATIVAS E CONTAS DE OR -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">06 · Cálculos na Mão (Slides 19–22)</div>
+          <h1 class="s-title">Estimativas e Cálculo de Razões de Chances (OR)</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">Tabela de Estimativas (Modelo $X_1 + X_2$)</div>
+              <table class="clean">
+                <thead>
+                  <tr><th>Parâmetro</th><th>Logito 1 (Ind/Sala)</th><th>Logito 2 (Grp/Sala)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Intercepto ($\beta_{0k}$)</td><td>$-1{,}9711$ ($0{,}320$)</td><td>$-1{,}3088$ ($0{,}259$)</td></tr>
+                  <tr><td>Escola 2 ($\beta_{1k}$)</td><td>$1{,}0828$ ($0{,}353$)</td><td>$0{,}1801$ ($0{,}317$)</td></tr>
+                  <tr><td>Escola 3 ($\beta_{2k}$)</td><td>$1{,}3147$ ($0{,}384$)</td><td>$0{,}6556$ ($0{,}339$)</td></tr>
+                  <tr><td>Período padrão ($\beta_{3k}$)</td><td>$0{,}7474$ ($0{,}282$)</td><td>$0{,}7426$ ($0{,}270$)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="sec-h good">Fórmulas &amp; Contas na Mão</div>
+              <ul class="list">
+                <li><strong>Padrão vs Integral:</strong><br/>Logito 1: $e^{0{,}7474} = \mathbf{2{,}11}$ &nbsp;|&nbsp; Logito 2: $e^{0{,}7426} = \mathbf{2{,}10}$.</li>
+                <li><strong>Escola 2 vs 1 (ref.):</strong><br/>Logito 1: $e^{1{,}0828} = \mathbf{2{,}95}$ &nbsp;|&nbsp; Logito 2: $e^{0{,}1801} = \mathbf{1{,}19}$.</li>
+                <li><strong>Escola 3 vs 1 (ref.):</strong><br/>Logito 1: $e^{1{,}3147} = \mathbf{3{,}72}$ &nbsp;|&nbsp; Logito 2: $e^{0{,}6556} = \mathbf{1{,}93}$.</li>
+                <li><strong>Escola 3 vs 2 (2 não-referências — SUBTRAIR!):</strong><br/>$\widehat{OR}_{3/2}^{(1)} = \exp(1{,}3147 - 1{,}0828) = e^{0{,}2319} = \mathbf{1{,}26}$.<br/>$\widehat{OR}_{3/2}^{(2)} = \exp(0{,}6556 - 0{,}1801) = e^{0{,}4755} = \mathbf{1{,}61}$.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Nunca divida os $\beta$'s! Para comparar dois níveis não-referência, subtraia no logito e exponencie: $\exp(\hat{\beta}_A - \hat{\beta}_B)$.</span><span>7 / 12</span></div>
+      </section>
+
+      <!-- SLIDE 8: INTERPRETAÇÕES LITERAIS -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">07 · Como Escrever na Prova</div>
+          <h1 class="s-title">Interpretações com as Palavras Exatas da Profa. Rose</h1>
+        </div>
+        <div class="s-body">
+          <div class="rose-quote">
+            "É possível observar que a <strong>escola 3 apresenta o maior efeito</strong> dentre as escolas, particularmente para o logito comparando o aprendizado individual ao aprendizado em sala de aula. O <strong>período escolar apresenta efeitos similares em ambos os logitos</strong>."
+            <span class="who">Profa. Rose — Slide 19 (p. 19)</span>
+          </div>
+          <div class="cols-2">
+            <div class="callout">
+              <strong>Período (Padrão vs Integral — Logito 1):</strong><br/>
+              <em>"Odds de preferência pelo aprendizado <strong>individual em relação à sala de aula</strong> entre alunos do período padrão é $\approx$ o <strong>dobro</strong> ($\widehat{OR} = 2{,}11$) da dos alunos do período integral."</em>
+            </div>
+            <div class="callout">
+              <strong>Escolas (Logito 1 — Individual / Sala de Aula):</strong><br/>
+              <em>"Entre alunos da escola 2, a odds é de $\approx \mathbf{3\text{ vezes}}$ ($2{,}95$) a dos alunos da escola 1. Entre os da escola 3, é de $\approx \mathbf{4\text{ vezes}}$ ($3{,}72$) a da escola 1 e, entre as escolas 3 e 2, de $\approx \mathbf{1{,}3\text{ vezes}}$ ($1{,}26$)."</em>
+            </div>
+          </div>
+          <div class="callout warn">
+            <strong>Regra Obrigatória:</strong> Sempre nomeie <strong>QUAL categoria</strong> está sendo comparada <strong>com QUAL referência da resposta</strong>!
+          </div>
+        </div>
+        <div class="s-foot"><span>Politômica · Interpretações</span><span>8 / 12</span></div>
+      </section>
+
+      <!-- SLIDE 9: VGAM VS NNET -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">08 · As Duas Estratégias no R</div>
+          <h1 class="s-title"><code>VGAM::vglm</code> vs. <code>nnet::multinom</code> (E a Pegadinha do p-valor)</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div>
+              <div class="sec-h">1) Pacote <code>VGAM</code> (Dados Agrupados — Slide 23)</div>
+              <pre class="code">require(VGAM)
+fit1 &lt;- vglm(cbind(ind, grupo, sala) ~
+             factor(escola) + factor(periodo),
+             family = multinomial, data = esc)
+coef(fit1, matrix = TRUE)
+
+# Mudar referência (padrão = ÚLTIMA categoria):
+fit2 &lt;- vglm(..., family = multinomial(refLevel = 2))</pre>
+            </div>
+            <div>
+              <div class="sec-h bad">2) Pacote <code>nnet</code> (Dados Individuais — Slides 28–30)</div>
+              <pre class="code">require(nnet)
+dados$prog2 &lt;- relevel(dados$prog, ref = "academic")
+model &lt;- multinom(prog2 ~ factor(sexo) +
+                  factor(ses) + write, data = prog)
+summary(model) # NÃO calcula p-valor!
+
+# Calcular Z de Wald e p-valor bilateral:
+z &lt;- summary(model)$coefficients /
+     summary(model)$standard.errors
+p &lt;- (1 - pnorm(abs(z), 0, 1)) * 2
+exp(coef(model)) # Razões de Chances (OR)</pre>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>No <code>VGAM</code>, a referência padrão é a última coluna; no <code>nnet</code>, define-se com <code>relevel()</code>.</span><span>9 / 12</span></div>
+      </section>
+
+      <!-- SLIDE 10: PROG.DTA SAÍDA E CONTAS -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">09 · Leitura de Saída do R (Slides 27–30)</div>
+          <h1 class="s-title">Exemplo <code>prog.dta</code> ($n = 200$): Teste de Wald na Mão</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2-wide">
+            <pre class="code">Coefficients (Ref. = academic):
+         (Intercept) sexofem sesmiddle seshigh    write
+general       2.8538  0.0799   -0.5190 -1.1473  -0.0590
+vocation      5.3429  0.6063    0.4069 -0.8192  -0.1246
 
 Std. Errors:
-general       1.1665     0.3968    0.4507  0.5229   0.0224
-vocation      1.1763     0.4226    0.4864  0.6070   0.0239
+general       1.1665  0.3968    0.4507  0.5229   0.0224
+vocation      1.1763  0.4226    0.4864  0.6070   0.0239
+
 Residual Deviance: 357.718 | AIC: 377.718</pre>
-            <p style="font-size:0.81rem; color:var(--crimson); margin-top:5px;"><strong>ATENÇÃO (Slide 28):</strong> <code>summary(model)</code> <strong>NÃO calcula p-valor!</strong> Calcular na mão via Wald: $Z = \hat{\beta}/\text{EP}$ (significativo a 5% se $|Z| > 1{,}96$).</p>
-          </div>
-
-          <div class="card teal">
-            <h2>Conta na Mão + Interpretações Exatas</h2>
-            <ul class="bullets">
-              <li><strong><code>write</code> em general:</strong> $Z = \frac{-0{,}0590}{0{,}0224} = \mathbf{-2{,}64}$ ($p = 0{,}0084$); $\widehat{OR} = e^{-0{,}059} = \mathbf{0{,}943}$.<br/><em>"Cada +1 ponto em escrita reduz em <strong>5,7%</strong> a chance de escolher general em relação a academic."</em></li>
-              <li><strong><code>write</code> em vocation:</strong> $Z = \frac{-0{,}1246}{0{,}0239} = \mathbf{-5{,}21}$ ($p < 0{,}001$); $\widehat{OR} = e^{-0{,}125} = \mathbf{0{,}883}$ ($-11{,}7\%$ vs academic).</li>
-              <li><strong><code>ses = high</code> em general:</strong> $Z = \frac{-1{,}1473}{0{,}5229} = \mathbf{-2{,}19}$ ($p = 0{,}028$); $\widehat{OR} = \mathbf{0{,}317}$ ($-68{,}3\%$ vs ses low).</li>
-              <li><strong>VGAM (<code>vglm</code>, Slide 23):</strong> referência padrão é a <strong>ÚLTIMA</strong> categoria (mudar com <code>refLevel = 2</code>).</li>
-            </ul>
+            <div>
+              <div class="sec-h good">Contas na Mão &amp; Interpretação</div>
+              <ul class="list">
+                <li><strong><code>write</code> (general):</strong> $Z = \frac{-0{,}0590}{0{,}0224} = \mathbf{-2{,}64}$ ($|Z| > 1{,}96 \Rightarrow p = 0{,}0084$).<br/>$\widehat{OR} = e^{-0{,}059} = \mathbf{0{,}943}$ ($-5{,}7\%$ na chance de general vs academic por $+1$ ponto).</li>
+                <li><strong><code>write</code> (vocation):</strong> $Z = \frac{-0{,}1246}{0{,}0239} = \mathbf{-5{,}21}$ ($p < 0{,}001$); $\widehat{OR} = \mathbf{0{,}883}$ ($-11{,}7\%$ vs academic).</li>
+                <li><strong><code>ses = high</code> (general):</strong> $Z = \frac{-1{,}1473}{0{,}5229} = \mathbf{-2{,}19}$ ($p = 0{,}028$); $\widehat{OR} = \mathbf{0{,}317}$ ($-68{,}3\%$ vs ses low).</li>
+                <li><strong><code>sexo</code> e <code>ses = middle</code>:</strong> $|Z| < 1{,}96 \Rightarrow$ não significativos.</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>No nnet: <code>z &lt;- coef/se</code> e <code>p &lt;- (1 - pnorm(abs(z))) * 2</code></span>
-        <span>Slide 3 de 5</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Politômica · Teste de Wald na Mão</span><span>10 / 12</span></div>
+      </section>
 
-    <!-- SLIDE 4 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>4. Gráficos Diagnósticos por Logito &amp; Leitura de Tabela RC</h1>
-        <span class="slide-tag">Politômica · 4/5</span>
-      </div>
-      <div class="slide-body">
-        <div class="grid-12">
-          <div class="svg-box">
-            <svg viewBox="0 0 430 220" aria-label="Diagnóstico por Logito">
-              <rect x="0" y="0" width="430" height="220" fill="#ffffff"/>
-              <text x="115" y="16" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a5f">Logito 1 (Cat. 1 vs Ref.)</text>
-              <rect x="34" y="24" width="166" height="156" fill="#fafbfd" stroke="#94a3b8"/>
-              <text x="12" y="102" font-size="9" text-anchor="middle" fill="#475569" transform="rotate(-90 12 102)">Resíduo padronizado²</text>
-              <text x="115" y="198" font-size="9" text-anchor="middle" fill="#475569">Probabilidade estimada</text>
-              <line x1="40" y1="173" x2="192" y2="173" stroke="#1e3a5f" stroke-width="3" stroke-dasharray="2,3"/>
-              <circle cx="48" cy="145" r="2.3" fill="#334155"/><circle cx="54" cy="120" r="2.3" fill="#334155"/>
-              <circle cx="62" cy="152" r="2.3" fill="#334155"/><circle cx="76" cy="162" r="2.3" fill="#334155"/>
-              <circle cx="96" cy="168" r="2.3" fill="#334155"/><circle cx="122" cy="171" r="2.3" fill="#334155"/>
-              <circle cx="46" cy="40" r="3.5" fill="#9b2226"/>
-              <circle cx="64" cy="76" r="3.5" fill="#9b2226"/>
-              <text x="53" y="43" font-size="8.5" fill="#9b2226" font-weight="bold">Aberrante</text>
+      <!-- SLIDE 11: DIAGNÓSTICO E TABELA RC -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">10 · Diagnóstico &amp; Leitura de Artigo (Slides 24–26)</div>
+          <h1 class="s-title">Gráficos por Logito e Tabela de Risco Cardiovascular</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div class="fig">
+              <svg viewBox="0 0 440 230" aria-label="Diagnóstico por Logito">
+                <rect x="0" y="0" width="440" height="230" fill="#ffffff"/>
+                <text x="115" y="18" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f2d52">Logito 1 (Cat. 1 vs Ref.)</text>
+                <rect x="34" y="28" width="168" height="160" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+                <text x="12" y="108" font-size="9.5" text-anchor="middle" fill="#475569" transform="rotate(-90 12 108)">Resíduo padronizado²</text>
+                <text x="118" y="208" font-size="9.5" text-anchor="middle" fill="#475569">Probabilidade estimada</text>
+                <line x1="42" y1="180" x2="194" y2="180" stroke="#0f2d52" stroke-width="3" stroke-dasharray="2,4"/>
+                <circle cx="50" cy="150" r="2.5" fill="#475569"/><circle cx="58" cy="126" r="2.5" fill="#475569"/>
+                <circle cx="72" cy="162" r="2.5" fill="#475569"/><circle cx="96" cy="172" r="2.5" fill="#475569"/>
+                <circle cx="48" cy="46" r="4" fill="#9b1c1c"/>
+                <text x="56" y="49" font-size="9" fill="#9b1c1c" font-weight="700">Aberrante</text>
 
-              <text x="325" y="16" font-size="11" font-weight="bold" text-anchor="middle" fill="#1d6f5c">Logito 2 (Cat. 2 vs Ref.)</text>
-              <rect x="242" y="24" width="166" height="156" fill="#fafbfd" stroke="#94a3b8"/>
-              <text x="325" y="198" font-size="9" text-anchor="middle" fill="#475569">Probabilidade estimada</text>
-              <line x1="248" y1="173" x2="400" y2="173" stroke="#1d6f5c" stroke-width="3" stroke-dasharray="2,3"/>
-              <circle cx="256" cy="135" r="2.3" fill="#334155"/><circle cx="266" cy="150" r="2.3" fill="#334155"/>
-              <circle cx="282" cy="164" r="2.3" fill="#334155"/><circle cx="315" cy="170" r="2.3" fill="#334155"/>
-              <circle cx="372" cy="154" r="2.3" fill="#334155"/>
-              <circle cx="254" cy="44" r="3.5" fill="#9b2226"/>
-              <circle cx="374" cy="96" r="3.5" fill="#9b2226"/>
-              <text x="261" y="47" font-size="8.5" fill="#9b2226" font-weight="bold">Aberrante</text>
-            </svg>
-            <div class="svg-cap"><strong>Slide 26 (Biomatemática):</strong> Diagnóstico feito <strong>separadamente em cada logito</strong>. Pontos muito altos no eixo Y são observações mal ajustadas naquele contraste.</div>
-          </div>
-
-          <div class="card">
-            <h2>Leitura de Tabela de Artigo (Obesidade — Slide 25)</h2>
-            <p style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">Ref. da resposta: <strong>Risco Normal</strong>.</p>
-            <table class="tbl">
-              <thead>
-                <tr><th>Variável</th><th>Aumentado RC (IC95%)</th><th>Alto RC (IC95%)</th><th>Muito Alto RC (IC95%)</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Refeições/dia</td><td><strong>0,642</strong> (0,43–0,97)</td><td><strong>0,596</strong> (0,42–0,84)</td><td>0,813 (0,63–1,05) <em>NS</em></td></tr>
-                <tr><td>% Gordura</td><td><strong>3,330</strong> (2,75–4,03)</td><td><strong>1,926</strong> (1,68–2,21)</td><td><strong>1,378</strong> (1,27–1,49)</td></tr>
-                <tr><td>RCQ Alto vs Baixo</td><td><strong>3,859</strong> (1,14–13,0)</td><td><strong>7,141</strong> (2,78–18,3)</td><td>1,617 (0,89–2,95) <em>NS</em></td></tr>
-              </tbody>
-            </table>
-            <ul class="bullets" style="margin-top:6px;">
-              <li><strong>IC 95% inclui 1</strong> $\Rightarrow$ <strong>não significativo</strong> naquele logito!</li>
-              <li><strong>$\text{RC} < 1$</strong> (ex.: Refeições/dia $= 0{,}60$) $\Rightarrow$ <strong>fator de proteção</strong> ($-40\%$ chance).</li>
-              <li><strong>$\text{RC} > 1$</strong> (ex.: %Gordura $= 3{,}33$) $\Rightarrow$ <strong>fator de risco</strong>.</li>
-            </ul>
+                <text x="330" y="18" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f6b52">Logito 2 (Cat. 2 vs Ref.)</text>
+                <rect x="246" y="28" width="168" height="160" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+                <text x="330" y="208" font-size="9.5" text-anchor="middle" fill="#475569">Probabilidade estimada</text>
+                <line x1="254" y1="180" x2="406" y2="180" stroke="#0f6b52" stroke-width="3" stroke-dasharray="2,4"/>
+                <circle cx="262" cy="144" r="2.5" fill="#475569"/><circle cx="276" cy="162" r="2.5" fill="#475569"/>
+                <circle cx="310" cy="174" r="2.5" fill="#475569"/><circle cx="378" cy="158" r="2.5" fill="#475569"/>
+                <circle cx="258" cy="52" r="4" fill="#9b1c1c"/>
+                <text x="266" y="55" font-size="9" fill="#9b1c1c" font-weight="700">Aberrante</text>
+              </svg>
+              <div class="fig-cap"><strong>Slide 26:</strong> Resíduos padronizados$^2$ vs $\hat{\pi}$ avaliados separadamente em cada logito.</div>
+            </div>
+            <div>
+              <div class="sec-h">Tabela de RC (Ref. = Normal · Slide 25)</div>
+              <table class="clean">
+                <thead>
+                  <tr><th>Variável</th><th>Alto RC (IC 95%)</th><th>Muito Alto RC (IC 95%)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Refeições/dia</td><td><strong>0,596</strong> (0,42–0,84)</td><td>0,813 (0,63–1,05) <em>NS</em></td></tr>
+                  <tr><td>% Gordura</td><td><strong>1,926</strong> (1,68–2,21)</td><td><strong>1,378</strong> (1,27–1,49)</td></tr>
+                  <tr><td>RCQ Alto vs Baixo</td><td><strong>7,141</strong> (2,78–18,3)</td><td>1,617 (0,89–2,95) <em>NS</em></td></tr>
+                </tbody>
+              </table>
+              <ul class="list" style="margin-top:10px;">
+                <li><strong>IC 95% inclui 1</strong> $\Rightarrow$ <strong>não significativo</strong> naquele logito!</li>
+                <li><strong>$\text{RC} < 1$</strong> $\Rightarrow$ fator de proteção; <strong>$\text{RC} > 1$</strong> $\Rightarrow$ fator de risco.</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="slide-footer">
-        <span>MATD50 · Diagnóstico e Interpretação em Logística Politômica</span>
-        <span>Slide 4 de 5</span>
-      </div>
-    </section>
+        <div class="s-foot"><span>Politômica · Diagnóstico e Artigos</span><span>11 / 12</span></div>
+      </section>
 
-    <!-- SLIDE 5 -->
-    <section class="slide">
-      <div class="slide-header">
-        <h1>5. Passo a Passo da Análise Completa (Politômica)</h1>
-        <span class="slide-tag">Politômica · 5/5</span>
-      </div>
-      <div class="slide-body">
-        <div class="steps">
-          <div class="step">
-            <span class="num">Passo 1</span>
-            <h3>Escala &amp; Amostra</h3>
-            Confirmar se a resposta é <strong>nominal</strong> (logito generalizado) ou <strong>ordinal</strong> (odds proporcionais) e se $n$ é grande (se pequeno $\rightarrow$ agrupar categorias e usar binária).
-          </div>
-          <div class="step">
-            <span class="num">Passo 2</span>
-            <h3>Fixar Referência</h3>
-            Escolher categoria basal da resposta: no <code>VGAM</code> é a última (<code>refLevel</code> muda); no <code>nnet</code> usar <code>relevel(y, ref="...")</code>.
-          </div>
-          <div class="step">
-            <span class="num">Passo 3</span>
-            <h3>Seleção via ANODEV</h3>
-            Comparar modelos encaixados via <strong>TRV</strong> (lembrando que os g.l. são multiplicados por $r - 1$). Testar interações.
-          </div>
-          <div class="step">
-            <span class="num">Passo 4</span>
-            <h3>Testes de Wald</h3>
-            Obter $Z = \hat{\beta}/\text{EP}$ e p-valor para cada preditor em cada logito (no <code>nnet::multinom</code>, calcular manualmente!).
-          </div>
-          <div class="step">
-            <span class="num">Passo 5</span>
-            <h3>OR e Interpretação</h3>
-            Exponenciar coeficientes: <code>exp(coef)</code>. Sempre dizer <em>"chance da categoria $k$ em relação à referência $r$"</em>. Entre 2 não-referências: $\exp(\hat{\beta}_A - \hat{\beta}_B)$.
-          </div>
-          <div class="step">
-            <span class="num">Passo 6</span>
-            <h3>Diagnóstico por Logito</h3>
-            Avaliar resíduos padronizados$^2$ vs $\hat{\pi}$ <strong>separadamente para cada logito</strong> para identificar observações aberrantes/influentes.
+      <!-- SLIDE 12: PASSO A PASSO -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">11 · Roteiro Completo</div>
+          <h1 class="s-title">Passo a Passo da Análise em Logística Politômica</h1>
+        </div>
+        <div class="s-body">
+          <div class="flow">
+            <div class="flow-item">
+              <div class="flow-num">Passo 1</div>
+              <h3>Escala &amp; Amostra</h3>
+              <p>Confirmar escala <strong>nominal</strong> (logito generalizado) e $n$ grande. Se faltar dados, agrupar categorias e usar binária.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 2</div>
+              <h3>Definir Referência</h3>
+              <p>Escolher categoria basal: no <code>VGAM</code> é a última (<code>refLevel</code>); no <code>nnet</code> usar <code>relevel(y, ref=...)</code>.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 3</div>
+              <h3>Seleção via ANODEV</h3>
+              <p>Comparar modelos encaixados via TRV lembrando que os g.l. são multiplicados por $(r - 1)$.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 4</div>
+              <h3>Testes de Wald</h3>
+              <p>Calcular $Z = \hat{\beta}/\text{EP}$ e p-valor em cada logito (obrigatório fazer manualmente no <code>nnet::multinom</code>!).</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 5</div>
+              <h3>OR &amp; Interpretação</h3>
+              <p>Exponenciar coeficientes ($\exp(\hat{\beta})$). Sempre citar a categoria de referência. Entre 2 não-ref.: $\exp(\hat{\beta}_A - \hat{\beta}_B)$.</p>
+            </div>
+            <div class="flow-item">
+              <div class="flow-num">Passo 6</div>
+              <h3>Diagnóstico por Logito</h3>
+              <p>Avaliar resíduos padronizados$^2$ vs $\hat{\pi}$ separadamente para cada logito buscando observações aberrantes.</p>
+            </div>
           </div>
         </div>
+        <div class="s-foot"><span>Fim do Bloco 02 — Próximo: 03 · Contagem, Taxas e Log-Linear</span><span>12 / 12</span></div>
+      </section>
 
-        <div class="card crimson">
-          <h2>Pegadinhas Clássicas de Prova Manual (Politômica)</h2>
-          <ul class="bullets">
-            <li>Esquecer de multiplicar $\Delta\text{g.l.}$ por $(r - 1)$ na tabela ANODEV.</li>
-            <li>Dividir $\hat{\beta}_3/\hat{\beta}_2$ para comparar Escola 3 vs 2 $\rightarrow$ ERRADO! O certo é $\exp(\hat{\beta}_3 - \hat{\beta}_2)$.</li>
-            <li>Interpretar OR sem citar qual é a <strong>categoria de referência</strong> da variável resposta.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>Fim do Deck 02 — Próximo: 03 · Contagem, Taxas (Offset) e Modelos Log-Lineares</span>
-        <span>Slide 5 de 5</span>
-      </div>
-    </section>
-  </main>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
 
-  <script>
-    (function(){
-      if(localStorage.getItem('matd50_theme')==='dark') document.body.classList.add('dark-soft');
-      const slides = Array.from(document.querySelectorAll('.slide'));
-      let idx = 0, present = false;
-      const counter = document.getElementById('counter');
-      const btnMode = document.getElementById('btnMode');
-      function render(){
-        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-        counter.textContent = present ? `${idx + 1} / ${slides.length}` : `Todos (${slides.length})`;
-        btnMode.textContent = present ? 'Ver Todos' : 'Modo Apresentação';
-      }
-      document.getElementById('btnPrev').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx - 1 + slides.length) % slides.length; render(); };
-      document.getElementById('btnNext').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx + 1) % slides.length; render(); };
-      btnMode.onclick = () => { present = !present; document.body.classList.toggle('present-mode', present); render(); };
-      document.addEventListener('keydown', e => {
-        if(!present) return;
-        if(e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); idx = Math.min(slides.length - 1, idx + 1); render(); }
-        if(e.key === 'ArrowLeft') { e.preventDefault(); idx = Math.max(0, idx - 1); render(); }
-        if(e.key === 'Escape') { present = false; document.body.classList.remove('present-mode'); render(); }
-      });
-      render();
-    })();
-  </script>
+  <script src="slides.js"></script>
 </body>
 </html>

@@ -3,327 +3,523 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MATD50 MLG — Portal P3 (Slides, Resumo 1 Folha &amp; Quiz Manual)</title>
-  <link rel="stylesheet" href="shared.css" />
+  <title>MATD50 MLG — Portal de Estudo P3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="window.__katexReady = true; renderAllMath();"></script>
+    onload="window.__katexReady = true; renderMath();"></script>
   <style>
-    .site-header {
-      background: var(--paper);
-      border-bottom: 2px solid var(--navy);
-      padding: 16px 24px;
+    :root {
+      --canvas: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --accent: #0f2d52;
+      --accent-soft: #f0f5fa;
+      --good: #0f6b52;
+      --good-soft: #eff8f5;
+      --warn: #9a5b13;
+      --warn-soft: #fdf6ec;
+      --bad: #9b1c1c;
+      --bad-soft: #fef2f2;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
     }
-    .site-header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .site-header h1 { font-size: 1.35rem; color: var(--navy); }
-    .site-header p { font-size: 0.86rem; color: var(--muted); }
 
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn {
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
       font-family: var(--sans);
-      font-size: 0.88rem;
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav Minimalista */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topnav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
       font-weight: 700;
-      padding: 8px 15px;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .brand span { font-weight: 400; color: var(--muted); font-size: 0.86rem; }
+
+    .nav-tabs { display: flex; gap: 6px; }
+    .nav-tab {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      padding: 7px 14px;
       border-radius: 7px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--navy);
       cursor: pointer;
     }
-    .tab-btn:hover { background: var(--navy-soft); }
-    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .nav-tab:hover { color: var(--ink); background: var(--surface); }
+    .nav-tab.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 
-    .container { max-width: 1200px; margin: 20px auto 44px; padding: 0 18px; }
-    .panel { display: none; }
-    .panel.active { display: block; }
+    .main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
 
-    .deck-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .deck-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--navy);
-      border-radius: 9px;
-      padding: 16px 18px;
+    /* Cabeçalho de seção */
+    .hero { margin-bottom: 36px; }
+    .hero-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .hero p {
+      margin-top: 10px;
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    /* Lista editorial dos 4 Decks de Slides */
+    .deck-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .deck-item {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .deck-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30, 58, 95, 0.1); }
-    .deck-card .num { font-size: 0.76rem; font-weight: 700; color: var(--teal); text-transform: uppercase; }
-    .deck-card h2 { font-size: 1.06rem; color: var(--navy); }
-    .deck-card p { font-size: 0.84rem; color: var(--muted); flex: 1; }
-    .deck-card .go { font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-top: 4px; }
-
-    .sheet {
-      background: var(--paper);
+      gap: 10px;
+      padding: 24px 26px;
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 32px 40px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--canvas);
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .sheet-head {
+    .deck-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(15, 45, 82, 0.07);
+    }
+    .deck-meta {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid var(--navy);
-      padding-bottom: 12px;
-      margin-bottom: 24px;
-      gap: 12px;
-      flex-wrap: wrap;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
     }
-    .sheet-head h2 { font-size: 1.65rem; font-weight: 600; color: var(--navy); }
-    .sheet-grid { display: flex; flex-direction: column; gap: 26px; }
-    .sheet-box {
-      border: none;
-      border-bottom: 1px solid var(--line-soft);
-      border-radius: 0;
-      padding: 0 0 22px 0;
-      background: transparent;
-      font-size: 1rem;
-      line-height: 1.72;
-    }
-    .sheet-box:last-child { border-bottom: none; padding-bottom: 0; }
-    .sheet-box h3 {
-      font-size: 1.38rem;
-      font-weight: 600;
-      color: var(--navy);
-      border-bottom: none;
-      padding-bottom: 0;
-      margin-bottom: 12px;
-    }
-    .sheet-box ul { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .deck-meta .count { color: var(--muted); }
+    .deck-item h2 { font-size: 1.22rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+    .deck-item p { font-size: 0.92rem; color: var(--muted); line-height: 1.58; flex: 1; }
+    .deck-cta { font-size: 0.88rem; font-weight: 600; color: var(--accent); margin-top: 4px; }
 
-    .quiz-bar {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .filters { display: flex; gap: 7px; flex-wrap: wrap; }
-    .chip {
+    /* Botões gerais */
+    .btn {
       font-family: var(--sans);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #fff;
+      padding: 9px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--canvas);
       color: var(--ink);
       cursor: pointer;
     }
-    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn:hover { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #0a203b; color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .score-pill {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--navy);
-      background: var(--navy-soft);
-      padding: 6px 14px;
-      border-radius: 999px;
+    /* Resumo Editorial (1 Folha) */
+    .sheet-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
+    .sheet-sec {
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+    }
+    .sheet-sec:first-of-type { border-top: 2px solid var(--accent); }
+    .sheet-sec h2 {
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+    .sheet-sec ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      color: var(--ink-2);
+      font-size: 0.98rem;
+    }
+    .sheet-sec li { position: relative; padding-left: 18px; }
+    .sheet-sec li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.68em;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .sheet-sec li strong { color: var(--ink); }
 
-    .q-card {
-      background: var(--paper);
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: #f1f5f9;
+      color: var(--accent);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre.q-code {
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      line-height: 1.5;
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 24px 28px;
-      margin-bottom: 18px;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+      color: var(--ink);
     }
-    .q-meta {
+    .katex { font-size: 1.06em; }
+
+    /* Quiz 1 Questão por Vez */
+    .quiz-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .q-stem { font-size: 1.05rem; font-weight: 600; color: #0f172a; margin-bottom: 12px; line-height: 1.62; }
-    .q-opts { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
-    .opt-btn {
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--canvas);
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .q-progress-wrap {
+      margin-bottom: 26px;
+    }
+    .q-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .q-track {
+      height: 5px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .q-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .q-stage {
+      border-top: 2px solid var(--accent);
+      padding-top: 24px;
+    }
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .q-stem {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .q-svg {
+      margin: 14px 0 18px;
+      max-width: 560px;
+    }
+    .q-svg svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .opt {
       text-align: left;
       font-family: var(--sans);
       font-size: 0.96rem;
-      padding: 11px 15px;
+      line-height: 1.52;
+      padding: 13px 16px;
       border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #fafbfd;
+      border: 1px solid var(--line-strong);
+      background: var(--canvas);
       color: var(--ink);
       cursor: pointer;
-      line-height: 1.55;
+      transition: border-color 0.12s ease, background 0.12s ease;
     }
-    .opt-btn:hover:not(:disabled) { background: var(--navy-soft); border-color: var(--navy); }
-    .opt-btn.correct { background: var(--teal-soft); border-color: var(--teal); color: #0f3d32; font-weight: 600; }
-    .opt-btn.wrong { background: var(--crimson-soft); border-color: var(--crimson); color: #7f1d1d; }
-    .q-exp {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 7px;
-      font-size: 0.94rem;
-      background: var(--navy-soft);
-      border-left: 3px solid var(--navy);
-      color: #1e293b;
-      line-height: 1.62;
-    }
-    .q-exp.show { display: block; }
+    .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .opt.correct { background: var(--good-soft); border-color: var(--good); color: #0b4636; font-weight: 500; }
+    .opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: #7f1d1d; }
 
-    @media (max-width: 860px) { .sheet { padding: 20px; } }
+    .q-feedback {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+    .q-feedback.ok { border-left-color: var(--good); background: var(--good-soft); }
+    .q-feedback.err { border-left-color: var(--bad); background: var(--bad-soft); }
+
+    .q-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .summary-box {
+      padding: 28px 0;
+      border-top: 2px solid var(--accent);
+    }
+    .summary-score {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      margin: 8px 0 18px;
+    }
+    .missed-item {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 780px) {
+      .deck-list { grid-template-columns: 1fr; }
+      .topnav-inner { height: auto; padding: 12px 16px; flex-direction: column; align-items: flex-start; }
+    }
+
     @media print {
-      .site-header, .quiz-bar, .no-print { display: none !important; }
-      .container { margin: 0; padding: 0; max-width: none; }
-      .sheet { border: none; padding: 6px; }
-      .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .sheet-box { font-size: 0.72rem; padding: 7px 9px; line-height: 1.35; border: 1px solid var(--line); border-radius: 6px; }
-      .sheet-box h3 { font-size: 0.85rem; margin-bottom: 4px; }
-      .sheet-box ul { gap: 3px; }
-      #panel-resumo { display: block !important; }
-      #panel-slides, #panel-quiz { display: none !important; }
+      .topnav, .no-print { display: none !important; }
+      .main { max-width: none; padding: 0; }
+      #view-resumo { display: block !important; }
+      #view-slides, #view-quiz { display: none !important; }
+      .sheet-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+      .sheet-sec { padding: 8px 0; border-top: 1px solid var(--line-strong); }
+      .sheet-sec h2 { font-size: 0.92rem; margin-bottom: 5px; }
+      .sheet-sec ul { font-size: 0.72rem; gap: 4px; line-height: 1.38; }
+      .hero { margin-bottom: 10px; }
+      .hero h1 { font-size: 1.2rem; }
+      .hero p { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div>
-        <h1>MATD50 · Modelos Lineares Generalizados — Estudo P3</h1>
-        <p>Baseado integralmente nos slides da Profa. Rosemeire L. Fiaccone (UFBA) + Listas 6 e 7</p>
-      </div>
-      <nav class="tabs">
-        <button class="tab-btn active" data-tab="resumo">Resumo em 1 Folha</button>
-        <button class="tab-btn" data-tab="quiz">Quiz Pré-Prova Manual (20)</button>
-        <button class="tab-btn" data-tab="slides">Slides das 4 Aulas</button>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <div class="brand">MATD50 · MLG <span>Estudo P3 — Profa. Rosemeire Fiaccone</span></div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-view="slides">Slides (4 Aulas)</button>
+        <button class="nav-tab" data-view="resumo">Resumo 1 Folha</button>
+        <button class="nav-tab" data-view="quiz">Quiz Manual (25)</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- ABA 1: RESUMO EM 1 FOLHA -->
-    <section class="panel active" id="panel-resumo">
-      <div class="sheet">
-        <div class="sheet-head">
-          <h2>Resumo em 1 Folha — Fórmulas na Mão, Interpretações &amp; Decisões (P3)</h2>
-          <button class="btn btn-primary no-print" onclick="window.print()">Imprimir / Salvar PDF (1 Folha)</button>
-        </div>
-
-        <div class="sheet-grid">
-          <div class="sheet-box">
-            <h3>1. Dose-Resposta (Binomial/$m$ · Slide 18 + Lista 6 Q1–Q3)</h3>
-            <ul>
-              <li><strong>Conceito:</strong> <em>resposta quântica</em> ($y_i/m_i$); $\pi(x) = \int_{-\infty}^{x} f(s)\,ds$ ($f$ = função de tolerância).</li>
-              <li><strong>Ligações:</strong> <strong>Logito</strong> (simétrica, gera <strong>OR</strong>), <strong>Probito</strong> (Normal, simétrica, sem OR direto), <strong>Cloglog</strong> (Valor Extremo, <strong>assimétrica</strong> — Besouros).</li>
-              <li><strong>$DL_{50}$ / $DE_{50}$ na mão:</strong> Logito/Probito $= -\dfrac{\hat{\beta}_1}{\hat{\beta}_2}$ &nbsp;|&nbsp; Cloglog $= \dfrac{-0{,}3665 - \hat{\beta}_1}{\hat{\beta}_2}$.</li>
-              <li><strong>$DL_{100p}$ geral:</strong> $\widehat{DL}_{100p} = \dfrac{F^{-1}(p) - \hat{\beta}_1}{\hat{\beta}_2}$.</li>
-              <li><strong>IC 95% (Método Delta):</strong> $\widehat{DL} \pm 1{,}96\sqrt{D^T(X^T V X)^{-1} D}$, no logito $D = \left[-\dfrac{1}{\beta_2},\; \dfrac{\beta_1 - \ln(p/(1-p))}{\beta_2^2}\right]^T$.</li>
-              <li><strong>Interpretação $\log_2(\text{Dose})$:</strong> $+1$ unidade = <strong>duplicar a dose</strong> $\rightarrow$ multiplica chance por $\exp(\hat{\beta}_2)$.</li>
-              <li><strong>Diagnóstico:</strong> Envelope em <strong>"S"</strong> (Varsóvia, mesmo com $p=0{,}264$!) $\rightarrow$ falta $x^2$. Pontos fora $\rightarrow$ testar <code>cloglog</code> (Besouros) ou <strong>superdispersão</strong> (Rotifers).</li>
-            </ul>
-          </div>
-
-          <div class="sheet-box">
-            <h3>2. Logística Politômica / Multinomial ($r \ge 3$ · Slide 19)</h3>
-            <ul>
-              <li><strong>Nomes:</strong> Saúde = <em>politômica</em>; Finanças = <em>multinomial</em> (Hosmer &amp; Lemeshow, 1989).</li>
-              <li><strong>Nominal:</strong> <strong>Logito Generalizado</strong> $\rightarrow$ $(r - 1)$ logitos simultâneos: $\ln\!\left(\frac{\pi_k}{\pi_r}\right) = \beta_{0k} + \beta_k^T X$ (intercepto e $\beta$ próprios por logito). <strong>Ordinal:</strong> Odds proporcionais (difícil interpretabilidade).</li>
-              <li><strong>Amostra:</strong> exige $n$ grande. Se faltar dados $\rightarrow$ <strong>agrupar categorias</strong> e usar logística dicotômica.</li>
-              <li><strong>Graus de liberdade (ANODEV):</strong> multiplicados por $(r - 1)$! (Ex.: $r=3 \Rightarrow 2\times$ os g.l. da binária.)</li>
-              <li><strong>OR na mão:</strong> vs referência $= \exp(\hat{\beta}_{jk})$; entre 2 não-referências (Esc 3 vs 2) $= \exp(\hat{\beta}_{2k} - \hat{\beta}_{1k})$. Sempre citar a <strong>referência da resposta</strong>!</li>
-              <li><strong>Pegadinha R:</strong> <code>VGAM::vglm</code> (ref = <strong>última</strong> cat., muda com <code>refLevel</code>); <code>nnet::multinom</code> (<code>relevel</code>) <strong>NÃO calcula p-valor</strong> $\rightarrow$ fazer $Z = \hat{\beta}/\text{EP}$ ($|Z| > 1{,}96 \Rightarrow p < 0{,}05$).</li>
-              <li><strong>Diagnóstico:</strong> gráfico de resíduo padronizado$^2$ vs $\hat{\pi}$ <strong>separado por logito</strong>.</li>
-            </ul>
-          </div>
-
-          <div class="sheet-box">
-            <h3>3. Contagem: Poisson, Taxas &amp; Log-Linear (Aulas 20–21 + L6/L7)</h3>
-            <ul>
-              <li><strong>Poisson:</strong> $E(Y) = \text{Var}(Y) = \mu$, $\phi = 1$. Ligação log: $\mu = \exp(X\beta)$. Pesos IWLS: $\mu$ (log), $4$ ($\sqrt{\mu}$), $\mu^{-1}$ (id).</li>
-              <li><strong>Efeito multiplicativo:</strong> $+1$ unid. $\rightarrow \exp(\hat{\beta})$; $+k$ unid. $\rightarrow \exp(k\hat{\beta})$; $-1$ unid. $\rightarrow \exp(-\hat{\beta})$. Dicotômica: <strong>Razão de Médias (RM)</strong>.</li>
-              <li><strong>Bondade de ajuste:</strong> $D = 2\sum y\ln(y/\hat{\mu})$ (com intercepto+log) e $\chi_P^2 = \sum \frac{(y - \hat{\mu})^2}{\hat{\mu}} \sim \chi^2_{n-p}$. <strong>Condição: $\hat{\mu}_i \ge 5$!</strong></li>
-              <li><strong>Resíduos mais indicados:</strong> Componente do desvio padronizado (se $y=0$: $-\frac{\sqrt{2\hat{\mu}}}{\sqrt{1-h_{ii}}}$) e Anscombe.</li>
-              <li><strong>Taxas (Offset):</strong> $\ln(\mu/t) = X\beta \iff \ln(\mu) = X\beta + \ln(t)$ (coef. fixo $= 1$). Testar offset via $H_0: \theta=1$ em $\theta\ln(t)$. $\exp(\hat{\beta}) = \mathbf{IRR}$. Com interação: $\widehat{\text{IRR}}_k = \exp(\hat{\beta}_f + \hat{\beta}_{f:k})$.</li>
-              <li><strong>Log-Linear (tabela $I\times J$):</strong> não distingue resposta/explicativa. Teste de independência = TRV entre <code>A + B</code> e <code>A * B</code>. Se $p > 0{,}05 \rightarrow$ independência.</li>
-            </ul>
-          </div>
-
-          <div class="sheet-box">
-            <h3>4. Superdispersão: Binomial &amp; Contagem (Aulas 22–23 + L7)</h3>
-            <ul>
-              <li><strong>Detecção:</strong> $\text{Var}_{\text{obs}} > \text{Var}_{\text{nom}}$ ($\phi=1$) $\rightarrow D > \text{g.l.}$, $\tilde{\phi}_P = \frac{\chi_P^2}{n-p} > 1$, envelope com pontos fora. Testes: Binomial = <strong>Dean (melhor)</strong>, <strong>Pearson (muito poderoso)</strong>, Escore (Smith &amp; Heitjan: menor poder); Poisson = <code>AER::dispersiontest()</code>.</li>
-              <li><strong>Consequências:</strong> EP subestimado ($\sqrt{\phi}$), IC estreito (falsa precisão), testes liberais (<strong>falsos positivos</strong>), modelos complexos demais.</li>
-              <li><strong>Alertas Rose:</strong> (1) <strong>Não é sinônimo de dependência</strong>; (2) <strong>Etapa 0:</strong> checar omissão de variáveis, interação, ligação e outliers antes de trocar de família!</li>
-              <li><strong>Quasi (Bin/Pois):</strong> $\hat{\beta}$ <strong>idênticos</strong>, $SE_{\text{quasi}} = \sqrt{\tilde{\phi}}\cdot SE$, testes <strong>$t$ e $F$</strong>, <strong>SEM AIC</strong> (<code>NA</code>).</li>
-              <li><strong>Binomial (2 estágios):</strong> <strong>Beta-Binomial</strong> (<code>gamlss</code>, <code>sigma</code> em log, tem AIC, <code>wp()</code>, OR marginal) | <strong>GLMM</strong> (<code>glmer</code>, Quadratura Gaussiana, OLRE <code>(1|id)</code>, OR <strong>condicional</strong>).</li>
-              <li><strong>Contagem:</strong> <strong>Binomial Negativa</strong> (Poisson-Gama, $V = \mu + \mu^2/\phi$, tem AIC, $\alpha = 1/\text{Theta}$ no <code>glm.nb</code> — maior Theta = mais perto da Poisson!) | <strong>ZIP/ZINB</strong> (zeros) | <strong>Hurdle</strong> ($0$ vs $>0$ distintos) | <strong>COM-Poisson</strong> (subdispersão).</li>
-            </ul>
-          </div>
-        </div>
+  <main class="main">
+    <!-- ABA 1: SLIDES -->
+    <section class="view active" id="view-slides">
+      <div class="hero">
+        <div class="hero-kicker">Apresentações 16:9 · Tela Cheia · Zero Rolagem</div>
+        <h1>Decks Completos das 4 Aulas da P3</h1>
+        <p>Cada apresentação foi montada em tela cheia 16:9 com navegação por setas ($\leftarrow$ / $\rightarrow$), fórmulas em KaTeX, saídas reais do R, gráficos em SVG e as palavras exatas dos slides da Profa. Rose.</p>
       </div>
-    </section>
-
-    <!-- ABA 2: QUIZ PRÉ-PROVA MANUAL -->
-    <section class="panel" id="panel-quiz">
-      <div class="quiz-bar">
-        <div class="filters" id="filters">
-          <button class="chip active" data-cat="all">Todos (20)</button>
-          <button class="chip" data-cat="dose">Dose-Resposta (5)</button>
-          <button class="chip" data-cat="poli">Politômica (5)</button>
-          <button class="chip" data-cat="cont">Contagem / Taxas / Log-Linear (5)</button>
-          <button class="chip" data-cat="super">Superdispersão (5)</button>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="score-pill" id="scorePill">Acertos: 0 / 0</span>
-          <button class="btn" id="btnReset">Reiniciar</button>
-        </div>
-      </div>
-      <div id="quizList"></div>
-    </section>
-
-    <!-- ABA 3: SLIDES -->
-    <section class="panel" id="panel-slides">
-      <div class="deck-grid">
-        <a class="deck-card" href="slide_01_dose_resposta.html">
-          <span class="num">Deck 01 · 5 slides</span>
+      <div class="deck-list">
+        <a class="deck-item" href="slide_01_dose_resposta.html">
+          <div class="deck-meta"><span>Bloco 01</span><span class="count">12 slides</span></div>
           <h2>Modelos de Dose-Resposta</h2>
-          <p>Função de tolerância (Logito, Probito, Cloglog), $DL_{100p}/DE_{50}$ e Método Delta na mão, gráficos SVG de curvas e envelopes (Besouros &amp; Varsóvia) e passo a passo.</p>
-          <span class="go">Abrir Slides →</span>
+          <p>Resposta quântica, função de tolerância (Logito, Probito, Cloglog), cálculo manual de $DL_{100p}/DE_{50}$, Método Delta, Besouros, Menarca em Varsóvia (padrão em "S") e Traças.</p>
+          <span class="deck-cta">Abrir apresentação →</span>
         </a>
-        <a class="deck-card" href="slide_02_politomica.html">
-          <span class="num">Deck 02 · 5 slides</span>
+        <a class="deck-item" href="slide_02_politomica.html">
+          <div class="deck-meta"><span>Bloco 02</span><span class="count">12 slides</span></div>
           <h2>Regressão Logística Politômica</h2>
-          <p>Nominal vs. Ordinal, duplicação de g.l. na ANODEV, cálculo manual de OR (inclusive 3 vs 2) e $Z$ de Wald no <code>nnet::multinom</code>, diagnóstico por logito em SVG e passo a passo.</p>
-          <span class="go">Abrir Slides →</span>
+          <p>Nominal vs. Ordinal, requisito amostral, Logito Generalizado, multiplicação dos g.l. na ANODEV, contas de OR (inclusive 3 vs 2), <code>VGAM</code> vs <code>nnet</code> ($Z$ de Wald) e diagnóstico por logito.</p>
+          <span class="deck-cta">Abrir apresentação →</span>
         </a>
-        <a class="deck-card" href="slide_03_contagem.html">
-          <span class="num">Deck 03 · 6 slides</span>
+        <a class="deck-item" href="slide_03_contagem.html">
+          <div class="deck-meta"><span>Bloco 03</span><span class="count">14 slides</span></div>
           <h2>Contagem, Taxas &amp; Log-Linear</h2>
-          <p>Poisson (RM e $e^{k\beta}$), bondade de ajuste ($\hat{\mu}_i \ge 5$), resíduos recomendados, <code>offset(log(t))</code> e IRR com interação, Modelos Log-Lineares $I\times J$, gráficos SVG e passo a passo.</p>
-          <span class="go">Abrir Slides →</span>
+          <p>Poisson, efeitos multiplicativos ($e^{k\beta}$), bondade de ajuste ($\hat{\mu}_i \ge 5$), resíduos recomendados, <code>offset(log(t))</code> e IRR com interação, e modelos log-lineares em tabelas $I \times J$.</p>
+          <span class="deck-cta">Abrir apresentação →</span>
         </a>
-        <a class="deck-card" href="slide_04_superdispersao.html">
-          <span class="num">Deck 04 · 6 slides</span>
+        <a class="deck-item" href="slide_04_superdispersao.html">
+          <div class="deck-meta"><span>Bloco 04</span><span class="count">14 slides</span></div>
           <h2>Superdispersão (Binomial &amp; Contagem)</h2>
-          <p>Causas, consequências, alertas da Rose, testes (Bogutchi/Pearson/<code>dispersiontest</code>), Quasi vs Beta-Binomial vs GLMM vs Binomial Negativa (<code>Theta</code>), envelopes/Worm Plot em SVG e passo a passo.</p>
-          <span class="go">Abrir Slides →</span>
+          <p>Causas, consequências, alertas da Rose, testes (Bogutchi/Pearson/<code>dispersiontest</code>), Quasi vs Beta-Binomial vs GLMM vs Binomial Negativa (<code>Theta</code>), ZIP/ZINB/Hurdle e envelopes/Worm Plot.</p>
+          <span class="deck-cta">Abrir apresentação →</span>
         </a>
       </div>
+    </section>
+
+    <!-- ABA 2: RESUMO 1 FOLHA -->
+    <section class="view" id="view-resumo">
+      <div class="sheet-bar">
+        <div class="hero" style="margin-bottom:0;">
+          <div class="hero-kicker">Folha de Revisão · Prova Manual</div>
+          <h1>Resumo Completo em 1 Folha (P3)</h1>
+          <p>Leitura limpa em coluna única na tela; ao clicar em Imprimir / PDF, ajusta automaticamente para 2×2 em uma única folha.</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+      </div>
+
+      <div class="sheet-print-grid">
+        <div class="sheet-sec">
+          <h2>1. Dose-Resposta (Binomial/$m$ · Slide 18 + Lista 6 Q1–Q3)</h2>
+          <ul>
+            <li><strong>Conceito:</strong> <em>resposta quântica</em> ($y_i/m_i$); $\pi(x) = \int_{-\infty}^{x} f(s)\,ds$, onde $f(s)$ é a função de tolerância.</li>
+            <li><strong>Ligações:</strong> <strong>Logito</strong> (simétrica, gera <strong>OR</strong>), <strong>Probito</strong> (Normal, simétrica, sem OR direto), <strong>Cloglog</strong> (Valor Extremo, <strong>assimétrica</strong> — Besouros).</li>
+            <li><strong>$DL_{50}$ / $DE_{50}$ na mão:</strong> Logito e Probito $= -\dfrac{\hat{\beta}_1}{\hat{\beta}_2}$ &nbsp;|&nbsp; Cloglog $= \dfrac{-0{,}3665 - \hat{\beta}_1}{\hat{\beta}_2}$. Geral: $\widehat{DL}_{100p} = \dfrac{F^{-1}(p) - \hat{\beta}_1}{\hat{\beta}_2}$.</li>
+            <li><strong>IC 95% (Método Delta):</strong> $\widehat{DL} \pm 1{,}96\sqrt{D^T(X^T V X)^{-1} D}$, no logito $D = \left[-\dfrac{1}{\beta_2},\; \dfrac{\beta_1 - \ln(p/(1-p))}{\beta_2^2}\right]^T$.</li>
+            <li><strong>Escala $\log_2(\text{Dose})$:</strong> $+1$ unidade = <strong>duplicar a dose</strong> $\rightarrow$ multiplica a chance por $\exp(\hat{\beta}_2)$.</li>
+            <li><strong>Diagnóstico:</strong> Envelope em <strong>"S"</strong> (Varsóvia, mesmo com $p=0{,}264$!) $\rightarrow$ falta $x^2$. Pontos fora $\rightarrow$ testar <code>cloglog</code> (Besouros) ou <strong>superdispersão</strong> (Rotifers).</li>
+          </ul>
+        </div>
+
+        <div class="sheet-sec">
+          <h2>2. Logística Politômica / Multinomial ($r \ge 3$ · Slide 19)</h2>
+          <ul>
+            <li><strong>Nomenclatura:</strong> Saúde = <em>politômica</em>; Finanças = <em>multinomial</em> (Hosmer &amp; Lemeshow, 1989).</li>
+            <li><strong>Nominal:</strong> <strong>Logito Generalizado</strong> $\rightarrow (r - 1)$ logitos simultâneos $\ln(\pi_k/\pi_r) = \beta_{0k} + \beta_k^T X$ (intercepto e $\beta$ próprios por logito). <strong>Ordinal:</strong> Odds proporcionais (difícil interpretabilidade).</li>
+            <li><strong>Amostra:</strong> exige $n$ grande. Sem dados suficientes $\rightarrow$ <strong>agrupar categorias</strong> e usar logística dicotômica.</li>
+            <li><strong>Graus de liberdade (ANODEV):</strong> multiplicados por $(r - 1)$! (Ex.: $r=3 \Rightarrow 2\times$ os g.l. da binária.)</li>
+            <li><strong>OR na mão:</strong> vs referência $= \exp(\hat{\beta}_{jk})$; entre 2 não-referências (Escola 3 vs 2) $= \exp(\hat{\beta}_{2k} - \hat{\beta}_{1k})$. Sempre citar a <strong>referência da resposta</strong>!</li>
+            <li><strong>R:</strong> <code>VGAM::vglm</code> (ref. = <strong>última</strong> cat., muda com <code>refLevel</code>); <code>nnet::multinom</code> (<code>relevel</code>) <strong>NÃO calcula p-valor</strong> $\rightarrow Z = \hat{\beta}/\text{EP}$ ($|Z| > 1{,}96 \Rightarrow p < 0{,}05$).</li>
+            <li><strong>Diagnóstico:</strong> resíduo padronizado$^2$ vs $\hat{\pi}$ avaliado <strong>separadamente por logito</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="sheet-sec">
+          <h2>3. Contagem: Poisson, Taxas &amp; Log-Linear (Aulas 20–21 + L6/L7)</h2>
+          <ul>
+            <li><strong>Poisson:</strong> $E(Y) = \text{Var}(Y) = \mu$, $\phi = 1$. Ligação log: $\mu = \exp(X\beta)$. Pesos IWLS: $\mu$ (log), $4$ ($\sqrt{\mu}$), $\mu^{-1}$ (identidade).</li>
+            <li><strong>Efeito multiplicativo:</strong> $+1$ unid. $\rightarrow \exp(\hat{\beta})$; $+k$ unid. $\rightarrow \exp(k\hat{\beta})$; $-1$ unid. $\rightarrow \exp(-\hat{\beta})$. Dicotômica: <strong>Razão de Médias (RM)</strong>.</li>
+            <li><strong>Bondade de ajuste:</strong> $D = 2\sum y\ln(y/\hat{\mu})$ (com intercepto+log) e $\chi_P^2 = \sum \frac{(y - \hat{\mu})^2}{\hat{\mu}} \sim \chi^2_{n-p}$. <strong>Condição: $\hat{\mu}_i \ge 5$!</strong></li>
+            <li><strong>Resíduos mais indicados:</strong> Componente do desvio padronizado (se $y=0$: $-\frac{\sqrt{2\hat{\mu}}}{\sqrt{1-h_{ii}}}$) e Anscombe.</li>
+            <li><strong>Taxas (Offset):</strong> $\ln(\mu/t) = X\beta \iff \ln(\mu) = X\beta + \ln(t)$ (coef. fixo $= 1$). Testar offset via $H_0: \theta=1$ em $\theta\ln(t)$. $\exp(\hat{\beta}) = \mathbf{IRR}$. Com interação: $\widehat{\text{IRR}}_k = \exp(\hat{\beta}_f + \hat{\beta}_{f:k})$.</li>
+            <li><strong>Log-Linear (tabela $I\times J$):</strong> não distingue resposta/explicativa. Independência = TRV entre <code>A + B</code> e <code>A * B</code> ($p > 0{,}05 \Rightarrow$ independência).</li>
+          </ul>
+        </div>
+
+        <div class="sheet-sec">
+          <h2>4. Superdispersão: Binomial &amp; Contagem (Aulas 22–23 + L7)</h2>
+          <ul>
+            <li><strong>Detecção:</strong> $\text{Var}_{\text{obs}} > \text{Var}_{\text{nom}}$ ($\phi=1$) $\rightarrow D > \text{g.l.}$, $\tilde{\phi}_P = \frac{\chi_P^2}{n-p} > 1$, envelope com pontos fora. Testes: Binomial = <strong>Dean (melhor)</strong>, <strong>Pearson (muito poderoso)</strong>, Escore (Smith &amp; Heitjan: menor poder); Poisson = <code>AER::dispersiontest()</code>.</li>
+            <li><strong>Consequências:</strong> EP subestimado ($\sqrt{\phi}$), IC estreito (falsa precisão), testes liberais (<strong>falsos positivos</strong>), modelos complexos demais.</li>
+            <li><strong>Alertas Rose:</strong> (1) <strong>Não é sinônimo de dependência</strong>; (2) <strong>Etapa 0:</strong> checar variáveis omitidas, interação, ligação e outliers antes de trocar de família!</li>
+            <li><strong>Quasi (Bin/Pois):</strong> $\hat{\beta}$ <strong>idênticos</strong>, $SE_{\text{quasi}} = \sqrt{\tilde{\phi}}\cdot SE$, testes <strong>$t$ e $F$</strong>, <strong>SEM AIC</strong> (<code>NA</code>).</li>
+            <li><strong>Binomial (2 estágios):</strong> <strong>Beta-Binomial</strong> (<code>gamlss</code>, <code>sigma</code> em log, tem AIC, <code>wp()</code>, OR marginal) | <strong>GLMM</strong> (<code>glmer</code>, Quadratura Gaussiana, OLRE <code>(1|id)</code>, OR <strong>condicional</strong>).</li>
+            <li><strong>Contagem:</strong> <strong>Binomial Negativa</strong> (Poisson-Gama, $V = \mu + \mu^2/\phi$, tem AIC, $\alpha = 1/\text{Theta}$ no <code>glm.nb</code> — maior Theta = mais perto da Poisson!) | <strong>ZIP/ZINB</strong> (zeros) | <strong>Hurdle</strong> ($0$ vs $>0$ distintos) | <strong>COM-Poisson</strong> (subdispersão).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: QUIZ PRÉ-PROVA MANUAL (25 QUESTÕES — 1 POR VEZ) -->
+    <section class="view" id="view-quiz">
+      <div class="hero" style="margin-bottom:20px;">
+        <div class="hero-kicker">Simulado Interativo · Foco 100% em Prova Manual</div>
+        <h1>Quiz Pré-Prova (25 Questões)</h1>
+        <p>Uma questão por vez, com saídas reais do R, tabelas ANODEV, gráficos SVG e gabarito passo a passo no padrão da Profa. Rose.</p>
+      </div>
+
+      <div class="quiz-top">
+        <div class="chips" id="chips">
+          <button class="chip active" data-cat="all">Todos (25)</button>
+          <button class="chip" data-cat="dose">Dose-Resposta (6)</button>
+          <button class="chip" data-cat="poli">Politômica (6)</button>
+          <button class="chip" data-cat="cont">Contagem &amp; Taxas (7)</button>
+          <button class="chip" data-cat="super">Superdispersão (6)</button>
+        </div>
+        <button class="btn" id="btnRestart">Reiniciar</button>
+      </div>
+
+      <div id="quizMount"></div>
     </section>
   </main>
 
@@ -335,29 +531,63 @@
       ],
       throwOnError: false
     };
-
-    function renderAllMath(el) {
+    function renderMath(el) {
       if (window.__katexReady && typeof renderMathInElement === 'function') {
         renderMathInElement(el || document.body, KATEX_OPTS);
       }
     }
 
-    // Troca de abas
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        const panel = document.getElementById('panel-' + btn.dataset.tab);
-        panel.classList.add('active');
-        renderAllMath(panel);
-      };
+    // Navegação entre abas
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        tab.classList.add('active');
+        const v = document.getElementById('view-' + tab.dataset.view);
+        v.classList.add('active');
+        renderMath(v);
+      });
     });
 
-    // Banco de 20 questões focadas em PROVA MANUAL da Profa. Rose
+    // SVGs embutidos para questões gráficas do Quiz
+    const SVG_ENVEL_S = `<svg viewBox="0 0 420 190"><rect width="420" height="190" fill="#ffffff"/>
+      <text x="210" y="18" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f2d52">Envelope Simulado — Modelo Logístico Linear (Idade)</text>
+      <rect x="44" y="28" width="340" height="136" fill="#fdf6ec" stroke="#ebd3b3" rx="4"/>
+      <path d="M 60 144 Q 214 96 368 42" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+      <path d="M 60 158 Q 214 114 368 62" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+      <circle cx="76" cy="154" r="3.4" fill="#9a5b13"/><circle cx="114" cy="146" r="3.4" fill="#9a5b13"/>
+      <circle cx="154" cy="126" r="3.4" fill="#9a5b13"/><circle cx="198" cy="100" r="3.4" fill="#9a5b13"/>
+      <circle cx="246" cy="86" r="3.4" fill="#9a5b13"/><circle cx="298" cy="74" r="3.4" fill="#9a5b13"/>
+      <circle cx="348" cy="64" r="3.4" fill="#9a5b13"/>
+      <text x="214" y="180" font-size="10" text-anchor="middle" fill="#64748b">Percentil da N(0,1) · Deviance = 26,80 (p = 0,264)</text></svg>`;
+
+    const SVG_ENVEL_SUPER = `<svg viewBox="0 0 420 190"><rect width="420" height="190" fill="#ffffff"/>
+      <text x="210" y="18" font-size="11.5" font-weight="600" text-anchor="middle" fill="#9b1c1c">Envelope Simulado — Regressão de Poisson</text>
+      <rect x="44" y="28" width="340" height="136" fill="#fef2f2" stroke="#ecc6c7" rx="4"/>
+      <path d="M 62 128 L 366 64" stroke="#94a3b8" stroke-width="1.2"/>
+      <path d="M 62 142 L 366 78" stroke="#94a3b8" stroke-width="1.2"/>
+      <circle cx="74" cy="158" r="3.4" fill="#9b1c1c"/><circle cx="106" cy="146" r="3.4" fill="#9b1c1c"/>
+      <circle cx="152" cy="122" r="3.2" fill="#334155"/><circle cx="212" cy="100" r="3.2" fill="#334155"/>
+      <circle cx="268" cy="78" r="3.2" fill="#334155"/><circle cx="318" cy="54" r="3.4" fill="#9b1c1c"/>
+      <circle cx="354" cy="36" r="3.4" fill="#9b1c1c"/>
+      <text x="214" y="180" font-size="10" text-anchor="middle" fill="#64748b">Deviance Residual = 235,17 em 84 g.l. (p &lt; 0,0001)</text></svg>`;
+
+    const SVG_WORM = `<svg viewBox="0 0 420 185"><rect width="420" height="185" fill="#ffffff"/>
+      <text x="210" y="18" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f2d52">Worm Plot — wp(fit_bb)</text>
+      <rect x="44" y="28" width="340" height="130" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+      <line x1="44" y1="93" x2="384" y2="93" stroke="#64748b" stroke-width="1.2"/>
+      <path d="M 62 52 Q 214 76 366 52" fill="none" stroke="#0f2d52" stroke-dasharray="5,4" stroke-width="1.2"/>
+      <path d="M 62 134 Q 214 110 366 134" fill="none" stroke="#0f2d52" stroke-dasharray="5,4" stroke-width="1.2"/>
+      <circle cx="88" cy="90" r="3.2" fill="#0f6b52"/><circle cx="136" cy="96" r="3.2" fill="#0f6b52"/>
+      <circle cx="186" cy="91" r="3.2" fill="#0f6b52"/><circle cx="238" cy="95" r="3.2" fill="#0f6b52"/>
+      <circle cx="290" cy="90" r="3.2" fill="#0f6b52"/><circle cx="342" cy="94" r="3.2" fill="#0f6b52"/>
+      <text x="214" y="174" font-size="10" text-anchor="middle" fill="#64748b">Quantis teóricos N(0,1) — Resíduos quantil aleatorizados</text></svg>`;
+
+    // 25 Questões de Prova Manual
     const QUESTIONS = [
+      // DOSE-RESPOSTA (6)
       {
-        cat: 'dose', tag: 'Dose-Resposta · Cálculo na Mão',
+        cat: 'dose', tag: 'Dose-Resposta · Cálculo Manual',
         stem: 'Em um bioensaio com ligação LOGITO, obteve-se $\\hat{\\beta}_1 = -60{,}72$ (intercepto) e $\\hat{\\beta}_2 = 34{,}27$ (dose). Qual é a estimativa da Dose Letal Mediana ($DL_{50}$)?',
         opts: [
           '$\\widehat{DL}_{50} = \\dfrac{60{,}72}{34{,}27} = 1{,}772$',
@@ -366,71 +596,82 @@
           '$\\widehat{DL}_{50} = \\exp(-60{,}72 / 34{,}27) = 0{,}170$'
         ],
         ans: 0,
-        exp: 'No Logito (e no Probito), como $\\ln(0{,}5/0{,}5) = 0$, a fórmula é $\\widehat{DL}_{50} = -\\hat{\\beta}_1 / \\hat{\\beta}_2 = -(-60{,}72)/34{,}27 = 1{,}772$ (Exemplo dos Besouros, Slide 18 p. 16). A constante $-0{,}3665 = \\ln(\\ln 2)$ só entra na ligação Cloglog!'
+        exp: 'No Logito (e no Probito), $\\ln(0{,}5/0{,}5) = 0$, logo $\\widehat{DL}_{50} = -\\hat{\\beta}_1/\\hat{\\beta}_2 = 60{,}72/34{,}27 = 1{,}772$ (Besouros, Slide 18 p. 16).'
       },
       {
         cat: 'dose', tag: 'Dose-Resposta · Diagnóstico Gráfico',
-        stem: 'No estudo da menarca em Varsóvia (modelo logístico linear com idade), a Deviance foi $26{,}80$ ($p = 0{,}264$), mas o gráfico de envelope simulado mostrou uma curvatura sistemática em "S" dentro das bandas. Qual a conduta correta segundo a Profa. Rose?',
+        stem: 'Observe o gráfico de envelope simulado abaixo (ajuste logístico linear para idade da menarca em Varsóvia). Mesmo com $p = 0{,}264$ na deviance, o que você conclui e qual a próxima ação?',
+        svg: SVG_ENVEL_S,
         opts: [
-          'Aceitar o modelo linear sem alterações, pois $p = 0{,}264 > 0{,}05$ garante ajuste perfeito.',
-          'Incluir um termo não-linear (quadrático, $\\text{idade}^2$) no preditor linear e reavaliar o envelope.',
-          'Trocar imediatamente para Binomial Negativa por causa de superdispersão.',
-          'Aplicar transformação raiz quadrada na variável resposta binária.'
+          'O modelo linear está perfeito, pois todos os pontos estão dentro das bandas e $p > 0{,}05$.',
+          'Há tendência sistemática (curvatura em "S") dentro do envelope, sugerindo incluir um termo quadrático ($\\text{idade}^2$).',
+          'Há superdispersão severa; deve-se trocar imediatamente para Binomial Negativa.',
+          'Deve-se remover o intercepto do modelo.'
         ],
         ans: 1,
-        exp: 'Slide 18 (p. 22–23): Mesmo com $p = 0{,}264$ na deviance global, uma tendência sistemática em "S" dentro do envelope indica omissão de termo quadrático ($\\beta_3 x^2$). Ao incluí-lo, a tendência desaparece.'
+        exp: 'Slide 18 (p. 22–23): Palavras da Rose — "Gráfico do envelope simulado indica uma tendência sistemática dentro do envelope gerado, sugerindo inclusão de termo quadrático na parte sistemática."'
       },
       {
-        cat: 'dose', tag: 'Dose-Resposta · Ligação Assimétrica',
-        stem: 'No bioensaio de exposição de besouros a $CS_2$, a ligação Logito gerou Deviance $= 11{,}23$ em $6$ g.l. e pontos escapando na banda superior do envelope. Qual ligação resolve melhor essa assimetria e qual a fórmula de sua $DL_{50}$?',
+        cat: 'dose', tag: 'Dose-Resposta · Ligação Cloglog',
+        stem: 'Na ligação Complementar Log-Log (Valor Extremo), com $\\hat{\\beta}_1 = -39{,}57$ e $\\hat{\\beta}_2 = 22{,}04$, qual é a fórmula correta da Dose Letal Mediana ($DL_{50}$)?',
         opts: [
-          'Probito; $\\widehat{DL}_{50} = -\\hat{\\beta}_1 / \\hat{\\beta}_2$',
-          'Complementar Log-Log (cloglog); $\\widehat{DL}_{50} = [\\ln(\\ln 2) - \\hat{\\beta}_1] / \\hat{\\beta}_2$',
-          'Identidade (Uniforme); $\\widehat{DL}_{50} = (0{,}5 + \\hat{\\beta}_1) / \\hat{\\beta}_2$',
-          'Complementar Log-Log (cloglog); $\\widehat{DL}_{50} = -\\hat{\\beta}_1 / \\hat{\\beta}_2$'
+          '$\\widehat{DL}_{50} = -\\hat{\\beta}_1 / \\hat{\\beta}_2$',
+          '$\\widehat{DL}_{50} = \\dfrac{\\ln(\\ln 2) - \\hat{\\beta}_1}{\\hat{\\beta}_2} = \\dfrac{-0{,}3665 + 39{,}57}{22{,}04} = 1{,}779$',
+          '$\\widehat{DL}_{50} = \\dfrac{0{,}5 - \\hat{\\beta}_1}{\\hat{\\beta}_2}$',
+          '$\\widehat{DL}_{50} = \\exp(-\\hat{\\beta}_1 / \\hat{\\beta}_2)$'
         ],
         ans: 1,
-        exp: 'A ligação Cloglog vem da distribuição de Valor Extremo (assimétrica) e ajusta muito melhor os besouros. Como $\\ln(-\\ln(1-0{,}5)) = \\ln(\\ln 2) \\approx -0{,}3665$, temos $\\widehat{DL}_{50} = [\\ln(\\ln 2) - \\hat{\\beta}_1] / \\hat{\\beta}_2$.'
+        exp: 'Na Cloglog, $\\ln(-\\ln(1 - 0{,}5)) = \\ln(\\ln 2) \\approx -0{,}3665 \\neq 0$! Essa é uma das pegadinhas clássicas de prova manual.'
       },
       {
-        cat: 'dose', tag: 'Dose-Resposta · Interpretação de Saída',
-        stem: 'Na Lista 6 Q1 (Traças), ajustou-se um modelo logístico com preditor $\\log_2(\\text{Dose})$ e obteve-se $\\hat{\\beta} = 1{,}064$ ($\\exp(1{,}064) = 2{,}90$). Como interpretar esse coeficiente?',
+        cat: 'dose', tag: 'Dose-Resposta · Leitura de Saída do R',
+        stem: 'Analise a saída abaixo (Lista 6 Q1 — Traças). Como interpretar o coeficiente de <code>log2Dose</code> ($e^{1{,}064} = 2{,}90$) e o de <code>SexoMacho</code> ($e^{1{,}101} = 3{,}01$)?',
+        code: `Coefficients:\n(Intercept)  -3.4732  (SE = 0.4685, p < 0.001)\nlog2Dose      1.0642  (SE = 0.1311, p < 0.001)\nSexoMacho     1.1007  (SE = 0.3558, p = 0.002)\nResidual deviance: 6.7571 on 9 df (p = 0.6624)`,
         opts: [
-          'Cada $+1\\;\\mu\\text{g}$ na dose aumenta a probabilidade de morte em $2{,}90\\%$.',
-          'Duplicar a dose da substância tóxica multiplica a chance (odds) de morte por $2{,}90$ vezes.',
-          'A dose letal mediana das traças é de $2{,}90\\;\\mu\\text{g}$.',
-          'Cada aumento de $10\\%$ na dose multiplica o número de mortes por $1{,}064$.'
+          'Duplicar a dose multiplica a chance de morte por $2{,}90\\times$; para uma mesma dose, machos têm $3{,}01\\times$ a chance de morte das fêmeas.',
+          'Cada $+1\\,\\mu\\text{g}$ na dose aumenta a probabilidade de morte em $2{,}90\\%$; machos morrem $3{,}01\\%$ a mais.',
+          'O modelo tem forte superdispersão porque a deviance residual é $6{,}76$.',
+          'Os machos têm dose letal mediana $3{,}01$ vezes maior que as fêmeas.'
+        ],
+        ans: 0,
+        exp: 'Aumentar $\\log_2(\\text{Dose})$ em $1$ unidade significa duplicar a dose. No logito, $\\exp(\\hat{\\beta})$ multiplica a chance (odds). E $D = 6{,}76$ em $9$ g.l. ($p = 0{,}66$) indica excelente ajuste.'
+      },
+      {
+        cat: 'dose', tag: 'Dose-Resposta · Método Delta',
+        stem: 'Como se obtém a variância assintótica de $\\widehat{DL}_{100p} = d(\\hat{\\beta})$ para construir o IC 95% no modelo logístico?',
+        opts: [
+          'Somando $\\widehat{\\text{Var}}(\\hat{\\beta}_1) + \\widehat{\\text{Var}}(\\hat{\\beta}_2)$.',
+          'Pelo Método Delta (Taylor de 1ª ordem): $D(\\hat{\\beta})^T (\\mathbf{X}^T\\mathbf{V}\\mathbf{X})^{-1} D(\\hat{\\beta})$, onde $D(\\beta) = \\partial d(\\beta)/\\partial\\beta$.',
+          'Dividindo a Deviance Residual pelos graus de liberdade.',
+          'Exponenciando os extremos do intervalo de confiança de $\\hat{\\beta}_2$.'
         ],
         ans: 1,
-        exp: 'Aumentar $\\log_2(\\text{Dose})$ em $1$ unidade equivale exatamente a duplicar a Dose ($2^1 = 2$). No modelo logístico, $\\exp(\\hat{\\beta})$ multiplica a chance (odds), não a probabilidade.'
+        exp: 'Slide 18 (p. 12): Como $\\widehat{DL}_{100p}$ é função não-linear de $\\hat{\\beta}_1$ e $\\hat{\\beta}_2$, usa-se a aproximação de 1ª ordem em série de Taylor (Método Delta) com a matriz de covariâncias $(\\mathbf{X}^T\\mathbf{V}\\mathbf{X})^{-1}$.'
       },
       {
         cat: 'dose', tag: 'Dose-Resposta · Probito vs Logito',
-        stem: 'Qual afirmação está CORRETA sobre o modelo Probito em ensaios dose-resposta?',
+        stem: 'Qual afirmação sobre a interpretação do modelo Probito é VERDADEIRA?',
         opts: [
-          '$\\exp(\\hat{\\beta}_2)$ fornece diretamente a Razão de Chances (OR) de sucesso.',
-          'Assume função de tolerância Normal $N(\\mu, \\sigma^2)$, onde $\\mu$ é a $DL_{50}$, mas $\\hat{\\beta}_2$ não se interpreta diretamente como OR.',
-          'É uma ligação assimétrica recomendada para caudas pesadas.',
-          'Não permite calcular intervalo de confiança para $DL_{50}$ pelo Método Delta.'
+          '$\\exp(\\hat{\\beta}_2)$ é a Razão de Chances (OR) por aumento unitário na dose.',
+          'Assume tolerância Normal $N(\\mu, \\sigma^2)$ (simétrica); $\\hat{\\beta}_2$ mede variação no escore $z = \\Phi^{-1}(\\pi)$, não gera OR diretamente, interpretando-se via $\\hat{\\pi}(x)$ e $\\widehat{DL}_{50}$.',
+          'Só pode ser usado quando a resposta é assimétrica.',
+          'Não permite estimar $DL_{50}$ pela fórmula $-\\hat{\\beta}_1/\\hat{\\beta}_2$.'
         ],
         ans: 1,
-        exp: 'No Probito, $\\Phi^{-1}(\\pi) = \\beta_1 + \\beta_2 x = (x - \\mu)/\\sigma$ (simétrica). O coeficiente $\\beta_2$ mede variação no quantil normal $z$, não log-odds; por isso interpreta-se via $\\hat{\\pi}(x)$ e $\\widehat{DL}_{50}$.'
+        exp: 'No Probito, $\\Phi^{-1}(\\pi) = \\beta_1 + \\beta_2 x$ com $\\beta_1 = -\\mu/\\sigma$ e $\\beta_2 = 1/\\sigma$. Como $\\Phi^{-1}(0{,}5) = 0$, $\\widehat{DL}_{50} = -\\hat{\\beta}_1/\\hat{\\beta}_2$, mas não há OR direto.'
       },
+
+      // POLITÔMICA (6)
       {
-        cat: 'poli', tag: 'Politômica · Graus de Liberdade (ANODEV)',
-        stem: 'Em um estudo de preferência escolar com resposta nominal de $r = 3$ categorias (Individual, Grupo, Sala de Aula), adiciona-se a variável categórica Escola ($3$ níveis $\\rightarrow 2$ dummies) ao modelo nulo. Quantos graus de liberdade são consumidos ($\\Delta\\text{g.l.}$) nessa inclusão?',
-        opts: [
-          '$2$ graus de liberdade.',
-          '$3$ graus de liberdade.',
-          '$4$ graus de liberdade ($2$ dummies $\\times\\; 2$ logitos simultâneos).',
-          '$6$ graus de liberdade.'
-        ],
+        cat: 'poli', tag: 'Politômica · Graus de Liberdade',
+        stem: 'Em uma regressão logística multinomial com resposta nominal de $r = 3$ categorias, inclui-se uma covariável categórica com $3$ níveis ($2$ dummies). Quantos graus de liberdade são consumidos ($\\Delta\\text{g.l.}$)?',
+        opts: ['$2$ g.l.', '$3$ g.l.', '$4$ g.l. ($2\\text{ dummies} \\times 2\\text{ logitos}$).', '$6$ g.l.'],
         ans: 2,
-        exp: 'Slide 19 (p. 18): Com $r = 3$ categorias, ajustam-se $(r-1) = 2$ logitos simultaneamente. Cada dummy entra nos $2$ logitos com coeficientes distintos, dobrando os parâmetros e os g.l.: $2 \\times 2 = 4$ g.l.'
+        exp: 'Slide 19 (p. 18): Com $r$ categorias, modelam-se $(r-1)$ logitos simultaneamente, multiplicando os parâmetros e g.l. por $(r-1)$. Aqui: $2 \\times (3-1) = 4$ g.l.'
       },
       {
-        cat: 'poli', tag: 'Politômica · Cálculo Manual de OR (Não-Referência)',
-        stem: 'No Logito 1 (Individual vs Sala de Aula), os coeficientes estimados em relação à Escola 1 (referência) foram $\\hat{\\beta}(\\text{Escola 2}) = 1{,}0828$ e $\\hat{\\beta}(\\text{Escola 3}) = 1{,}3147$. Como calcular a Razão de Chances (OR) comparando a Escola 3 com a Escola 2?',
+        cat: 'poli', tag: 'Politômica · Cálculo de OR (Não-Referência)',
+        stem: 'No Logito 1 (Individual vs Sala de Aula), em relação à Escola 1 (ref.), tem-se $\\hat{\\beta}(\\text{Escola 2}) = 1{,}0828$ e $\\hat{\\beta}(\\text{Escola 3}) = 1{,}3147$. Qual é a OR comparando Escola 3 com Escola 2?',
         opts: [
           '$\\exp(1{,}3147 / 1{,}0828) = 3{,}37$',
           '$\\exp(1{,}3147 - 1{,}0828) = \\exp(0{,}2319) = 1{,}26$',
@@ -438,83 +679,110 @@
           '$\\exp(1{,}3147 + 1{,}0828) = 11{,}00$'
         ],
         ans: 1,
-        exp: 'Slide 19 (p. 22): Para comparar dois níveis não-referência no mesmo logito, subtraem-se os coeficientes na escala do logito e exponencia-se: $\\widehat{OR}_{3/2} = \\exp(\\hat{\\beta}_{21} - \\hat{\\beta}_{11}) = \\exp(1{,}3147 - 1{,}0828) = 1{,}26$ ($\\approx 1{,}3$ vezes).'
+        exp: 'Slide 19 (p. 22): Para comparar dois níveis não-referência no mesmo logito, subtraia na escala logito e exponencie: $\\widehat{OR}_{3/2} = \\exp(\\hat{\\beta}_{21} - \\hat{\\beta}_{11}) = 1{,}26$.'
       },
       {
-        cat: 'poli', tag: 'Politômica · Interpretação de Saída (nnet::multinom)',
-        stem: 'Observe a saída parcial de <code>nnet::multinom</code> (referência = "academic"): para <code>write</code> em "general", Coef $= -0{,}0590$ e Std.Error $= 0{,}0224$ ($\\exp(-0{,}059) = 0{,}943$). Como testar significância na mão e interpretar?',
+        cat: 'poli', tag: 'Politômica · Saída do nnet::multinom',
+        stem: 'Observe a saída abaixo de <code>nnet::multinom</code> (ref. = <code>academic</code>). Qual o valor de $Z$ de Wald para <code>write</code> em <code>general</code> e sua interpretação correta?',
+        code: `Coefficients:           write = -0.0590   (exp = 0.943)\nStd. Errors:            write =  0.0224`,
         opts: [
-          '$Z = -0{,}0590 / 0{,}0224 = -2{,}63$ ($|Z| > 1{,}96 \\rightarrow$ significativo a 5%). Cada $+1$ ponto em escrita reduz em $5{,}7\\%$ a chance de escolher general em relação a academic.',
-          'Não é possível testar significância porque o <code>multinom</code> não calcula p-valor.',
+          '$Z = -0{,}0590 / 0{,}0224 = -2{,}63$ ($|Z|>1{,}96$, significativo). Cada $+1$ ponto em escrita reduz em $5{,}7\\%$ a chance de escolher general em relação a academic.',
+          'Não é possível testar significância pois <code>multinom</code> não gera p-valor.',
           '$Z = -0{,}0590 \\times 0{,}0224 = -0{,}0013$ (não significativo).',
-          'Cada $+1$ ponto em escrita aumenta em $94{,}3\\%$ a chance de escolher academic.'
+          'Cada $+1$ ponto em escrita aumenta em $94{,}3\\%$ a chance de escolher general.'
         ],
         ans: 0,
-        exp: 'Slides 28–30: Como <code>summary(multinom)</code> não exibe p-valor, calcula-se o Teste de Wald $Z = \\hat{\\beta}/\\text{EP} = -2{,}63$ ($p = 0{,}0084$). E $\\exp(-0{,}059) = 0{,}943 \\rightarrow$ redução de $(1 - 0{,}943) = 5{,}7\\%$ na chance de general vs academic.'
+        exp: 'Slides 28–30: No <code>nnet::multinom</code>, calcula-se $Z = \\hat{\\beta}/\\text{EP} = -2{,}63$ ($p = 0{,}0084$). E $1 - 0{,}943 = 5{,}7\\%$ de redução na chance de general vs academic.'
       },
       {
-        cat: 'poli', tag: 'Politômica · Requisito Amostral',
-        stem: 'Segundo a Profa. Rose, o que ocorre quando tentamos ajustar um modelo de logitos generalizados com amostra pequena, e qual a alternativa prática recomendada?',
+        cat: 'poli', tag: 'Politômica · Amostra Pequena',
+        stem: 'Se não houver tamanho amostral suficiente para estimar logitos generalizados sem instabilidade, qual alternativa prática a Profa. Rose recomenda?',
         opts: [
-          'Não há problema algum, pois a função de ligação logito é canônica.',
-          'Pode haver problemas na estimação dos parâmetros; a alternativa é simplificar a resposta (agrupar categorias) e usar regressão logística dicotômica.',
-          'Deve-se substituir o modelo por Regressão de Poisson com offset.',
-          'Deve-se obrigatoriamente mudar a escala para ordinal (odds proporcionais).'
+          'Trocar a ligação para complementar log-log.',
+          'Simplificar a estrutura da variável resposta (agrupar categorias) e usar regressão logística dicotômica.',
+          'Usar regressão linear normal com transformação raiz quadrada.',
+          'Adicionar um termo <code>offset</code> no modelo.'
         ],
         ans: 1,
-        exp: 'Slide 19 (p. 15): Como múltiplos logitos são modelados por subpopulação, exige-se amostra grande. Sem dados suficientes, simplifica-se a resposta agrupando categorias (ex.: dicotomizando).'
+        exp: 'Slide 19 (p. 15): Palavras exatas — "simplificar a estrutura da variável resposta (agrupar categorias) e utilizar, por exemplo, o modelo de regressão logística dicotômica."'
       },
       {
-        cat: 'poli', tag: 'Politômica · Leitura de Tabela de Artigo',
-        stem: 'Na tabela de Risco Cardiovascular (ref. = Normal), a variável "Refeições/dia" apresentou no logito "Alto": $\\text{RC} = 0{,}596$ (IC 95%: $0{,}421 \\text{--} 0{,}843$) e no logito "Muito Alto": $\\text{RC} = 0{,}813$ (IC 95%: $0{,}633 \\text{--} 1{,}045$). Conclui-se que:',
+        cat: 'poli', tag: 'Politômica · Leitura de Tabela RC (Artigo)',
+        stem: 'Na tabela de Risco Cardiovascular (ref. = Normal), "Refeições/dia" teve $\\text{RC} = 0{,}596$ (IC 95%: $0{,}421\\text{--}0{,}843$) em "Alto" e $\\text{RC} = 0{,}813$ (IC 95%: $0{,}633\\text{--}1{,}045$) em "Muito Alto". Conclui-se que:',
         opts: [
+          'É fator de proteção significativo em "Alto" ($-40{,}4\\%$ na chance vs Normal), mas NÃO significativo a 5% em "Muito Alto" (IC inclui 1).',
           'É fator de risco significativo em ambos os logitos.',
-          'É fator de proteção significativo para risco Alto ($-40{,}4\\%$ na chance vs Normal), mas NÃO é estatisticamente significativo a 5% para Muito Alto (IC inclui $1$).',
-          'É não significativo em ambos os logitos pois $\\text{RC} < 1$.',
-          'Indica que fazer mais refeições aumenta em $59{,}6\\%$ o risco Alto.'
+          'Não é significativo em nenhum dos dois logitos porque $\\text{RC} < 1$.',
+          'Aumenta a chance de risco Alto em $59{,}6\\%$.'
         ],
-        ans: 1,
-        exp: 'Slide 19 (p. 25): $\\text{RC} < 1$ com IC inteiramente abaixo de $1$ indica fator de proteção significativo. Quando o IC 95% contém o valor $1$ ($0{,}633\\text{--}1{,}045$), não há significância estatística a 5%.'
+        ans: 0,
+        exp: 'Slide 19 (p. 25): IC 95% abaixo de $1$ ($\\text{RC} < 1$) indica proteção significativa; IC que inclui $1$ ($0{,}633\\text{--}1{,}045$) indica ausência de significância a 5%.'
       },
       {
-        cat: 'cont', tag: 'Contagem · Interpretação com Mudança de Escala',
-        stem: 'No ajuste Poisson dos rolos de tecido (Lista 7 Q4), o coeficiente de comprimento (em metros) foi $\\hat{\\beta} = 0{,}00193$. Qual o efeito multiplicativo esperado no número médio de falhas para um aumento de $100$ metros no comprimento?',
+        cat: 'poli', tag: 'Politômica · ANODEV Escolas',
+        stem: 'Na ANODEV das Escolas (Slide 18), o modelo $X_1 + X_2$ teve Deviance $= 666{,}93$ ($4$ g.l.) e o saturado $X_1 + X_2 + X_1*X_2$ teve Deviance $= 665{,}16$ ($0$ g.l.). Qual a conclusão sobre a interação?',
         opts: [
-          '$100 \\times 0{,}00193 = 0{,}193$ (aumento de $0{,}193$ falhas).',
+          '$\\Delta D = 1{,}78$ em $4$ g.l. (não significativo) $\\Rightarrow$ descartar a interação e manter o modelo aditivo $X_1 + X_2$.',
+          'Deve-se manter o modelo saturado pois sua deviance residual é menor.',
+          'Há superdispersão porque $666{,}93 \\gg 4$.',
+          'A interação é altamente significativa porque $\\Delta\\text{g.l.} = 4$.'
+        ],
+        ans: 0,
+        exp: 'Slide 19 (p. 18): $\\Delta D = 666{,}93 - 665{,}16 = 1{,}78$ com $4$ g.l. ($p \\approx 0{,}78 \\gg 0{,}05$). A interação não melhora o ajuste; mantém-se o modelo aditivo.'
+      },
+
+      // CONTAGEM, TAXAS E LOG-LINEAR (7)
+      {
+        cat: 'cont', tag: 'Contagem · Mudança de Escala (+k)',
+        stem: 'No ajuste Poisson dos rolos de tecido, o coeficiente de comprimento (em metros) foi $\\hat{\\beta} = 0{,}00193$. Qual o efeito multiplicativo esperado no nº médio de falhas para $+100$ metros?',
+        opts: [
+          '$100 \\times 0{,}00193 = 0{,}193$',
           '$\\exp(100 \\times 0{,}00193) = \\exp(0{,}193) = 1{,}213$ (aumento médio de $21{,}3\\%$).',
-          '$100 \\times \\exp(0{,}00193) = 100{,}19$.',
-          '$\\exp(0{,}00193) / 100 = 0{,}010$.'
+          '$100 \\times \\exp(0{,}00193) = 100{,}19$',
+          '$\\exp(0{,}00193) / 100 = 0{,}010$'
         ],
         ans: 1,
-        exp: 'Aula 20 (Slide 19): Para um aumento de $k$ unidades em $x$, o efeito multiplicativo na média é $\\exp(k\\beta_1)$. Logo, para $k = 100\\text{ m}$: $\\exp(100 \\times 0{,}00193) = 1{,}213 \\rightarrow +21{,}3\\%$.'
+        exp: 'Aula 20 (Slide 19): Para aumento de $k$ unidades em $x$, o efeito multiplicativo na média é $e^{k\\beta_1} = e^{0{,}193} = 1{,}213$ (+21,3%).'
       },
       {
-        cat: 'cont', tag: 'Contagem · Bondade de Ajuste (Condição)',
-        stem: 'Para que a Deviance Residual ($G^2$) e o Qui-Quadrado de Pearson ($\\chi_P^2$) na Regressão de Poisson sigam aproximadamente distribuição $\\chi^2$ com $(n - p)$ graus de liberdade, qual condição prática a Profa. Rose destaca nos slides?',
+        cat: 'cont', tag: 'Contagem · Condição de Bondade de Ajuste',
+        stem: 'Qual condição prática a Profa. Rose destaca para que a Deviance ($G^2$) e Pearson ($\\chi_P^2$) na Poisson sigam aproximadamente $\\chi^2_{n-p}$?',
         opts: [
-          'Que a média amostral seja maior que a variância amostral.',
+          'Que $\\text{Var}(Y) > E(Y)$.',
           'Que as contagens esperadas satisfaçam $\\hat{\\mu}_i \\ge 5$.',
-          'Que o modelo não tenha intercepto.',
-          'Que todas as covariáveis sejam contínuas.'
+          'Que o modelo use ligação identidade.',
+          'Que não haja intercepto no preditor linear.'
         ],
         ans: 1,
-        exp: 'Aula 20 (Slide 26) e Aula 21 (Slide 9): A aproximação assintótica de $D$ e $\\chi_P^2$ pela distribuição qui-quadrado requer $\\hat{\\mu}_i \\ge 5$ (evitar dados excessivamente esparsos).'
+        exp: 'Aula 20 (Slide 26) e Aula 21 (Slide 9): A aproximação assintótica $\\chi^2_{n-p}$ exige $\\hat{\\mu}_i \\ge 5$.'
       },
       {
-        cat: 'cont', tag: 'Taxas (Offset) · Conceito e Teste Formal',
-        stem: 'Ao modelar taxas de mortalidade ($\\text{mortes} / \\text{Pop}$) via Poisson, incluímos <code>offset(log(Pop))</code> no modelo. O que caracteriza o offset e como testar formalmente se $\\log(\\text{Pop})$ deve mesmo entrar como offset?',
+        cat: 'cont', tag: 'Contagem · Resíduos Recomendados',
+        stem: 'Qual resíduo a Profa. Rose aponta como um dos MAIS recomendados para Poisson, e qual sua fórmula no caso especial $y_i = 0$?',
         opts: [
-          'É uma covariável comum com coeficiente livre; testa-se $H_0: \\theta = 0$.',
-          'É um termo de ajuste com coeficiente fixado em $1$; testa-se incluindo $\\theta\\log(\\text{Pop})$ no modelo e testando $H_0: \\theta = 1$.',
-          'É o inverso da variância; testa-se via <code>dispersiontest()</code>.',
-          'Serve apenas para corrigir superdispersão em tabelas $2\\times 2$.'
+          'Resíduo ordinário; $y_i - \\hat{\\mu}_i = -\\hat{\\mu}_i$.',
+          'Componente do desvio padronizado (e Anscombe); para $y_i = 0$, $t_{D_i} = -\\dfrac{\\sqrt{2\\hat{\\mu}_i}}{\\sqrt{1 - h_{ii}}}$.',
+          'Resíduo de Pearson simples; $e_i = -\\hat{\\mu}_i$.',
+          'Resíduo quantil aleatorizado; $t_i = 0$.'
         ],
         ans: 1,
-        exp: 'Aula 21 (Slides 17 e 26): $\\ln(\\mu_i/t_i) = X\\beta \\iff \\ln(\\mu_i) = X\\beta + \\ln(t_i)$, logo o offset tem coeficiente fixo igual a $1$. Incluir $\\theta\\log(t_i)$ e não rejeitar $H_0: \\theta = 1$ confirma o uso como offset.'
+        exp: 'Aula 21 (Slides 11–12): Componente do desvio padronizado e Anscombe são os mais indicados para detectar heterogeneidade e outliers na Poisson.'
       },
       {
-        cat: 'cont', tag: 'Taxas · IRR com Interação (Lista 7 Q3)',
-        stem: 'Nos médicos ingleses, a interação <code>fumante:idade</code> foi significativa ($p = 0{,}0164$). Sendo $\\hat{\\beta}(\\text{fumante}) = 1{,}747$ (ref. 35–44 anos) e $\\hat{\\beta}(\\text{fumante:45–54}) = -0{,}987$, qual é a IRR de fumar na faixa de 45–54 anos?',
+        cat: 'cont', tag: 'Taxas · Offset e Teste de H₀: θ = 1',
+        stem: 'O que caracteriza o termo <code>offset(log(t))</code> na modelagem de taxas via Poisson e como testar formalmente se $\\ln(t_i)$ deve entrar como <em>offset</em>?',
+        opts: [
+          'Tem coeficiente fixo igual a $1$; testa-se incluindo $\\theta\\ln(t_i)$ como covariável livre e testando $H_0: \\theta = 1$.',
+          'Tem coeficiente livre estimado por MV; testa-se $H_0: \\theta = 0$.',
+          'É o inverso da média; testa-se via <code>dispersiontest()</code>.',
+          'Serve apenas para tabelas $2\\times 2$ com $n$ fixo.'
+        ],
+        ans: 0,
+        exp: 'Aula 21 (Slides 17 e 26): $\\ln(\\mu_i/t_i) = X\\beta \\iff \\ln(\\mu_i) = X\\beta + 1\\cdot\\ln(t_i)$. Não rejeitar $H_0: \\theta = 1$ confirma taxa constante (tempos exponenciais).'
+      },
+      {
+        cat: 'cont', tag: 'Taxas · IRR com Interação (Médicos)',
+        stem: 'Nos médicos ingleses, a interação <code>fumante:idade</code> foi significativa ($p = 0{,}0164$). Sendo $\\hat{\\beta}(\\text{fumante}) = 1{,}747$ (ref. 35–44) e $\\hat{\\beta}(\\text{fumante:45–54}) = -0{,}987$, qual a IRR de fumar em 45–54 anos?',
         opts: [
           '$\\exp(1{,}747) = 5{,}74$',
           '$\\exp(-0{,}987) = 0{,}37$',
@@ -522,71 +790,101 @@
           '$\\exp(1{,}747) + \\exp(-0{,}987) = 6{,}11$'
         ],
         ans: 2,
-        exp: 'Com interação significativa, soma-se o efeito principal com o termo de interação na escala log antes de exponenciar: $\\widehat{\\text{IRR}} = \\exp(\\hat{\\beta}_{\\text{fumante}} + \\hat{\\beta}_{\\text{interação}}) = \\exp(1{,}747 - 0{,}987) = 2{,}14$.'
+        exp: 'Com interação significativa, soma-se o efeito principal e o termo de interação na escala log antes de exponenciar: $\\widehat{\\text{IRR}} = \\exp(1{,}747 - 0{,}987) = 2{,}14$.'
       },
       {
-        cat: 'cont', tag: 'Log-Linear · Tabela de Contingência',
-        stem: 'No modelo log-linear de Poisson para tabela de contingência (Gênero vs Crença), <code>anova(mod.0, mod.1, test="Chisq")</code> entre <code>y ~ genero + crenca</code> e <code>y ~ genero * crenca</code> retornou Deviance $= 0{,}162$ ($1$ g.l., $p = 0{,}6873$). Qual a conclusão?',
+        cat: 'cont', tag: 'Log-Linear · Saída de Tabela de Contingência',
+        stem: 'Analise a saída abaixo de um modelo log-linear de Poisson (Gênero vs Crença, Agresti). Qual a conclusão correta?',
+        code: `anova(mod.0, mod.1, test = "Chisq")\n  Resid.Df Resid.Dev Df Deviance Pr(>Chi)\n1        1     0.162\n2        0     0.000  1    0.162  0.68733`,
         opts: [
-          'Há forte associação entre gênero e crença; deve-se manter o modelo saturado.',
-          'Não se rejeita a hipótese de independência; não há evidência de associação entre gênero e crença (prefere-se <code>mod.0</code>).',
-          'Há superdispersão severa porque a deviance de <code>mod.1</code> é zero.',
-          'Deve-se definir gênero como resposta e crença como offset.'
+          'Rejeita-se independência; há forte associação entre gênero e crença.',
+          'Não se rejeita independência ($p = 0{,}687 > 0{,}05$); prefere-se <code>mod.0</code> (sem associação entre gênero e crença).',
+          'Há superdispersão porque <code>mod.1</code> tem Deviance $= 0$.',
+          'Gênero deve entrar como <code>offset</code>.'
         ],
         ans: 1,
-        exp: 'Aula 21 (Slides 36–38): No modelo log-linear, a interação mede o desvio da independência. Como $p = 0{,}6873 > 0{,}05$ (e AIC de <code>mod.0</code> é menor), não se rejeita independência.'
+        exp: 'Aula 21 (Slides 36–38): A interação no modelo log-linear testa o desvio da independência. Com $p = 0{,}6873$, não há evidência de associação.'
       },
       {
-        cat: 'super', tag: 'Superdispersão · Consequências & Etapa 0',
-        stem: 'Ao ajustar um MLG de Poisson, encontra-se Deviance Residual $= 180$ em $60$ g.l. ($D/\\text{gl} = 3{,}0$). Qual afirmação está TOTALMENTE CORRETA segundo a Profa. Rose?',
+        cat: 'cont', tag: 'Contagem · Observações Influentes',
+        stem: 'Após identificar dois pontos candidatos a influentes no gráfico de Cook (ex.: áreas #20 e #43 em <code>store.dta</code>), qual é a estratégia obrigatória para concluir se eles são realmente influentes?',
         opts: [
-          'Isso prova definitivamente que há dependência entre as observações.',
-          'Antes de trocar de família (Etapa 0), deve-se verificar outliers, variáveis omitidas, interações ou ligação inadequada; se ignorar superdispersão genuína, os erros-padrão ficam subestimados e os testes ficam liberais (falsos positivos).',
-          'Ignorar superdispersão torna os testes conservadores e os ICs largos demais.',
-          'A solução imediata é sempre aplicar $\\log(Y)$ na variável resposta.'
+          'Excluí-los permanentemente da base sem reajustar o modelo.',
+          'Retirar as observações (uma a uma e em conjunto), reajustar o modelo e verificar a variação nos $\\hat{\\beta}$ e se há mudança na conclusão inferencial.',
+          'Trocar a família Poisson por Binomial.',
+          'Apenas reportar o valor de $R^2$ de McFadden.'
         ],
         ans: 1,
-        exp: 'Aula 22 (Slides 8 e 12): Superdispersão NÃO é sinônimo de dependência, e $D > \\text{g.l.}$ pode vir de má especificação/outliers. Ignorá-la subestima EPs, estreita ICs e gera falsos positivos.'
+        exp: 'Aula 20 (Slide 37) e Lista 6 Q4h: Nas áreas #20 e #43 houve variação nos coeficientes, "porém não houve mudança inferencial" — provar isso exige reajustar sem as observações.'
+      },
+
+      // SUPERDISPERSÃO (6)
+      {
+        cat: 'super', tag: 'Superdispersão · Diagnóstico Gráfico',
+        stem: 'Observe o envelope simulado abaixo (ajuste de Poisson para acidentes na Suécia). O que esse padrão visual indica e qual modelo resolve o problema?',
+        svg: SVG_ENVEL_SUPER,
+        opts: [
+          'Ajuste perfeito da Poisson.',
+          'Forte superdispersão (pontos escapam nas duas caudas com inclinação maior que as bandas e $D/\\text{gl} = 2{,}80$); após auditar especificação, ajustar Binomial Negativa.',
+          'Subdispersão; usar COM-Poisson.',
+          'Falta de termo quadrático apenas.'
+        ],
+        ans: 1,
+        exp: 'Aula 23 (Slides 35–39): Na superdispersão, os resíduos ficam mais dispersos verticalmente que o envelope da Poisson. Ao migrar para Binomial Negativa, todos os pontos entram nas bandas.'
       },
       {
-        cat: 'super', tag: 'Superdispersão · Cálculo Manual no Quasi-Binomial',
-        stem: 'Em um modelo Binomial agrupado, $\\hat{\\beta} = -0{,}900$ com $SE = 0{,}020$ e parâmetro de dispersão de Pearson $\\tilde{\\phi} = 9{,}0$. Ao ajustar o modelo Quasi-Binomial, quais serão $\\hat{\\beta}$ e $SE$?',
+        cat: 'super', tag: 'Superdispersão · Cálculo Manual (Quasi)',
+        stem: 'Em um modelo Binomial agrupado, $\\hat{\\beta} = -0{,}900$, $SE = 0{,}020$ e $\\tilde{\\phi}_{\\text{Pearson}} = 9{,}0$. Quais serão $\\hat{\\beta}$, $SE$ e o AIC ao ajustar <code>family = quasibinomial</code>?',
         opts: [
-          '$\\hat{\\beta} = -0{,}300$ e $SE = 0{,}180$',
-          '$\\hat{\\beta} = -0{,}900$ (idêntico!) e $SE = 0{,}020 \\times \\sqrt{9} = 0{,}060$',
-          '$\\hat{\\beta} = -0{,}900$ e $SE = 0{,}020 \\times 9 = 0{,}180$',
-          '$\\hat{\\beta} = -2{,}700$ e $SE = 0{,}060$'
+          '$\\hat{\\beta} = -0{,}900$ (idêntico!), $SE = 0{,}020 \\times \\sqrt{9} = 0{,}060$ e $\\text{AIC} = \\texttt{NA}$ (não possui verossimilhança plena).',
+          '$\\hat{\\beta} = -0{,}900$, $SE = 0{,}020 \\times 9 = 0{,}180$ e AIC menor que o Binomial.',
+          '$\\hat{\\beta} = -0{,}300$, $SE = 0{,}060$ e AIC igual ao Binomial.',
+          '$\\hat{\\beta} = -2{,}700$, $SE = 0{,}020$ e $\\text{AIC} = \\texttt{NA}$.'
         ],
-        ans: 1,
-        exp: 'Aula 22 (Slides 14–15): O modelo Quasi-Binomial (e Quasi-Poisson) NÃO muda os coeficientes $\\hat{\\beta}$, mas multiplica os erros-padrão por $\\sqrt{\\tilde{\\phi}}$ (aqui $\\sqrt{9} = 3 \\rightarrow 0{,}020 \\times 3 = 0{,}060$). Além disso, não calcula AIC!'
+        ans: 0,
+        exp: 'Aula 22 (Slides 14–15): Quasi-Binomial e Quasi-Poisson mantêm $\\hat{\\beta}$ idênticos, multiplicam $SE$ por $\\sqrt{\\tilde{\\phi}}$, usam testes $t$ e $F$, e NÃO calculam AIC.'
       },
       {
-        cat: 'super', tag: 'Superdispersão · Escolha do Modelo (Binomial)',
-        stem: 'Qual modelo controla superdispersão em dados BINOMIAIS ($n_i > 1$) modelando a heterogeneidade da probabilidade $p_i$ via distribuição conjugada Beta, possui verossimilhança plena (AIC/BIC) e usa resíduos quantil aleatorizados (worm plot) no diagnóstico?',
+        cat: 'super', tag: 'Superdispersão · Testes em Binomiais (Bogutchi)',
+        stem: 'No estudo de simulação de Bogutchi, Colosimo & Lamounier (2006) comparando 4 testes de superdispersão em dados binomiais, quais foram as conclusões?',
         opts: [
-          'Quasi-Binomial',
-          'Beta-Binomial (classe GAMLSS)',
-          'Binomial Negativa (<code>MASS::glm.nb</code>)',
-          'COM-Poisson'
+          'Dean (1992) teve o melhor desempenho geral; Pearson mostrou-se muito poderoso e adequado na prática; Smith & Heitjan apresentou menor poder.',
+          'Smith & Heitjan teve o maior poder e Pearson foi descartado por ser antigo.',
+          'Todos os testes identificam exatamente se a causa é dependência ou variável omitida.',
+          'O único teste válido é o <code>AER::dispersiontest()</code>.'
         ],
-        ans: 1,
-        exp: 'Aula 22 (Slides 16 e 23–27): A Beta-Binomial (mistura Binomial-Beta) pertence à classe GAMLSS, tem AIC/BIC, estima <code>sigma</code> em escala log e é diagnosticada por resíduos quantil aleatorizados (<code>plot</code> e <code>wp</code>).'
+        ans: 0,
+        exp: 'Aula 22 (Slides 9–12): Dean foi o melhor; Pearson continuou extremamente poderoso e adequado; Smith & Heitjan teve menor poder. Além disso, a maioria dos testes NÃO identifica a origem do problema.'
       },
       {
-        cat: 'super', tag: 'Superdispersão · Interpretação de Theta (glm.nb)',
-        stem: 'Na saída de <code>MASS::glm.nb(Nclientes ~ Dist1)</code>, aparece <code>Theta: 15.40</code>. O que esse número significa na variância da Binomial Negativa?',
+        cat: 'super', tag: 'Superdispersão · Worm Plot & Beta-Binomial',
+        stem: 'O gráfico abaixo (<code>wp(fit_bb)</code>) foi gerado após ajustar um modelo Beta-Binomial via <code>gamlss(..., family = BB)</code>. Como interpretá-lo e qual detalhe lembrar sobre o parâmetro <code>sigma</code>?',
+        svg: SVG_WORM,
         opts: [
-          '$\\text{Var}(Y) = 15{,}40\\cdot\\mu$ (superdispersão extrema).',
-          'Theta é o inverso do parâmetro de dispersão $\\alpha$: $\\alpha = 1/15{,}40 \\approx 0{,}065$, logo $\\text{Var}(Y) = \\mu + \\mu^2/15{,}40$. Quanto MAIOR Theta, mais próximo da Poisson.',
-          'Significa que o AIC caiu em $15{,}40$ unidades.',
-          'Significa que $15{,}40\\%$ das observações são zeros estruturais.'
+          'Os resíduos quantil aleatorizados estão alinhados em 0 dentro das bandas elípticas (bom ajuste!); no <code>gamlss</code>, <code>sigma</code> é estimado na escala log ($\\hat{\\sigma} = \\exp(\\text{Estimate}_\\sigma)$).',
+          'O gráfico indica forte superdispersão remanescente; <code>sigma</code> já está na escala original.',
+          'O Worm Plot só existe para Regressão de Poisson.',
+          'A Beta-Binomial não fornece AIC.'
+        ],
+        ans: 0,
+        exp: 'Aula 22 (Slides 25–27) e Compêndio: Beta-Binomial pertence à classe GAMLSS, tem AIC/BIC, estima <code>sigma</code> em escala log e é validada por resíduos quantil aleatorizados (<code>plot</code> e <code>wp</code>).'
+      },
+      {
+        cat: 'super', tag: 'Superdispersão · Saída MASS::glm.nb (Theta)',
+        stem: 'Na saída abaixo de <code>MASS::glm.nb</code> (Loja, <code>store.dta</code>), o que significa <code>Theta: 15.40</code>?',
+        code: `Residual deviance: 124.72 on 108 df | AIC: 632.22\nTheta: 15.40 (Std. Err.: 5.21)`,
+        opts: [
+          '$\\text{Var}(Y) = 15{,}40\\cdot\\mu$.',
+          '<code>Theta</code> é o inverso do parâmetro de dispersão $\\alpha$: $\\alpha = 1/15{,}40 = 0{,}065$, logo $\\text{Var}(Y) = \\mu + \\mu^2/15{,}40$. Quanto MAIOR Theta, mais perto da Poisson.',
+          'Significa que há $15{,}40\\%$ de excesso de zeros.',
+          'Significa que os coeficientes foram multiplicados por $15{,}40$.'
         ],
         ans: 1,
-        exp: 'Aula 23 (Slide 44): A Profa. Rose destaca explicitamente que $\\text{Theta} = 1/\\alpha$ ($15{,}40 = 1/0{,}06495$). Quando $\\text{Theta} \\to \\infty$, $\\mu^2/\\text{Theta} \\to 0$ e recupera-se a Poisson.'
+        exp: 'Aula 23 (Slide 44): A Rose frisa que <code>Theta</code> $= 1/\\alpha$ ($15{,}40 = 1/0{,}0649524$). Quando $\\text{Theta} \\to \\infty$, recupera-se a Poisson.'
       },
       {
         cat: 'super', tag: 'Superdispersão · Escolha do Modelo (Contagem)',
-        stem: 'Associe corretamente o fenômeno em dados de contagem ao modelo recomendado pela tabela da Profa. Rose (Aula 23, Slide 8): (I) Superdispersão + excesso de zeros; (II) Subdispersão ($\\text{Var} < \\text{Média}$); (III) Processos distintos para $y = 0$ e $y > 0$.',
+        stem: 'Associe corretamente segundo a tabela da Profa. Rose (Aula 23, Slide 8): (I) Superdispersão + excesso de zeros; (II) Subdispersão ($\\text{Var} < \\text{Média}$); (III) Processos distintos para $y=0$ e $y>0$.',
         opts: [
           '(I) ZINB; (II) COM-Poisson; (III) Hurdle.',
           '(I) ZIP; (II) Binomial Negativa; (III) Quasi-Poisson.',
@@ -594,70 +892,124 @@
           '(I) Beta-Binomial; (II) GLMM; (III) ZIP.'
         ],
         ans: 0,
-        exp: 'Aula 23 (Slide 8): Superdispersão + zero-inflation $\\rightarrow$ ZINB; Subdispersão $\\rightarrow$ COM-Poisson; Processos distintos para $0$ e $>0$ $\\rightarrow$ Hurdle (binário + truncado em zero).'
+        exp: 'Aula 23 (Slide 8): Superdispersão + zero-inflation $\\rightarrow$ ZINB; Subdispersão $\\rightarrow$ COM-Poisson; Processos distintos para $0$ e $>0$ $\\rightarrow$ Hurdle.'
       }
     ];
 
     let activeCat = 'all';
-    let state = {};
+    let filtered = [];
+    let pos = 0;
+    let answers = {}; // question global idx -> chosen option
 
-    function renderQuiz() {
-      const list = document.getElementById('quizList');
-      list.innerHTML = '';
-      const filtered = QUESTIONS.map((q, i) => ({...q, idx: i}))
-                                .filter(q => activeCat === 'all' || q.cat === activeCat);
-      filtered.forEach((q, pos) => {
-        const chosen = state[q.idx];
-        const answered = chosen !== undefined;
-        const card = document.createElement('div');
-        card.className = 'q-card';
-        card.innerHTML = `
-          <div class="q-meta">
-            <span>Questão ${pos + 1} · ${q.tag}</span>
-            <span>${answered ? (chosen === q.ans ? '✔ Correta' : '✘ Incorreta') : 'Não respondida'}</span>
+    function loadCategory(cat) {
+      activeCat = cat;
+      filtered = QUESTIONS.map((q, i) => ({ ...q, gid: i }))
+                          .filter(q => cat === 'all' || q.cat === cat);
+      pos = 0;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const mount = document.getElementById('quizMount');
+      const total = filtered.length;
+      const answeredCount = filtered.filter(q => answers[q.gid] !== undefined).length;
+      const hitsCount = filtered.filter(q => answers[q.gid] === q.ans).length;
+
+      if (pos >= total) {
+        const pct = total ? Math.round((hitsCount / total) * 100) : 0;
+        const missed = filtered.filter(q => answers[q.gid] !== q.ans);
+        mount.innerHTML = `
+          <div class="summary-box">
+            <div class="q-tag">Resultado Final</div>
+            <h2>Revisão Concluída</h2>
+            <div class="summary-score">${hitsCount} / ${total} (${pct}%)</div>
+            <p style="color:var(--muted); margin-bottom:20px;">
+              ${missed.length === 0 ? 'Excelente! Você gabaritou todas as questões deste bloco.' : `Você errou ${missed.length} questão(ões). Revise os pontos abaixo antes da prova:`}
+            </p>
+            ${missed.map(q => `
+              <div class="missed-item">
+                <div class="q-tag" style="margin-bottom:4px;">${q.tag}</div>
+                <p style="font-weight:600; margin-bottom:6px;">${q.stem}</p>
+                <p style="color:var(--good); margin-bottom:4px;"><strong>Correta:</strong> ${q.opts[q.ans]}</p>
+                <p style="color:var(--ink-2);">${q.exp}</p>
+              </div>
+            `).join('')}
+            <div style="margin-top:24px; display:flex; gap:10px;">
+              <button class="btn btn-primary" onclick="restartCurrent()">Refazer Bloco</button>
+            </div>
+          </div>`;
+        renderMath(mount);
+        return;
+      }
+
+      const q = filtered[pos];
+      const chosen = answers[q.gid];
+      const answered = chosen !== undefined;
+      const pct = Math.round(((pos + 1) / total) * 100);
+
+      mount.innerHTML = `
+        <div class="q-progress-wrap">
+          <div class="q-progress-meta">
+            <span>Questão ${pos + 1} de ${total}</span>
+            <span>Acertos: ${hitsCount} / ${answeredCount}</span>
           </div>
+          <div class="q-track"><div class="q-fill" style="width:${pct}%"></div></div>
+        </div>
+
+        <div class="q-stage">
+          <div class="q-tag">${q.tag}</div>
           <div class="q-stem">${q.stem}</div>
-          <div class="q-opts"></div>
-          <div class="q-exp ${answered ? 'show' : ''}"><strong>Explicação (Padrão Rose):</strong> ${q.exp}</div>
-        `;
-        const optsDiv = card.querySelector('.q-opts');
-        q.opts.forEach((optText, oIdx) => {
-          const b = document.createElement('button');
-          b.className = 'opt-btn';
-          b.innerHTML = '<strong>' + String.fromCharCode(65 + oIdx) + ')</strong> ' + optText;
-          if (answered) {
-            b.disabled = true;
-            if (oIdx === q.ans) b.classList.add('correct');
-            else if (oIdx === chosen) b.classList.add('wrong');
-          } else {
-            b.onclick = () => { state[q.idx] = oIdx; renderQuiz(); updateScore(); };
-          }
-          optsDiv.appendChild(b);
-        });
-        list.appendChild(card);
+          ${q.code ? `<pre class="q-code">${q.code}</pre>` : ''}
+          ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ''}
+          <div class="q-opts" id="qOpts"></div>
+          ${answered ? `
+            <div class="q-feedback ${chosen === q.ans ? 'ok' : 'err'}">
+              <strong>${chosen === q.ans ? 'Correto!' : 'Incorreto.'}</strong> ${q.exp}
+            </div>` : ''}
+          <div class="q-actions">
+            <button class="btn" id="qPrev" ${pos === 0 ? 'disabled' : ''}>← Anterior</button>
+            <button class="btn btn-primary" id="qNext">${pos === total - 1 ? 'Ver Resultado →' : 'Próxima →'}</button>
+          </div>
+        </div>
+      `;
+
+      const optsEl = document.getElementById('qOpts');
+      q.opts.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = 'opt';
+        b.innerHTML = `<strong>${String.fromCharCode(65 + idx)})</strong> ${txt}`;
+        if (answered) {
+          b.disabled = true;
+          if (idx === q.ans) b.classList.add('correct');
+          else if (idx === chosen) b.classList.add('wrong');
+        } else {
+          b.onclick = () => { answers[q.gid] = idx; renderQuestion(); };
+        }
+        optsEl.appendChild(b);
       });
-      updateScore();
-      renderAllMath(list);
+
+      document.getElementById('qPrev').onclick = () => { if (pos > 0) { pos--; renderQuestion(); } };
+      document.getElementById('qNext').onclick = () => { pos++; renderQuestion(); };
+      renderMath(mount);
     }
 
-    function updateScore() {
-      const keys = Object.keys(state);
-      const hits = keys.filter(k => state[k] === QUESTIONS[k].ans).length;
-      document.getElementById('scorePill').textContent = `Acertos: ${hits} / ${keys.length} (de ${QUESTIONS.length})`;
-    }
+    window.restartCurrent = function () {
+      filtered.forEach(q => delete answers[q.gid]);
+      pos = 0;
+      renderQuestion();
+    };
 
     document.querySelectorAll('.chip').forEach(ch => {
       ch.onclick = () => {
         document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
         ch.classList.add('active');
-        activeCat = ch.dataset.cat;
-        renderQuiz();
+        loadCategory(ch.dataset.cat);
       };
     });
 
-    document.getElementById('btnReset').onclick = () => { state = {}; renderQuiz(); };
+    document.getElementById('btnRestart').onclick = () => { answers = {}; pos = 0; renderQuestion(); };
 
-    renderQuiz();
+    loadCategory('all');
   </script>
 </body>
 </html>

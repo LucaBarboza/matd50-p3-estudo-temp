@@ -1,0 +1,398 @@
+/* ==========================================================================
+   MATD50 MLG — Editorial Minimalist 16:9 Slide Engine (Apple Keynote / Stripe)
+   Fundo branco puro, muito respiro, zero caixas pesadas, zero neon.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-outer: #f1f5f9;
+  --canvas: #ffffff;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #0f2d52;
+  --accent-soft: #f0f5fa;
+  --good: #0f6b52;
+  --good-soft: #eff8f5;
+  --warn: #9a5b13;
+  --warn-soft: #fdf6ec;
+  --bad: #9b1c1c;
+  --bad-soft: #fef2f2;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--sans);
+  background: var(--bg-outer);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Barra superior discreta */
+.deck-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+}
+
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.nav-back {
+  text-decoration: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+.nav-back:hover { background: var(--accent-soft); }
+.nav-title { font-size: 0.88rem; font-weight: 600; color: var(--ink-2); }
+
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.nav-btn {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 5px 11px;
+  cursor: pointer;
+}
+.nav-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.nav-counter {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 54px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Palco 16:9 centralizado (sem scroll) */
+.stage-wrap {
+  position: fixed;
+  top: 48px; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 28px;
+  overflow: hidden;
+}
+
+.slide-frame {
+  position: relative;
+  width: min(100%, calc((100vh - 88px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  max-width: 1280px;
+  background: var(--canvas);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: 46px 64px 40px;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+.slide.active { display: flex; }
+
+/* Barra de progresso minimalista na base */
+.progress-track {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--line);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+/* Cabeçalho editorial do slide */
+.s-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.s-title {
+  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+.s-sub {
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+  color: var(--muted);
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+/* Capa (Slide 1) */
+.slide.cover {
+  justify-content: center;
+  padding: 64px 80px;
+}
+.slide.cover .s-kicker { font-size: 0.88rem; margin-bottom: 14px; }
+.slide.cover .s-title { font-size: clamp(2.2rem, 3.8vw, 3.3rem); max-width: 18ch; }
+.slide.cover .s-sub { font-size: clamp(1.05rem, 1.5vw, 1.3rem); margin-top: 16px; max-width: 56ch; line-height: 1.55; }
+.cover-meta {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 28px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Corpo do slide */
+.s-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.s-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* Layouts limpos (sem caixas pesadas) */
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.cols-2-wide { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center; }
+.cols-2-right { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: center; }
+.cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; align-items: start; }
+
+/* Tipografia de conteúdo */
+.sec-h {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.sec-h.good { color: var(--good); }
+.sec-h.warn { color: var(--warn); }
+.sec-h.bad { color: var(--bad); }
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  font-size: clamp(0.92rem, 1.22vw, 1.08rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.list li {
+  position: relative;
+  padding-left: 18px;
+}
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.62em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.list li strong { color: var(--ink); font-weight: 600; }
+
+/* Citação literal da Profa. Rose */
+.rose-quote {
+  border-left: 3px solid var(--accent);
+  padding: 12px 18px;
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  font-size: clamp(0.92rem, 1.18vw, 1.04rem);
+  line-height: 1.55;
+  color: var(--ink);
+}
+.rose-quote .who {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Destaques sutis (sem borda pesada) */
+.callout {
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: clamp(0.9rem, 1.15vw, 1.02rem);
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+.callout.good { background: var(--good-soft); color: #0b4636; }
+.callout.warn { background: var(--warn-soft); color: #713f12; }
+.callout.bad { background: var(--bad-soft); color: #7f1d1d; }
+
+/* Fórmula centralizada limpa */
+.math-hero {
+  text-align: center;
+  padding: 12px 0;
+}
+.math-hero .katex-display { margin: 4px 0; }
+.katex { font-size: 1.06em; }
+.math-hero .katex-display > .katex { font-size: 1.38em; }
+
+/* Tabelas minimalistas (linhas horizontais apenas, estilo editorial) */
+table.clean {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.84rem, 1.08vw, 0.96rem);
+  line-height: 1.45;
+}
+table.clean th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding: 8px 10px;
+}
+table.clean td {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 10px;
+  color: var(--ink-2);
+  vertical-align: top;
+}
+table.clean td strong { color: var(--ink); }
+table.clean tr:last-child td { border-bottom: none; }
+
+/* Saída do R limpa */
+pre.code {
+  font-family: var(--mono);
+  font-size: clamp(0.74rem, 0.96vw, 0.86rem);
+  line-height: 1.5;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: #0f172a;
+  overflow-x: auto;
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: var(--accent);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Passos limpos */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 26px;
+}
+.flow-item {
+  border-top: 2px solid var(--accent);
+  padding-top: 10px;
+}
+.flow-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.flow-item h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 3px 0 5px;
+}
+.flow-item p {
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+
+/* SVG limpo */
+.fig { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.fig svg { width: 100%; height: auto; display: block; }
+.fig-cap { font-size: 0.84rem; color: var(--muted); text-align: center; line-height: 1.45; }
+
+/* Modo Visão Geral (todos os slides em grade) */
+body.overview-mode .stage-wrap {
+  position: static;
+  padding: 70px 28px 40px;
+  display: block;
+  overflow: auto;
+}
+body.overview-mode .slide-frame {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  aspect-ratio: auto;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+body.overview-mode .slide {
+  display: flex;
+  aspect-ratio: 16 / 9;
+  background: var(--canvas);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+body.overview-mode .progress-track { display: none; }
+
+@media (max-width: 900px) {
+  .slide { padding: 24px 28px; }
+  .cols-2, .cols-2-wide, .cols-2-right, .cols-3, .flow { grid-template-columns: 1fr; gap: 16px; }
+}
+
+@media print {
+  @page { size: landscape; margin: 0; }
+  body { background: #fff; }
+  .deck-nav, .progress-track { display: none !important; }
+  .stage-wrap { position: static; padding: 0; display: block; overflow: visible; }
+  .slide-frame { width: 100%; max-width: none; aspect-ratio: auto; box-shadow: none; border-radius: 0; }
+  .slide {
+    display: flex !important;
+    width: 100vw;
+    height: 100vh;
+    page-break-after: always;
+    box-shadow: none;
+  }
+}
