@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 04 — Superdispersão | MATD50 MLG</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="index.html">← Portal P3</a>
+      <span class="deck-title">04 · Superdispersão em MLG — Binomial e Contagem (Aulas 22–23 + Lista 7 Q1, Q4, Q5)</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="btn" id="btnPrev">← Anterior</button>
+      <span class="counter" id="counter">Todos (6)</span>
+      <button class="btn" id="btnNext">Próximo →</button>
+      <button class="btn btn-primary" id="btnMode">Modo Apresentação</button>
+      <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <main class="deck" id="deck">
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <div class="slide-header">
+        <h1>1. Conceito, Causas, Consequências e Alertas da Rose</h1>
+        <span class="slide-tag">Superdispersão · 1/6</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card navy">
+            <h2>Definição &amp; Causas (Aulas 22–23)</h2>
+            <ul class="bullets">
+              <li><strong>Definição:</strong> variância observada <strong>maior</strong> que a variância nominal imposta pelo modelo com <strong>&phi; = 1 fixo</strong> — Binomial (n<sub>i</sub>&gt;1: np(1&minus;p)) e Poisson (&mu;). Espera-se <strong>Deviance Residual &approx; g.l.</strong></li>
+              <li><strong>4 Causas:</strong>
+                1) <strong>Heterogeneidade não modelada</strong> (p<sub>i</sub> ou &mu;<sub>i</sub> varia entre unidades: escolas, anúncios, pacientes);
+                2) <strong>Dependência / cluster</strong> (hospitais, dengue no quarteirão, 190);
+                3) <strong>Omissão de covariáveis / erro de especificação</strong>;
+                4) <strong>Excesso de zeros (Zero-Inflation)</strong>.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card crimson">
+            <h2>4 Consequências de Ignorar (Palavras Exatas!)</h2>
+            <ul class="bullets">
+              <li><strong>Erros-padrão (muito) subestimados</strong> (por fator &radic;&phi;).</li>
+              <li><strong>Intervalos de confiança estreitos demais</strong> (previsões falsamente "precisas").</li>
+              <li><strong>Testes de significância liberais</strong> (aumenta chance de <strong>falso positivo</strong> / Erro Tipo I).</li>
+              <li><strong>Grandes distorções na deviance</strong> &rarr; seleção de <strong>modelos excessivamente complexos ou inapropriados</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card amber">
+          <h2>2 Alertas Metodológicos Obrigatórios (Aula 22, Slide 12 — Cópia Literal)</h2>
+          <div class="grid-2">
+            <div class="quote">
+              "<strong>Superdispersão NÃO é sinônimo de dependência entre observações</strong>... A maioria dos testes não identificam necessariamente a origem do problema."
+              <span class="src">Profa. Rose — Aula 22 (Slide 12)</span>
+            </div>
+            <div class="quote">
+              "<strong>Ter cautela ao comparar deviance residual e g.l.</strong> pois nem sempre indica superdispersão — pode indicar <strong>outliers, inadequação da média/ligação ou variáveis omitidas</strong>."
+              <span class="src">Etapa 0 obrigatória antes de trocar de família!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>MATD50 · Modelos Lineares Generalizados — Profa. Rosemeire L. Fiaccone (UFBA)</span>
+        <span>Slide 1 de 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h1>2. Detecção, Fórmulas na Mão e Testes Formais</h1>
+        <span class="slide-tag">Superdispersão · 2/6</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Fórmulas Calculáveis na Mão</h2>
+            <div class="formula">&phi;&#770;<sub>dev</sub> = D / (n &minus; p) &nbsp;&nbsp;|&nbsp;&nbsp; &phi;&#771;<sub>Pearson</sub> = &chi;&sup2;<sub>P</sub> / (n &minus; p)</div>
+            <ul class="bullets">
+              <li><strong>Correção Quasi (SE na mão!):</strong><br/><strong>&beta;&#770;<sub>quasi</sub> = &beta;&#770;<sub>nominal</sub></strong> &nbsp; e &nbsp; <strong>SE<sub>quasi</sub> = &radic;&phi;&#771; &middot; SE<sub>nominal</sub></strong>.</li>
+              <li><strong>Exemplo Simulação (Aula 22, Slides 14–15):</strong> &phi;&#771; = 7,1823; SE<sub>bin</sub> = 0,01801 &rArr; SE<sub>qb</sub> = 0,01801 &times; &radic;7,1823 = <strong>0,04827</strong> (&beta;&#770; = &minus;0,89992 não muda!).</li>
+              <li><strong>Fator de heterogeneidade (Binomial n<sub>i</sub> = n):</strong><br/>&sigma;&#770;&sup2; = &chi;&sup2;/(g&minus;p) = 1 + (n&minus;1)&phi;&#770; &rArr; &phi;&#770; = (&sigma;&#770;&sup2;&minus;1)/(n&minus;1).</li>
+              <li><strong>Theta no <code>MASS::glm.nb</code> (Aula 23, Slide 44):</strong><br/><strong>&alpha; = 1 / Theta</strong> (Var = &mu; + &mu;&sup2;/Theta). Ex.: Theta = 15,40 &hArr; &alpha; = 0,06495. <em>Quanto MAIOR Theta, mais perto da Poisson!</em></li>
+            </ul>
+          </div>
+
+          <div class="card teal">
+            <h2>Testes Formais (Binomial e Contagem)</h2>
+            <ul class="bullets">
+              <li><strong>Binomial — Bogutchi, Colosimo &amp; Lamounier (2006)</strong> (1.000 simulações Monte Carlo):
+                <ul style="padding-left:16px; margin-top:3px;">
+                  <li><strong>Dean (1992):</strong> <em>melhor desempenho geral</em>.</li>
+                  <li><strong>Pearson (McCullagh &amp; Nelder, 1989):</strong> <em>muito poderoso e plenamente adequado na prática</em>.</li>
+                  <li><strong>Ganio &amp; Schafer (1992):</strong> dispersão depende de covariáveis.</li>
+                  <li><strong>Smith &amp; Heitjan (1993):</strong> <em>menor poder</em>.</li>
+                </ul>
+              </li>
+              <li><strong>Teste Escore (H<sub>0</sub>: &delta;=0 vs &delta;&gt;0):</strong> Rotifers &rArr; Escore = 3,15 (p = 0,0008).</li>
+              <li><strong>Poisson — <code>AER::dispersiontest(mod)</code>:</strong> testa H<sub>0</sub>: dispersão = 1 vs H<sub>1</sub>: dispersão &gt; 1 (default = superdispersão).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Nos modelos Quasi, testes individuais passam de z para t, e ANODEV passa de &chi;&sup2; para F (<code>test="F"</code>), sem AIC!</span>
+        <span>Slide 2 de 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h1>3. Modelos para Dados Binomiais Superdispersos</h1>
+        <span class="slide-tag">Superdispersão · 3/6</span>
+      </div>
+      <div class="slide-body">
+        <table class="tbl">
+          <thead>
+            <tr><th>Modelo</th><th>Variância</th><th>O que Corrige</th><th>Vantagens</th><th>Desvantagens / Detalhes de Prova</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Quasi-Binomial</strong><br/><code>family=quasibinomial</code></td>
+              <td>&phi;&middot;np(1&minus;p)</td>
+              <td>Erros-padrão (&times;&radic;&phi;)</td>
+              <td>Fácil; &beta;&#770; idênticos ao Binomial; interpretação marginal.</td>
+              <td>Não muda estrutura probabilística; <strong>sem AIC/BIC</strong>; ANODEV com teste <strong>F</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Beta-Binomial</strong><br/><code>gamlss(..., BB)</code></td>
+              <td>np(1&minus;p)[1+(n&minus;1)&sigma;/(1+&sigma;)]</td>
+              <td>Heterogeneidade em p (lotes, fração de cura)</td>
+              <td>Mistura conjugada (Bin+Beta); <strong>tem AIC/BIC</strong>; OR marginal.</td>
+              <td>Fora do GLM (Newton-Raphson com Hessiana); <strong><code>sigma</code> em escala log</strong>; diagnóstico via <strong>resíduos quantil aleatorizados</strong> (<code>wp</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>GLMM (Logíst.-Normal)</strong><br/><code>lme4::glmer</code></td>
+              <td>Efeito aleatório &gamma;Z<sub>i</sub> no preditor</td>
+              <td>Correlação intra-grupo (clusters / OLRE)</td>
+              <td>Modelagem hierárquica completa; <strong>tem AIC/BIC</strong>.</td>
+              <td>Integral via <strong>Quadratura Gaussiana</strong>; sem cluster usa <strong>OLRE</strong> <code>(1|id)</code>; OR é <strong>condicional (subject-specific)</strong>!</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="card navy">
+          <h2>Comparação Real — <em>Rotifers</em> (Lista 7 Q1)</h2>
+          <table class="tbl">
+            <thead>
+              <tr><th>Modelo</th><th>&beta;&#770;<sub>Polyarthra</sub> (EP)</th><th>&beta;&#770;<sub>densidade</sub> (EP)</th><th>Dispersão / &sigma;&#770;</th><th>AIC</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Binomial padrão</td><td>1,4217 (<strong>0,0982</strong>)</td><td>107,62 (<strong>3,06</strong>)</td><td>&phi; = 1 (D/gl = 11,74)</td><td>594,80</td></tr>
+              <tr><td>Quasi-Binomial</td><td>1,4217 (0,3603)</td><td>107,62 (11,24)</td><td>&phi;&#770; = 13,48</td><td>NA</td></tr>
+              <tr><td>Beta-Binomial (<code>gamlss</code>)</td><td>1,0854 (0,2904)</td><td>92,49 (10,61)</td><td>&sigma;&#770; = 0,130</td><td>298,71</td></tr>
+              <tr><td><strong>Logístico-Normal (OLRE)</strong></td><td>1,1405 (0,3524)</td><td>110,58 (10,69)</td><td>&sigma;&#770;<sub>u</sub> = 1,041</td><td><strong>297,23</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Se a causa for omissão de covariáveis, a primeira opção é incluir preditores/interações!</span>
+        <span>Slide 3 de 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h1>4. Modelos para Contagens Superdispersas &amp; Binomial Negativa</h1>
+        <span class="slide-tag">Superdispersão · 4/6</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-12">
+          <table class="tbl">
+            <thead>
+              <tr><th>Situação nos Dados (Aula 23, Slide 8)</th><th>Modelo Recomendado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Superdispersão leve</td><td><strong>Quasi-Poisson</strong></td></tr>
+              <tr><td>Heterogeneidade entre unidades</td><td><strong>Binomial Negativa (NB2)</strong></td></tr>
+              <tr><td>Excesso de zeros</td><td><strong>ZIP</strong> (Zero-Inflated Poisson)</td></tr>
+              <tr><td>Superdispersão + excesso de zeros</td><td><strong>ZINB</strong></td></tr>
+              <tr><td>Estrutura hierárquica / clusters</td><td><strong>Poisson GLMM</strong> (Poisson-Normal)</td></tr>
+              <tr><td>Superdispersão muito forte</td><td><strong>Poisson-Lognormal / PIG</strong></td></tr>
+              <tr><td>Subdispersão (Var &lt; Média)</td><td><strong>COM-Poisson</strong></td></tr>
+              <tr><td>Processos distintos p/ y=0 e y&gt;0</td><td><strong>Hurdle</strong></td></tr>
+            </tbody>
+          </table>
+
+          <div class="card teal">
+            <h2>Binomial Negativa (Mistura Poisson-Gama)</h2>
+            <div class="formula">Y|Z ~ Pois(Z), &nbsp; Z ~ Gama(&mu;, &phi;) &rArr; E(Y)=&mu;, &nbsp; V(Y) = &mu; + &mu;&sup2;/&phi;</div>
+            <ul class="bullets">
+              <li><strong>Ligação na prática:</strong> <code>log(&mu;) = X&beta;</code> &rarr; <strong>mesma interpretação multiplicativa exp(&beta;&#770;) da Poisson!</strong></li>
+              <li><strong>Células T4 (Lindsey, 1997 — Slide 26):</strong><br/>Poisson: &chi;&sup2;/gl = <strong>296,94</strong>, EP(&beta;) = <strong>0,0125</strong>.<br/>BN: &chi;&sup2;/gl = <strong>1,06</strong>, EP(&beta;) = <strong>0,1929</strong> (15&times; maior!).<br/>exp(0,4572) = <strong>1,58</strong> (+58% células T4 em Hodgkin).</li>
+              <li><strong>Suécia 1961 vs 1962 (Slide 37):</strong> Poisson AIC = 656,94 (D=235,2, p&lt;0,0001) &rarr; BN AIC = <strong>595,37</strong> (D=86,7, p=0,40; exp(&minus;0,37)=0,69 &rArr; &minus;31%).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Função de variância geral em contagens: Var(Y) = &mu;(1 + &phi;&mu;<sup>&delta;</sup>) &rarr; &phi;=0 Poisson; &delta;=0 NB1/Quasi; &delta;=1 NB2.</span>
+        <span>Slide 4 de 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h1>5. Gráficos de Superdispersão (Envelopes &amp; Worm Plot)</h1>
+        <span class="slide-tag">Superdispersão · 5/6</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- SVG 1: Envelope Poisson vs BN (Suécia / Rolos) -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 220" aria-label="Envelope Poisson vs Binomial Negativa">
+              <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
+              <!-- Poisson -->
+              <text x="108" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#9b2226">Poisson (Superdispersão)</text>
+              <rect x="20" y="24" width="176" height="162" fill="#fdf2f2" stroke="#ecc6c7"/>
+              <path d="M 32 146 L 184 64" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M 32 164 L 184 82" stroke="#94a3b8" stroke-width="1"/>
+              <!-- Pontos mais íngremes saindo nas 2 caudas -->
+              <circle cx="36" cy="180" r="2.7" fill="#9b2226"/><circle cx="52" cy="168" r="2.7" fill="#9b2226"/>
+              <circle cx="76" cy="140" r="2.5" fill="#334155"/><circle cx="106" cy="108" r="2.5" fill="#334155"/>
+              <circle cx="136" cy="78" r="2.5" fill="#334155"/><circle cx="162" cy="52" r="2.7" fill="#9b2226"/>
+              <circle cx="180" cy="34" r="2.7" fill="#9b2226"/>
+              <text x="108" y="203" font-size="9" text-anchor="middle" fill="#9b2226">Pontos escapam nas caudas (inclinação &gt; bandas)</text>
+
+              <!-- Binomial Negativa -->
+              <text x="314" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1d6f5c">Binomial Negativa (Corrigido)</text>
+              <rect x="226" y="24" width="176" height="162" fill="#edf7f4" stroke="#bfe0d6"/>
+              <path d="M 238 156 L 390 44" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M 238 176 L 390 66" stroke="#94a3b8" stroke-width="1"/>
+              <circle cx="246" cy="166" r="2.6" fill="#1d6f5c"/><circle cx="272" cy="146" r="2.6" fill="#1d6f5c"/>
+              <circle cx="298" cy="124" r="2.6" fill="#1d6f5c"/><circle cx="326" cy="102" r="2.6" fill="#1d6f5c"/>
+              <circle cx="354" cy="80" r="2.6" fill="#1d6f5c"/><circle cx="380" cy="58" r="2.6" fill="#1d6f5c"/>
+              <text x="314" y="203" font-size="9" text-anchor="middle" fill="#1d6f5c">Todos os pontos dentro das bandas</text>
+            </svg>
+            <div class="svg-cap"><strong>Envelopes (Aula 23 Slide 39 / Lista 7 Q4):</strong> A assinatura visual clássica da superdispersão e sua correção via BN.</div>
+          </div>
+
+          <!-- SVG 2: Worm Plot (gamlss Beta-Binomial) -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 220" aria-label="Worm Plot gamlss">
+              <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
+              <text x="210" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">Worm Plot — wp(fit_bb) (Beta-Binomial / GAMLSS)</text>
+              <rect x="44" y="26" width="346" height="156" fill="#fafbfd" stroke="#94a3b8"/>
+              <!-- Eixo zero -->
+              <line x1="44" y1="104" x2="390" y2="104" stroke="#64748b" stroke-width="1.2"/>
+              <line x1="217" y1="26" x2="217" y2="182" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+              <!-- Bandas elípticas pontilhadas -->
+              <path d="M 60 56 Q 217 82 374 56" fill="none" stroke="#1e3a5f" stroke-dasharray="4,3" stroke-width="1.2"/>
+              <path d="M 60 152 Q 217 126 374 152" fill="none" stroke="#1e3a5f" stroke-dasharray="4,3" stroke-width="1.2"/>
+              <!-- Pontos bem comportados -->
+              <circle cx="84" cy="100" r="2.8" fill="#1d6f5c"/><circle cx="118" cy="108" r="2.8" fill="#1d6f5c"/>
+              <circle cx="152" cy="102" r="2.8" fill="#1d6f5c"/><circle cx="186" cy="99" r="2.8" fill="#1d6f5c"/>
+              <circle cx="217" cy="105" r="2.8" fill="#1d6f5c"/><circle cx="250" cy="101" r="2.8" fill="#1d6f5c"/>
+              <circle cx="284" cy="107" r="2.8" fill="#1d6f5c"/><circle cx="318" cy="100" r="2.8" fill="#1d6f5c"/>
+              <circle cx="352" cy="105" r="2.8" fill="#1d6f5c"/>
+              <text x="217" y="202" font-size="9.5" text-anchor="middle" fill="#475569">Quantis teóricos N(0,1) — Resíduos quantil aleatorizados</text>
+            </svg>
+            <div class="svg-cap"><strong>Worm Plot (<code>wp</code>):</strong> Pontos alinhados no eixo 0 e dentro das curvas elípticas confirmam ajuste adequado da Beta-Binomial.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>MATD50 · Diagnóstico Visual de Superdispersão</span>
+        <span>Slide 5 de 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h1>6. Passo a Passo da Análise Completa (Superdispersão)</h1>
+        <span class="slide-tag">Superdispersão · 6/6</span>
+      </div>
+      <div class="slide-body">
+        <div class="steps">
+          <div class="step">
+            <span class="num">Passo 1</span>
+            <h3>Ajustar Nominal (&phi;=1)</h3>
+            Ajustar Binomial (n<sub>i</sub>&gt;1) ou Poisson e calcular <strong>D/gl</strong> e <strong>&chi;&sup2;<sub>P</sub>/gl</strong>. Conferir p-valor &chi;&sup2; e envelope <code>hnp</code>.
+          </div>
+          <div class="step">
+            <span class="num">Passo 2</span>
+            <h3>Etapa 0 (Auditoria)</h3>
+            Antes de trocar de família: checar <strong>variáveis omitidas, interações, função de ligação, offset e outliers</strong>!
+          </div>
+          <div class="step">
+            <span class="num">Passo 3</span>
+            <h3>Teste Formal</h3>
+            Binomial: <strong>Pearson / Dean / Escore</strong>. Contagem: <strong><code>AER::dispersiontest()</code></strong>. Confirmar se &phi; &gt; 1 é significativo.
+          </div>
+          <div class="step">
+            <span class="num">Passo 4</span>
+            <h3>Escolher Estratégia</h3>
+            <strong>Binomial:</strong> Quasi-Bin, Beta-Binomial (<code>gamlss</code>) ou GLMM (<code>glmer</code>).<br/><strong>Contagem:</strong> Quasi-Pois, Binomial Negativa (<code>glm.nb</code>), ZIP/ZINB ou Hurdle.
+          </div>
+          <div class="step">
+            <span class="num">Passo 5</span>
+            <h3>Comparar &amp; Revalidar</h3>
+            Comparar <strong>AIC/BIC</strong> (apenas modelos com verossimilhança plena — Quasi dá <code>NA</code>!), rechecar D/gl, <code>hnp</code> ou <code>wp()</code>.
+          </div>
+          <div class="step">
+            <span class="num">Passo 6</span>
+            <h3>Interpretar Corretamente</h3>
+            RM/IRR em BN e Quasi-Poisson; OR marginal em Quasi/Beta-Binomial; OR <strong>condicional (subject-specific)</strong> no GLMM.
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Fim do Deck 04 — Volte ao Portal P3 para o Resumo em 1 Folha e Quiz Pré-Prova!</span>
+        <span>Slide 6 de 6</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      let idx = 0, present = false;
+      const counter = document.getElementById('counter');
+      const btnMode = document.getElementById('btnMode');
+      function render(){
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = present ? `${idx + 1} / ${slides.length}` : `Todos (${slides.length})`;
+        btnMode.textContent = present ? 'Ver Todos' : 'Modo Apresentação';
+      }
+      document.getElementById('btnPrev').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx - 1 + slides.length) % slides.length; render(); };
+      document.getElementById('btnNext').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx + 1) % slides.length; render(); };
+      btnMode.onclick = () => { present = !present; document.body.classList.toggle('present-mode', present); render(); };
+      document.addEventListener('keydown', e => {
+        if(!present) return;
+        if(e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); idx = Math.min(slides.length - 1, idx + 1); render(); }
+        if(e.key === 'ArrowLeft') { e.preventDefault(); idx = Math.max(0, idx - 1); render(); }
+        if(e.key === 'Escape') { present = false; document.body.classList.remove('present-mode'); render(); }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

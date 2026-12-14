@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 01 — Dose-Resposta | MATD50 MLG</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="index.html">← Portal P3</a>
+      <span class="deck-title">01 · Modelos de Dose-Resposta (Slide 18 + Lista 6 Q1–Q3)</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="btn" id="btnPrev">← Anterior</button>
+      <span class="counter" id="counter">Todos (5)</span>
+      <button class="btn" id="btnNext">Próximo →</button>
+      <button class="btn btn-primary" id="btnMode">Modo Apresentação</button>
+      <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <main class="deck" id="deck">
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <div class="slide-header">
+        <h1>1. Conceitos Centrais e Função de Tolerância</h1>
+        <span class="slide-tag">Dose-Resposta · 1/5</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card navy">
+            <h2>O que é um Ensaio Dose-Resposta?</h2>
+            <ul class="bullets">
+              <li><strong>Origem:</strong> bioensaios (Finney, 1973) e contextos não-toxicológicos (<strong>idade, peso, resistência de material</strong>).</li>
+              <li><strong>Estrutura:</strong> <em>k</em> doses (d<sub>1</sub>, &hellip;, d<sub>k</sub>) aplicadas a m<sub>1</sub>, &hellip;, m<sub>k</sub> indivíduos; observa-se a proporção de sucessos y<sub>i</sub>/m<sub>i</sub> (<strong>resposta quântica</strong>).</li>
+              <li><strong>Componente Aleatório:</strong> Y<sub>i</sub> ~ Binomial(m<sub>i</sub>, &pi;<sub>i</sub>).</li>
+              <li><strong>Função de Tolerância f(s):</strong> garante &pi;(x) &isin; [0, 1] via f.d.a.:</li>
+            </ul>
+            <div class="formula">&pi;(x) = &int;<sub>&minus;&infin;</sub><sup>x</sup> f(s) ds, &nbsp;&nbsp; g(&pi;) = &beta;<sub>1</sub> + &beta;<sub>2</sub>x</div>
+          </div>
+          <div class="card teal">
+            <h2>Dois Objetivos (Palavras da Rose)</h2>
+            <div class="quote">
+              "Predição da probabilidade de sucesso &pi;(x) para uma dosagem específica x; determinação da dosagem necessária para atingir a probabilidade de sucesso p (<strong>dose letal — DL<sub>100p</sub></strong>)."
+              <span class="src">Profa. Rose — Slide 18 (p. 7)</span>
+            </div>
+            <ul class="bullets" style="margin-top:8px;">
+              <li><strong>Dose Efetiva (DE<sub>100p</sub>):</strong> causa mudança de estado em 100p% dos indivíduos (uso geral, fora de toxicologia).</li>
+              <li><strong>Mais comum:</strong> dose mediana <strong>DL<sub>50</sub> / DE<sub>50</sub></strong> (também DL<sub>1</sub> e DL<sub>99</sub>).</li>
+              <li><strong>Transformação log<sub>2</sub>(Dose):</strong> quando doses dobram (1, 2, 4, 8, 16, 32), log<sub>2</sub> gera passos iguais (0, 1, 2, 3, 4, 5) e curva em "S".</li>
+            </ul>
+          </div>
+        </div>
+
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Distribuição de Tolerância f(s)</th>
+              <th>Ligação g(&pi;) = &beta;<sub>1</sub> + &beta;<sub>2</sub>x</th>
+              <th>Probabilidade &pi;(x)</th>
+              <th>Simetria &amp; Uso Prático</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Uniforme</strong> em [c<sub>1</sub>, c<sub>2</sub>]</td>
+              <td>Identidade: &pi; = &beta;<sub>1</sub> + &beta;<sub>2</sub>x</td>
+              <td>(x &minus; c<sub>1</sub>)/(c<sub>2</sub> &minus; c<sub>1</sub>)</td>
+              <td>Raramente usada (restrição c<sub>1</sub> &le; x &le; c<sub>2</sub>).</td>
+            </tr>
+            <tr>
+              <td><strong>Normal</strong> N(&mu;, &sigma;&sup2;)</td>
+              <td><strong>Probito:</strong> &Phi;<sup>&minus;1</sup>(&pi;) = &beta;<sub>1</sub> + &beta;<sub>2</sub>x</td>
+              <td>&Phi;(&beta;<sub>1</sub> + &beta;<sub>2</sub>x)</td>
+              <td>Simétrica em &pi;=0,5. Ciências biológicas/sociais; x = &mu; é a DL<sub>50</sub>.</td>
+            </tr>
+            <tr>
+              <td><strong>Logística</strong></td>
+              <td><strong>Logito (canônica):</strong> ln(&pi;/(1&minus;&pi;)) = &beta;<sub>1</sub> + &beta;<sub>2</sub>x</td>
+              <td>e<sup>&beta;1+&beta;2x</sup> / (1 + e<sup>&beta;1+&beta;2x</sup>)</td>
+              <td>Simétrica em &pi;=0,5. Interpretação direta por <strong>Odds Ratio (OR)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Valor Extremo</strong></td>
+              <td><strong>Cloglog:</strong> ln(&minus;ln(1&minus;&pi;)) = &beta;<sub>1</sub> + &beta;<sub>2</sub>x</td>
+              <td>1 &minus; exp(&minus;exp(&beta;<sub>1</sub> + &beta;<sub>2</sub>x))</td>
+              <td><strong>Assimétrica</strong> (sobe rápido em doses altas — ex.: Besouros).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>MATD50 · Modelos Lineares Generalizados — Profa. Rosemeire L. Fiaccone (UFBA)</span>
+        <span>Slide 1 de 5</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h1>2. Fórmulas para Calcular na Mão (DL<sub>100p</sub>, DL<sub>50</sub> e Método Delta)</h1>
+        <span class="slide-tag">Dose-Resposta · 2/5</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Estimativa Pontual: DL<sub>100p</sub> e DL<sub>50</sub></h2>
+            <div class="formula">DL&#770;<sub>100p</sub> = d(&beta;&#770;) = [ F<sup>&minus;1</sup>(p) &minus; &beta;&#770;<sub>1</sub> ] / &beta;&#770;<sub>2</sub></div>
+            <table class="tbl" style="margin-top:6px;">
+              <thead>
+                <tr><th>Modelo</th><th>DL&#770;<sub>100p</sub></th><th>DL&#770;<sub>50</sub> (p = 0,5)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Logito</strong></td><td>[ln(p/(1&minus;p)) &minus; &beta;&#770;<sub>1</sub>] / &beta;&#770;<sub>2</sub></td><td><strong>&minus;&beta;&#770;<sub>1</sub> / &beta;&#770;<sub>2</sub></strong></td></tr>
+                <tr><td><strong>Probito</strong></td><td>[&Phi;<sup>&minus;1</sup>(p) &minus; &beta;&#770;<sub>1</sub>] / &beta;&#770;<sub>2</sub></td><td><strong>&minus;&beta;&#770;<sub>1</sub> / &beta;&#770;<sub>2</sub></strong></td></tr>
+                <tr><td><strong>Cloglog</strong></td><td>[ln(&minus;ln(1&minus;p)) &minus; &beta;&#770;<sub>1</sub>] / &beta;&#770;<sub>2</sub></td><td><strong>[&minus;0,3665 &minus; &beta;&#770;<sub>1</sub>] / &beta;&#770;<sub>2</sub></strong></td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.78rem; color:var(--crimson); margin-top:5px;"><strong>Pegadinha:</strong> na Cloglog, ln(ln 2) &approx; &minus;0,3665 (&ne; 0)!</p>
+          </div>
+
+          <div class="card amber">
+            <h2>IC (1&minus;&alpha;)% pelo Método Delta (Taylor 1ª ordem)</h2>
+            <div class="formula">Var(DL&#770;<sub>100p</sub>) = D(&beta;)<sup>T</sup> (X<sup>T</sup>VX)<sup>&minus;1</sup> D(&beta;)</div>
+            <ul class="bullets">
+              <li><strong>Gradiente no Logito:</strong> d<sub>1</sub> = &minus;1/&beta;<sub>2</sub> &nbsp; e &nbsp; d<sub>2</sub> = [&beta;<sub>1</sub> &minus; ln(p/(1&minus;p))] / &beta;<sub>2</sub>&sup2;.</li>
+              <li><strong>Para p = 0,5:</strong> d<sub>1</sub> = &minus;1/&beta;<sub>2</sub> &nbsp; e &nbsp; d<sub>2</sub> = &beta;<sub>1</sub> / &beta;<sub>2</sub>&sup2;.</li>
+              <li><strong>Conta aberta na mão:</strong><br/>Var = d<sub>1</sub>&sup2;&middot;Var(&beta;&#770;<sub>1</sub>) + d<sub>2</sub>&sup2;&middot;Var(&beta;&#770;<sub>2</sub>) + 2d<sub>1</sub>d<sub>2</sub>&middot;Cov(&beta;&#770;<sub>1</sub>,&beta;&#770;<sub>2</sub>).</li>
+              <li><strong>IC 95%:</strong> DL&#770;<sub>100p</sub> &plusmn; 1,96 &middot; &radic;Var(DL&#770;<sub>100p</sub>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card teal">
+            <h2>Conta Resolvida 1 — Besouros (CS<sub>2</sub>, Slide 15–16)</h2>
+            <ul class="bullets">
+              <li><strong>Logito:</strong> &beta;&#770;<sub>1</sub> = &minus;60,72 (EP 5,18); &beta;&#770;<sub>2</sub> = 34,27 (EP 2,91).</li>
+              <li><strong>DL&#770;<sub>50</sub></strong> = &minus;(&minus;60,72) / 34,27 = <strong>1,772</strong>.</li>
+              <li><strong>IC 95%</strong> = 1,772 &plusmn; 1,96&radic;0,00001488 = <strong>[1,764 ; 1,780]</strong>.</li>
+              <li><strong>Alerta da Deviance:</strong> D = 11,23 em 6 g.l. (D/gl = 1,87; p = 0,08) + envelope escapa &rarr; trocar para <strong>Cloglog</strong> (&beta;&#770;<sub>1</sub>=&minus;39,57; &beta;&#770;<sub>2</sub>=22,04).</li>
+            </ul>
+          </div>
+          <div class="card navy">
+            <h2>Conta Resolvida 2 — Menarca Varsóvia (Slide 20–23)</h2>
+            <ul class="bullets">
+              <li><strong>Logito Linear:</strong> &beta;&#770;<sub>1</sub> = &minus;21,23 (EP 0,77); &beta;&#770;<sub>2</sub> = 1,63 (EP 0,06).</li>
+              <li><strong>DL&#770;<sub>50</sub></strong> = 21,23 / 1,63 = <strong>13,02 anos</strong>; IC 95% = <strong>[12,89 ; 13,15]</strong>.</li>
+              <li><strong>Pegadinha:</strong> D = 26,80 (p = 0,264 &rarr; "parece bom"), mas o envelope tem <strong>curvatura em "S"</strong>!</li>
+              <li><strong>Solução:</strong> incluir <strong>idade&sup2;</strong> (&beta;&#770;<sub>3</sub> = &minus;0,06, EP 0,03) &rarr; D cai para 23,40 (p = 0,38) e envelope fica limpo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Fórmula da Deviance Binomial: D = 2 &Sigma; [ y ln(y/&mu;&#770;) + (m&minus;y) ln((m&minus;y)/(m&minus;&mu;&#770;)) ] ~ &chi;&sup2;<sub>k&minus;p</sub></span>
+        <span>Slide 2 de 5</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h1>3. Gráficos Essenciais (Como Ler na Prova)</h1>
+        <span class="slide-tag">Dose-Resposta · 3/5</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- SVG 1: Curvas Dose-Resposta -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 230" aria-label="Curvas Dose-Resposta">
+              <rect x="0" y="0" width="420" height="230" fill="#ffffff"/>
+              <!-- Eixos -->
+              <line x1="48" y1="195" x2="395" y2="195" stroke="#334155" stroke-width="1.5"/>
+              <line x1="48" y1="20" x2="48" y2="195" stroke="#334155" stroke-width="1.5"/>
+              <!-- Grid e labels Y -->
+              <line x1="48" y1="107" x2="395" y2="107" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="1"/>
+              <line x1="220" y1="107" x2="220" y2="195" stroke="#9b2226" stroke-dasharray="4,4" stroke-width="1.2"/>
+              <text x="40" y="198" font-size="10" text-anchor="end" fill="#475569">0,0</text>
+              <text x="40" y="111" font-size="10" text-anchor="end" fill="#9b2226" font-weight="bold">0,5</text>
+              <text x="40" y="25" font-size="10" text-anchor="end" fill="#475569">1,0</text>
+              <text x="220" y="212" font-size="10" text-anchor="middle" fill="#9b2226" font-weight="bold">DL50 / DE50</text>
+              <text x="388" y="212" font-size="10" text-anchor="end" fill="#475569">Dose x (ou log2)</text>
+              <text x="14" y="110" font-size="10" text-anchor="middle" fill="#475569" transform="rotate(-90 14 110)">Probabilidade &pi;(x)</text>
+              <!-- Curva Logito/Probito (Simétrica) -->
+              <path d="M 60 190 C 130 189, 175 165, 220 107 C 265 49, 310 26, 385 24" fill="none" stroke="#1e3a5f" stroke-width="2.5"/>
+              <!-- Curva Cloglog (Assimétrica) -->
+              <path d="M 60 191 C 145 186, 200 155, 240 107 C 270 65, 290 28, 385 23" fill="none" stroke="#1d6f5c" stroke-width="2.2" stroke-dasharray="6,3"/>
+              <!-- Pontos observados -->
+              <circle cx="95" cy="184" r="3.5" fill="#1e293b"/>
+              <circle cx="140" cy="172" r="3.5" fill="#1e293b"/>
+              <circle cx="185" cy="146" r="3.5" fill="#1e293b"/>
+              <circle cx="220" cy="107" r="4" fill="#9b2226"/>
+              <circle cx="265" cy="52" r="3.5" fill="#1e293b"/>
+              <circle cx="315" cy="30" r="3.5" fill="#1e293b"/>
+              <!-- Legenda -->
+              <line x1="62" y1="36" x2="84" y2="36" stroke="#1e3a5f" stroke-width="2.5"/>
+              <text x="90" y="40" font-size="10" fill="#1e3a5f">Logito / Probito (simétrica)</text>
+              <line x1="62" y1="52" x2="84" y2="52" stroke="#1d6f5c" stroke-width="2.2" stroke-dasharray="6,3"/>
+              <text x="90" y="56" font-size="10" fill="#1d6f5c">Cloglog (assimétrica)</text>
+            </svg>
+            <div class="svg-cap"><strong>Curva Sigmoidal:</strong> Logito/Probito são simétricas em &pi;=0,5; Cloglog acelera mais rápido na cauda superior.</div>
+          </div>
+
+          <!-- SVG 2: Os 3 Padrões do Envelope Simulado -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 230" aria-label="Padrões de Envelope Simulado">
+              <rect x="0" y="0" width="420" height="230" fill="#ffffff"/>
+              <!-- Painel A: Adequado -->
+              <rect x="10" y="24" width="124" height="170" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="72" y="16" font-size="10" font-weight="bold" text-anchor="middle" fill="#1d6f5c">A) Ajuste Adequado</text>
+              <path d="M 18 175 Q 72 110 126 42" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+              <path d="M 18 160 Q 72 95 126 30" fill="none" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M 18 188 Q 72 125 126 56" fill="none" stroke="#94a3b8" stroke-width="1"/>
+              <circle cx="28" cy="166" r="2.5" fill="#1d6f5c"/><circle cx="48" cy="142" r="2.5" fill="#1d6f5c"/>
+              <circle cx="72" cy="112" r="2.5" fill="#1d6f5c"/><circle cx="96" cy="80" r="2.5" fill="#1d6f5c"/>
+              <circle cx="116" cy="52" r="2.5" fill="#1d6f5c"/>
+              <text x="72" y="210" font-size="9" text-anchor="middle" fill="#475569">Dentro das bandas</text>
+
+              <!-- Painel B: Tendência em S (Varsóvia) -->
+              <rect x="148" y="24" width="124" height="170" fill="#fdf6ec" stroke="#ebd3b3"/>
+              <text x="210" y="16" font-size="10" font-weight="bold" text-anchor="middle" fill="#9a5b13">B) Curva em "S" (Varsóvia)</text>
+              <path d="M 156 160 Q 210 95 264 30" fill="none" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M 156 188 Q 210 125 264 56" fill="none" stroke="#94a3b8" stroke-width="1"/>
+              <circle cx="166" cy="176" r="2.5" fill="#9a5b13"/><circle cx="182" cy="158" r="2.5" fill="#9a5b13"/>
+              <circle cx="198" cy="126" r="2.5" fill="#9a5b13"/><circle cx="215" cy="96" r="2.5" fill="#9a5b13"/>
+              <circle cx="236" cy="82" r="2.5" fill="#9a5b13"/><circle cx="254" cy="70" r="2.5" fill="#9a5b13"/>
+              <text x="210" y="210" font-size="9" text-anchor="middle" fill="#9a5b13">Falta termo quadrático x&sup2;</text>
+
+              <!-- Painel C: Fora das Bandas (Besouros/Rotifers) -->
+              <rect x="286" y="24" width="124" height="170" fill="#fdf2f2" stroke="#ecc6c7"/>
+              <text x="348" y="16" font-size="10" font-weight="bold" text-anchor="middle" fill="#9b2226">C) Pontos Fora</text>
+              <path d="M 294 160 Q 348 95 402 30" fill="none" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M 294 188 Q 348 125 402 56" fill="none" stroke="#94a3b8" stroke-width="1"/>
+              <circle cx="304" cy="190" r="2.8" fill="#9b2226"/><circle cx="324" cy="152" r="2.8" fill="#9b2226"/>
+              <circle cx="348" cy="78" r="2.8" fill="#9b2226"/><circle cx="372" cy="48" r="2.8" fill="#9b2226"/>
+              <circle cx="394" cy="28" r="2.8" fill="#9b2226"/>
+              <text x="348" y="210" font-size="9" text-anchor="middle" fill="#9b2226">Ligação errada / Superdisp.</text>
+            </svg>
+            <div class="svg-cap"><strong>Envelopes Simulados:</strong> Sempre olhar forma + posição (não só p-valor da deviance!).</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Como Comentar Cada Gráfico em Prova Escrita</h2>
+          <div class="grid-3">
+            <ul class="bullets">
+              <li><strong>Nuvem Dose vs log<sub>2</sub>(Dose):</strong> <code>log2(Dose)</code> corrige o amontoamento à esquerda e revela a forma em "S" e o deslocamento entre sexos.</li>
+            </ul>
+            <ul class="bullets">
+              <li><strong>Envelope em "S" (Varsóvia):</strong> <em>"Indica tendência sistemática dentro do envelope, sugerindo inclusão de termo quadrático."</em></li>
+            </ul>
+            <ul class="bullets">
+              <li><strong>Envelope com pontos fora:</strong> Se poucos pontos saem na cauda (Besouros) &rarr; testar <code>cloglog</code>; se muitos saem (Rotifers) &rarr; <strong>superdispersão</strong>!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>MATD50 · Diagnóstico Gráfico em Dose-Resposta</span>
+        <span>Slide 3 de 5</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h1>4. Interpretações Exatas e Leitura de Saída do R</h1>
+        <span class="slide-tag">Dose-Resposta · 4/5</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-12">
+          <div class="card">
+            <h2>Saída Típica (Ex.: Traças — Lista 6 Q1e, Logito Aditivo)</h2>
+            <pre class="rout">glm(cbind(Mortes, Total - Mortes) ~ log2Dose + Sexo, family = binomial("logit"))
+
+Coefficients:
+            Estimate Std. Error z value Pr(&gt;|z|)
+(Intercept)  -3.4732     0.4685  -7.413 1.23e-13 ***
+log2Dose      1.0642     0.1311   8.119 4.71e-16 ***
+SexoMacho     1.1007     0.3558   3.093  0.00198 **
+
+Null deviance:     124.8756 on 11 df
+Residual deviance:   6.7571 on  9 df   (p = 0.6624)</pre>
+            <ul class="bullets" style="margin-top:8px;">
+              <li><strong>Bondade de ajuste:</strong> D = 6,76 em 9 g.l. (D/gl = 0,75; p = 0,66 &gt; 0,05) &rarr; <strong>ajuste adequado, sem superdispersão</strong>.</li>
+              <li><strong>Interação testada antes via ANODEV:</strong> se <code>log2Dose:Sexo</code> tem p &gt; 0,05, mantém-se o modelo aditivo (<strong>curvas paralelas</strong> no logito).</li>
+            </ul>
+          </div>
+
+          <div class="card teal">
+            <h2>Interpretações Prontas (Padrão Rose)</h2>
+            <ul class="bullets">
+              <li><strong>log<sub>2</sub>(Dose) (&beta;&#770; = 1,064 &rarr; OR = e<sup>1,064</sup> = 2,90):</strong><br/><em>"Cada aumento de 1 unidade em log<sub>2</sub>(Dose) — isto é, <strong>duplicar a dose</strong> — multiplica a chance de morte por <strong>2,90 vezes</strong>, mantendo o sexo fixo."</em></li>
+              <li><strong>SexoMacho (&beta;&#770; = 1,101 &rarr; OR = e<sup>1,101</sup> = 3,01):</strong><br/><em>"Para uma mesma dose, a chance de morte nos machos é <strong>3,01 vezes</strong> a chance nas fêmeas."</em></li>
+              <li><strong>No Probito (Lista 6 Q1f / Q2):</strong><br/><em>"O coeficiente &beta;&#770; não gera OR diretamente; representa a variação no quantil Normal &Phi;<sup>&minus;1</sup>(&pi;). Interpreta-se via &pi;&#770;(x) e DL&#770;<sub>50</sub>."</em></li>
+              <li><strong>DL<sub>50</sub> (Fêmeas vs Machos):</strong><br/>Fêmeas: &minus;(&minus;3,473)/1,064 = <strong>3,26</strong> (Dose = 2<sup>3,26</sup> = 9,6 &mu;g).<br/>Machos: &minus;(&minus;3,473+1,101)/1,064 = <strong>2,23</strong> (Dose = 2<sup>2,23</sup> = 4,7 &mu;g).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Sempre especificar a escala da dose (original, log ou log2) ao concluir sobre DL50!</span>
+        <span>Slide 4 de 5</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h1>5. Passo a Passo da Análise Completa (Checklist de Prova)</h1>
+        <span class="slide-tag">Dose-Resposta · 5/5</span>
+      </div>
+      <div class="slide-body">
+        <div class="steps">
+          <div class="step">
+            <span class="num">Passo 1</span>
+            <h3>Explorar &amp; Transformar</h3>
+            Plotar proporção <code>y/m</code> vs <code>Dose</code> (geral e por grupo). Se doses crescem em progressão geométrica, testar <code>log(Dose)</code> ou <code>log2(Dose)</code> até ver formato em "S".
+          </div>
+          <div class="step">
+            <span class="num">Passo 2</span>
+            <h3>Ajustar MLG Binomial</h3>
+            Especificar <code>cbind(y, m - y)</code> e testar ligações: <strong>Logito</strong> (padrão/OR), <strong>Probito</strong> (simétrica) e <strong>Cloglog</strong> (assimétrica).
+          </div>
+          <div class="step">
+            <span class="num">Passo 3</span>
+            <h3>Testar Grupo &amp; Interação</h3>
+            Usar <strong>ANODEV / TRV</strong> (<code>anova(..., test="Chisq")</code>): comparar modelo sem grupo &rarr; aditivo &rarr; com interação. Preferir o mais parcimonioso.
+          </div>
+          <div class="step">
+            <span class="num">Passo 4</span>
+            <h3>Bondade de Ajuste</h3>
+            Comparar <strong>Deviance Residual vs g.l.</strong> (teste &chi;&sup2;<sub>k&minus;p</sub>) e <strong>AIC</strong> entre ligações. Checar se D/gl &approx; 1.
+          </div>
+          <div class="step">
+            <span class="num">Passo 5</span>
+            <h3>Envelope Simulado</h3>
+            Inspecionar <code>hnp</code> / <code>envel_bino</code>: pontos fora &rarr; testar <code>cloglog</code> ou superdispersão; curva em "S" &rarr; incluir termo <strong>x&sup2;</strong>.
+          </div>
+          <div class="step">
+            <span class="num">Passo 6</span>
+            <h3>Estimar DL<sub>50</sub> e Interpretar</h3>
+            Calcular <strong>DL&#770;<sub>100p</sub></strong>, <strong>IC 95% (Método Delta)</strong>, traçar curvas ajustadas &pi;&#770;(x) e redigir interpretações em OR (logito) ou &pi;&#770;(x)/DL<sub>50</sub> (probito/cloglog).
+          </div>
+        </div>
+
+        <div class="card crimson">
+          <h2>Pegadinhas Clássicas de Prova Manual (Dose-Resposta)</h2>
+          <ul class="bullets">
+            <li>Usar <code>&minus;&beta;&#770;<sub>1</sub>/&beta;&#770;<sub>2</sub></code> na <strong>Cloglog</strong> &rarr; ERRADO! Na Cloglog, o numerador é <code>ln(ln 2) &minus; &beta;&#770;<sub>1</sub> = &minus;0,3665 &minus; &beta;&#770;<sub>1</sub></code>.</li>
+            <li>Confiar só no p-valor da deviance (p = 0,264 em Varsóvia) sem olhar a <strong>tendência sistemática dentro do envelope</strong>.</li>
+            <li>Interpretar coeficiente do <strong>Probito</strong> como Odds Ratio (OR só vale diretamente na ligação <strong>Logito</strong>!).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Fim do Deck 01 — Próximo: 02 · Regressão Logística Politômica</span>
+        <span>Slide 5 de 5</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      let idx = 0, present = false;
+      const counter = document.getElementById('counter');
+      const btnMode = document.getElementById('btnMode');
+      function render(){
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = present ? `${idx + 1} / ${slides.length}` : `Todos (${slides.length})`;
+        btnMode.textContent = present ? 'Ver Todos' : 'Modo Apresentação';
+      }
+      document.getElementById('btnPrev').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx - 1 + slides.length) % slides.length; render(); };
+      document.getElementById('btnNext').onclick = () => { if(!present){present=true;document.body.classList.add('present-mode');} idx = (idx + 1) % slides.length; render(); };
+      btnMode.onclick = () => { present = !present; document.body.classList.toggle('present-mode', present); render(); };
+      document.addEventListener('keydown', e => {
+        if(!present) return;
+        if(e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); idx = Math.min(slides.length - 1, idx + 1); render(); }
+        if(e.key === 'ArrowLeft') { e.preventDefault(); idx = Math.max(0, idx - 1); render(); }
+        if(e.key === 'Escape') { present = false; document.body.classList.remove('present-mode'); render(); }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
