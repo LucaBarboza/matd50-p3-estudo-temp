@@ -225,16 +225,17 @@ ul.bullets li strong { color: #0f172a; }
 
 /* Fórmulas e blocos de código/saída R */
 .formula {
-  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
-  font-size: 0.98rem;
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 7px 10px;
+  padding: 6px 10px;
   text-align: center;
   margin: 5px 0;
   color: #0f172a;
+  overflow-x: auto;
 }
+.formula .katex-display { margin: 2px 0; }
+.katex { font-size: 1.02em; }
 
 .formula-left {
   text-align: left;

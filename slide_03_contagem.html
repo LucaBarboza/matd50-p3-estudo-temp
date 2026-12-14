@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Slide 03 — Contagem, Taxas (Offset) e Log-Linear | MATD50 MLG</title>
   <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
   <header class="topbar">
@@ -37,26 +41,26 @@
               <span class="src">Profa. Rose — Aula 20 (Slide 3)</span>
             </div>
             <ul class="bullets" style="margin-top:7px;">
-              <li><strong>Poisson na Família Exponencial:</strong> f(y; &mu;) = exp{ y ln(&mu;) &minus; &mu; &minus; ln(y!) }.</li>
-              <li><strong>Equidispersão:</strong> E(Y) = Var(Y) = &mu; &rArr; <strong>V(&mu;) = &mu;</strong> e <strong>&phi; = 1</strong>.</li>
-              <li><strong>Ligação Canônica (Log):</strong> ln(&mu;<sub>i</sub>) = x<sub>i</sub><sup>T</sup>&beta; &hArr; &mu;<sub>i</sub> = exp(x<sub>i</sub><sup>T</sup>&beta;) &gt; 0.</li>
-              <li><strong>Pesos IWLS (Slide 16):</strong> &omega;<sub>i</sub> = &mu;<sub>i</sub> (log), &omega;<sub>i</sub> = 4 (raiz quadrada), &omega;<sub>i</sub> = &mu;<sub>i</sub><sup>&minus;1</sup> (identidade).</li>
+              <li><strong>Poisson na Família Exponencial:</strong> $f(y; \mu) = \exp\{ y\ln\mu - \mu - \ln(y!) \}$.</li>
+              <li><strong>Equidispersão:</strong> $E(Y) = \text{Var}(Y) = \mu \Rightarrow V(\mu) = \mu$ e $\phi = 1$.</li>
+              <li><strong>Ligação Canônica (Log):</strong> $\ln(\mu_i) = x_i^T\beta \iff \mu_i = \exp(x_i^T\beta) > 0$.</li>
+              <li><strong>Pesos IWLS (Slide 16):</strong> $\omega_i = \mu_i$ (log), $\omega_i = 4$ (raiz quadrada), $\omega_i = \mu_i^{-1}$ (identidade).</li>
             </ul>
           </div>
 
           <div class="card teal">
-            <h2>Por que NÃO usar Regressão Normal (Y ou &radic;Y)?</h2>
+            <h2>Por que NÃO usar Regressão Normal ($Y$ ou $\sqrt{Y}$)?</h2>
             <ul class="bullets">
-              <li>Viola normalidade e homocedasticidade (erros assimétricos; variância cresce com &mu;).</li>
+              <li>Viola normalidade e homocedasticidade (erros assimétricos; variância cresce com $\mu$).</li>
               <li>Pode predizer contagens negativas (sem sentido físico).</li>
-              <li><strong>Exemplo Bactérias a 300&deg;F (Aula 20, Slides 39–45):</strong> nos 4 modelos normais (linear/quadrático em Y e &radic;Y), o envelope viola suposições e marca a <strong>obs. #1 como aberrante</strong>. No MLG Poisson (Desvio = 8,42; 10 g.l.), <strong>a obs. #1 fica acomodada dentro do envelope</strong>!</li>
+              <li><strong>Exemplo Bactérias a 300°F (Aula 20, Slides 39–45):</strong> nos 4 modelos normais (linear/quadrático em $Y$ e $\sqrt{Y}$), o envelope viola suposições e marca a <strong>obs. #1 como aberrante</strong>. No MLG Poisson (Desvio $= 8{,}42$; $10$ g.l.), <strong>a obs. #1 fica acomodada dentro do envelope</strong>!</li>
             </ul>
           </div>
         </div>
 
         <table class="tbl">
           <thead>
-            <tr><th>Cenário</th><th>Quando Usar</th><th>Modelo no R</th><th>O que exp(&beta;&#770;) mede</th></tr>
+            <tr><th>Cenário</th><th>Quando Usar</th><th>Modelo no R</th><th>O que $\exp(\hat{\beta})$ mede</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -67,13 +71,13 @@
             </tr>
             <tr>
               <td><strong>2. Taxas com Offset</strong></td>
-              <td>Exposição t<sub>i</sub> varia (pessoa-tempo, população sob risco <code>Pop</code>, horas).</td>
+              <td>Exposição $t_i$ varia (pessoa-tempo, população sob risco <code>Pop</code>, horas).</td>
               <td><code>glm(y ~ x1 + offset(log(t)), family = poisson)</code></td>
               <td><strong>Razão de Taxas (IRR)</strong></td>
             </tr>
             <tr>
               <td><strong>3. Modelo Log-Linear</strong></td>
-              <td>Tabela de contingência I&times;J (só categóricas; <strong>não distingue resposta de explicativa</strong>).</td>
+              <td>Tabela de contingência $I\times J$ (só categóricas; <strong>não distingue resposta de explicativa</strong>).</td>
               <td><code>y ~ A + B</code> (indep.) vs <code>y ~ A * B</code> (sat.)</td>
               <td>Razão de freq. (sem inter.) ou <strong>OR</strong> (na interação)</td>
             </tr>
@@ -96,23 +100,23 @@
         <div class="grid-2">
           <div class="card">
             <h2>Efeitos Multiplicativos (Ligação Log)</h2>
-            <div class="formula">&mu;<sub>i</sub> = exp(&beta;<sub>0</sub> + &beta;<sub>1</sub>x<sub>1</sub> + &hellip;) = e<sup>&beta;0</sup> &middot; (e<sup>&beta;1</sup>)<sup>x1</sup> &cdots;</div>
+            <div class="formula">$$\mu_i = \exp(\beta_0 + \beta_1 x_1 + \dots) = e^{\beta_0}\cdot(e^{\beta_1})^{x_1}\cdots$$</div>
             <ul class="bullets">
-              <li><strong>+1 unidade em x:</strong> multiplica &mu; por <strong>e<sup>&beta;1</sup></strong> &rarr; variação % = (e<sup>&beta;1</sup> &minus; 1)&times;100%.</li>
-              <li><strong>+k unidades em x:</strong> multiplica &mu; por <strong>e<sup>k&beta;1</sup></strong> (ex.: +100 m nos rolos).</li>
-              <li><strong>&minus;1 unidade em x:</strong> &mu;(x&minus;1)/&mu;(x) = <strong>e<sup>&minus;&beta;1</sup></strong> (ex.: bactérias: e<sup>0,23</sup> = 1,259 &rArr; +25,9%).</li>
-              <li><strong>Dicotômica (B=1 vs A=0):</strong> &mu;<sub>B</sub>/&mu;<sub>A</sub> = <strong>e<sup>&beta;1</sup></strong> (Razão de Médias).</li>
+              <li><strong>$+1$ unidade em $x$:</strong> multiplica $\mu$ por $e^{\beta_1}$ $\rightarrow$ variação $\% = (e^{\beta_1} - 1)\times 100\%$.</li>
+              <li><strong>$+k$ unidades em $x$:</strong> multiplica $\mu$ por $e^{k\beta_1}$ (ex.: $+100\text{ m}$ nos rolos).</li>
+              <li><strong>$-1$ unidade em $x$:</strong> $\frac{\mu(x-1)}{\mu(x)} = e^{-\beta_1}$ (ex.: bactérias: $e^{0{,}23} = 1{,}259 \Rightarrow +25{,}9\%$).</li>
+              <li><strong>Dicotômica ($B=1$ vs $A=0$):</strong> $\frac{\mu_B}{\mu_A} = e^{\beta_1}$ (Razão de Médias).</li>
             </ul>
           </div>
 
           <div class="card amber">
-            <h2>Bondade de Ajuste (H<sub>0</sub>: modelo ajusta bem)</h2>
-            <div class="formula">D = 2 &Sigma; [ y<sub>i</sub> ln(y<sub>i</sub>/&mu;&#770;<sub>i</sub>) &minus; (y<sub>i</sub> &minus; &mu;&#770;<sub>i</sub>) ] &nbsp; | &nbsp; &chi;&sup2;<sub>P</sub> = &Sigma; (y<sub>i</sub> &minus; &mu;&#770;<sub>i</sub>)&sup2;/&mu;&#770;<sub>i</sub></div>
+            <h2>Bondade de Ajuste ($H_0$: modelo ajusta bem)</h2>
+            <div class="formula">$$D = 2\sum_{i=1}^n \left[y_i\ln\!\left(\frac{y_i}{\hat{\mu}_i}\right) - (y_i - \hat{\mu}_i)\right], \qquad \chi_P^2 = \sum_{i=1}^n \frac{(y_i - \hat{\mu}_i)^2}{\hat{\mu}_i}$$</div>
             <ul class="bullets">
-              <li><strong>Simplificação (ligação log + intercepto):</strong> &Sigma;(y<sub>i</sub> &minus; &mu;&#770;<sub>i</sub>) = 0, logo o 2º termo da Deviance some!</li>
-              <li><strong>Distribuição sob H<sub>0</sub>:</strong> &chi;&sup2; com <strong>g.l. = n &minus; p</strong> (espera-se D/gl &approx; 1).</li>
-              <li><strong>CONDIÇÃO OBRIGATÓRIA (Slide 9):</strong> <strong>&mu;&#770;<sub>i</sub> &ge; 5</strong>!</li>
-              <li><strong>TRV (modelos encaixados):</strong> D<sub>restrito</sub> &minus; D<sub>completo</sub> ~ &chi;&sup2;<sub>&Delta;gl</sub>.</li>
+              <li><strong>Simplificação (ligação log + intercepto):</strong> $\sum(y_i - \hat{\mu}_i) = 0$, logo o 2º termo da Deviance some!</li>
+              <li><strong>Distribuição sob $H_0$:</strong> $\chi^2$ com $\text{g.l.} = n - p$ (espera-se $D/\text{gl} \approx 1$).</li>
+              <li><strong>CONDIÇÃO OBRIGATÓRIA (Slide 9):</strong> $\hat{\mu}_i \ge 5$!</li>
+              <li><strong>TRV (modelos encaixados):</strong> $D_{\text{restrito}} - D_{\text{completo}} \sim \chi^2_{\Delta\text{gl}}$.</li>
             </ul>
           </div>
         </div>
@@ -121,22 +125,22 @@
           <div class="card teal">
             <h2>Interpretações Exatas dos Slides (<code>store.dta</code>)</h2>
             <ul class="bullets">
-              <li><strong>Renda (&beta;&#770; = &minus;0,012):</strong> <em>"Aumentando em 1 mil USD a renda média, esperamos aumento relativo no nº de clientes de exp(&minus;0,012) = <strong>0,988</strong>. Ou seja, <strong>decrescimento de 1,2%</strong>."</em></li>
-              <li><strong>Dist1 (&beta;&#770; = 0,168):</strong> <em>"Aumentando em 1 milha a distância ao concorrente, esperamos exp(0,168) = <strong>1,183</strong>. Ou seja, <strong>aumento de 18,3%</strong>."</em></li>
+              <li><strong>Renda ($\hat{\beta} = -0{,}012$):</strong> <em>"Aumentando em 1 mil USD a renda média, esperamos aumento relativo no nº de clientes de $\exp(-0{,}012) = \mathbf{0{,}988}$. Ou seja, <strong>decrescimento de 1,2%</strong>."</em></li>
+              <li><strong>Dist1 ($\hat{\beta} = 0{,}168$):</strong> <em>"Aumentando em 1 milha a distância ao concorrente, esperamos $\exp(0{,}168) = \mathbf{1{,}183}$. Ou seja, <strong>aumento de 18,3%</strong>."</em></li>
             </ul>
           </div>
           <div class="card">
             <h2>Resíduos na Poisson (Mais Indicados pela Rose)</h2>
             <ul class="bullets">
-              <li><strong>Pearson:</strong> e<sub>i</sub> = (y<sub>i</sub> &minus; &mu;&#770;<sub>i</sub>)/&radic;&mu;&#770;<sub>i</sub> | <strong>Ajustado:</strong> divide por &radic;(1&minus;h<sub>ii</sub>).</li>
-              <li><strong>Componente do Desvio Padronizado (MAIS INDICADO):</strong><br/>Se y<sub>i</sub> = 0: <strong>t<sub>Di</sub> = &minus;&radic;(2&mu;&#770;<sub>i</sub>) / &radic;(1 &minus; h<sub>ii</sub>)</strong>.</li>
+              <li><strong>Pearson:</strong> $e_i = \frac{y_i - \hat{\mu}_i}{\sqrt{\hat{\mu}_i}}$ | <strong>Ajustado:</strong> divide por $\sqrt{1 - h_{ii}}$.</li>
+              <li><strong>Componente do Desvio Padronizado (MAIS INDICADO):</strong><br/>Se $y_i = 0$: $t_{D_i} = -\dfrac{\sqrt{2\hat{\mu}_i}}{\sqrt{1 - h_{ii}}}$.</li>
               <li><strong>Anscombe:</strong> valores similares ao deviance padronizado (normaliza resíduos para detectar outliers).</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>Pseudo-R&sup2; no R: <code>pscl::pR2(modelo)</code> (McFadden, r2ML, r2CU)</span>
+        <span>Pseudo-$R^2$ no R: <code>pscl::pR2(modelo)</code> (McFadden, r2ML, r2CU)</span>
         <span>Slide 2 de 6</span>
       </div>
     </section>
@@ -151,22 +155,22 @@
         <div class="grid-2">
           <div class="card navy">
             <h2>Derivação do Offset (Aula 21, Slides 17–19)</h2>
-            <div class="formula">ln(&mu;<sub>i</sub> / t<sub>i</sub>) = x<sub>i</sub><sup>T</sup>&beta; &nbsp;&hArr;&nbsp; ln(&mu;<sub>i</sub>) = x<sub>i</sub><sup>T</sup>&beta; + ln(t<sub>i</sub>)</div>
+            <div class="formula">$$\ln\!\left(\frac{\mu_i}{t_i}\right) = x_i^T\beta \iff \ln(\mu_i) = x_i^T\beta + \ln(t_i)$$</div>
             <ul class="bullets">
-              <li><strong>O que é <code>ln(t<sub>i</sub>)</code>?</strong> Termo de ajuste (<strong>offset</strong>) com <strong>coeficiente fixo igual a 1</strong> (não estimado).</li>
-              <li><strong>Como testar se deve entrar como offset (Slide 26)?</strong> Ajustar ln(&mu;<sub>i</sub>) = &theta; ln(t<sub>i</sub>) + x<sub>i</sub><sup>T</sup>&beta; e testar <strong>H<sub>0</sub>: &theta; = 1</strong>. Não rejeitar confirma taxa constante (tempos exponenciais).</li>
-              <li><strong>Interpretação:</strong> <code>exp(&beta;&#770;)</code> = <strong>IRR (Incidence Rate Ratio)</strong> — razão de taxas de incidência por pessoa-tempo.</li>
+              <li><strong>O que é $\ln(t_i)$?</strong> Termo de ajuste (<strong>offset</strong>) com <strong>coeficiente fixo igual a 1</strong> (não estimado).</li>
+              <li><strong>Como testar se deve entrar como offset (Slide 26)?</strong> Ajustar $\ln(\mu_i) = \theta\ln(t_i) + x_i^T\beta$ e testar $H_0: \theta = 1$. Não rejeitar confirma taxa constante (tempos exponenciais).</li>
+              <li><strong>Interpretação:</strong> $\exp(\hat{\beta})$ = <strong>IRR (Incidence Rate Ratio)</strong> — razão de taxas de incidência por pessoa-tempo.</li>
             </ul>
           </div>
 
           <div class="card teal">
             <h2>IRR com Interação (Lista 7 Q3 — Médicos Ingleses)</h2>
             <ul class="bullets">
-              <li><strong>Modelo aditivo:</strong> <code>fumantesim</code> &beta;&#770; = 0,3545 (p = 0,00096) &rarr; IRR = <strong>1,43</strong> (IC 95%: 1,16–1,77; +42,6%).</li>
-              <li><strong>TRV da interação <code>fumante * idade</code>:</strong> &Delta;D = 12,13 (4 g.l., p = 0,0164) &rArr; <strong>interação significativa!</strong></li>
-              <li><strong>Conta na mão por faixa etária k:</strong><br/><strong>IRR&#770;<sub>k</sub> = exp(&beta;&#770;<sub>fumante</sub> + &beta;&#770;<sub>fumante:idade_k</sub>)</strong>.</li>
-              <li><strong>Resultado:</strong> 35–44 = <strong>5,74</strong> | 45–54 = <strong>2,14</strong> | 55–64 = <strong>1,47</strong> | 65–74 = <strong>1,36</strong> | 75–84 = <strong>0,90</strong>.</li>
-              <li><strong>Por que o aditivo ajusta mal (Q3e)?</strong> D = 12,13 (p = 0,0164) rejeita bom ajuste justamente pela <strong>falta da interação</strong>!</li>
+              <li><strong>Modelo aditivo:</strong> <code>fumantesim</code> $\hat{\beta} = 0{,}3545$ ($p = 0{,}00096$) $\rightarrow \widehat{\text{IRR}} = \mathbf{1{,}43}$ (IC 95%: $1{,}16\text{--}1{,}77$; $+42{,}6\%$).</li>
+              <li><strong>TRV da interação <code>fumante * idade</code>:</strong> $\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}0164$) $\Rightarrow$ <strong>interação significativa!</strong></li>
+              <li><strong>Conta na mão por faixa etária $k$:</strong> $\widehat{\text{IRR}}_k = \exp\!\left(\hat{\beta}_{\text{fumante}} + \hat{\beta}_{\text{fumante:idade}_k}\right)$.</li>
+              <li><strong>Resultado:</strong> 35–44 $= \mathbf{5{,}74}$ | 45–54 $= \mathbf{2{,}14}$ | 55–64 $= \mathbf{1{,}47}$ | 65–74 $= \mathbf{1{,}36}$ | 75–84 $= \mathbf{0{,}90}$.</li>
+              <li><strong>Por que o aditivo ajusta mal (Q3e)?</strong> $D = 12{,}13$ ($p = 0{,}0164$) rejeita bom ajuste justamente pela <strong>falta da interação</strong>!</li>
             </ul>
           </div>
         </div>
@@ -196,11 +200,11 @@ Residual deviance: 23.447 on 15 df | AIC: 137.84</pre>
           <div class="card navy">
             <h2>Conceito e 3 Esquemas Amostrais (Aula 21, Slides 28–34)</h2>
             <ul class="bullets">
-              <li><strong>3 amostragens equivalentes na tabela I&times;J:</strong> (1) <strong>Poisson</strong> (n não fixo); (2) <strong>Multinomial</strong> (n total fixo); (3) <strong>Binomial / Produto de Multinomiais</strong> (totais de linha n<sub>i+</sub> fixos).</li>
+              <li><strong>3 amostragens equivalentes na tabela $I\times J$:</strong> (1) <strong>Poisson</strong> ($n$ não fixo); (2) <strong>Multinomial</strong> ($n$ total fixo); (3) <strong>Binomial / Produto de Multinomiais</strong> (totais de linha $n_{i+}$ fixos).</li>
               <li><strong>Sem distinção resposta/explicativa:</strong> as observações são as <strong>contagens das caselas</strong>.</li>
-              <li><strong>Independência (não saturado):</strong> ln &lambda;<sub>ij</sub> = &mu; + &mu;<sub>i</sub><sup>A</sup> + &mu;<sub>j</sub><sup>B</sup> (<code>y ~ A + B</code>).</li>
-              <li><strong>Saturado (com associação):</strong> ln &lambda;<sub>ij</sub> = &mu; + &mu;<sub>i</sub><sup>A</sup> + &mu;<sub>j</sub><sup>B</sup> + &mu;<sub>ij</sub><sup>AB</sup> (<code>y ~ A * B</code>).</li>
-              <li><strong>Restrições:</strong> zera-se a categoria de referência &rArr; vira Poisson com dummies.</li>
+              <li><strong>Independência (não saturado):</strong> $\ln\lambda_{ij} = \mu + \mu_i^A + \mu_j^B$ (<code>y ~ A + B</code>).</li>
+              <li><strong>Saturado (com associação):</strong> $\ln\lambda_{ij} = \mu + \mu_i^A + \mu_j^B + \mu_{ij}^{AB}$ (<code>y ~ A * B</code>).</li>
+              <li><strong>Restrições:</strong> zera-se a categoria de referência $\Rightarrow$ vira Poisson com dummies.</li>
             </ul>
           </div>
 
@@ -213,14 +217,14 @@ anova(mod.0, mod.1, test = "Chisq")
 1        1     0.162
 2        0     0.000  1    0.162  0.68733</pre>
             <ul class="bullets" style="margin-top:7px;">
-              <li><strong>Conclusão (p = 0,687 &gt; 0,05 e AIC menor em <code>mod.0</code>):</strong> <strong>não se rejeita independência</strong> (não há associação entre gênero e crença).</li>
-              <li><strong>Lista 7 Q2 (IME-USP, 3&times;3):</strong> &Delta;D = 7,20 (4 g.l., p = 0,1257) &rArr; não rejeita independência; interpreta-se <code>exp(coef)</code> do modelo aditivo (Reprovado = 48,5% dos Aprovados; Reavaliação = 27,3%).</li>
+              <li><strong>Conclusão ($p = 0{,}687 > 0{,}05$ e AIC menor em <code>mod.0</code>):</strong> <strong>não se rejeita independência</strong> (não há associação entre gênero e crença).</li>
+              <li><strong>Lista 7 Q2 (IME-USP, $3\times 3$):</strong> $\Delta D = 7{,}20$ ($4$ g.l., $p = 0{,}1257$) $\Rightarrow$ não rejeita independência; interpreta-se <code>exp(coef)</code> do modelo aditivo (Reprovado $= 48{,}5\%$ dos Aprovados; Reavaliação $= 27{,}3\%$).</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>Se a interação A:B FOR significativa, exp(&mu;&#770;<sub>ij</sub><sup>AB</sup>) é a Razão de Chances (OR) na tabela!</span>
+        <span>Se a interação $A:B$ FOR significativa, $\exp(\hat{\mu}_{ij}^{AB})$ é a Razão de Chances (OR) na tabela!</span>
         <span>Slide 4 de 6</span>
       </div>
     </section>
@@ -233,12 +237,10 @@ anova(mod.0, mod.1, test = "Chisq")
       </div>
       <div class="slide-body">
         <div class="grid-2">
-          <!-- SVG 1: Envelope Normal vs Poisson (Bactérias) -->
           <div class="svg-box">
             <svg viewBox="0 0 420 220" aria-label="Envelope Normal vs Poisson">
               <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
-              <!-- Painel 1: Normal (obs #1 fora) -->
-              <text x="108" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#9b2226">Modelo Normal (Y ou &radic;Y)</text>
+              <text x="108" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#9b2226">Modelo Normal (Y ou sqrt(Y))</text>
               <rect x="20" y="24" width="176" height="162" fill="#fdf2f2" stroke="#ecc6c7"/>
               <path d="M 32 162 L 184 82" stroke="#94a3b8" stroke-width="1"/>
               <path d="M 32 178 L 184 102" stroke="#94a3b8" stroke-width="1"/>
@@ -249,7 +251,6 @@ anova(mod.0, mod.1, test = "Chisq")
               <text x="168" y="44" font-size="9" text-anchor="end" fill="#9b2226" font-weight="bold">Obs #1 fora!</text>
               <text x="108" y="203" font-size="9" text-anchor="middle" fill="#9b2226">Viola suposições</text>
 
-              <!-- Painel 2: Poisson (obs #1 acomodada) -->
               <text x="314" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1d6f5c">MLG Poisson (Ligação Log)</text>
               <rect x="226" y="24" width="176" height="162" fill="#edf7f4" stroke="#bfe0d6"/>
               <path d="M 238 156 L 390 42" stroke="#94a3b8" stroke-width="1"/>
@@ -263,18 +264,15 @@ anova(mod.0, mod.1, test = "Chisq")
             <div class="svg-cap"><strong>Bactérias (Aula 20, Slides 42–45):</strong> Trocar para MLG Poisson elimina o falso outlier (#1).</div>
           </div>
 
-          <!-- SVG 2: IRR por Faixa Etária (Interação Médicos) -->
           <div class="svg-box">
             <svg viewBox="0 0 420 220" aria-label="IRR por Faixa Etária">
               <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
               <text x="210" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">Efeito do Fumo por Idade — Interação (Lista 7 Q3)</text>
               <line x1="48" y1="184" x2="395" y2="184" stroke="#334155" stroke-width="1.3"/>
               <line x1="48" y1="26" x2="48" y2="184" stroke="#334155" stroke-width="1.3"/>
-              <!-- Linha IRR = 1 -->
               <line x1="48" y1="158" x2="395" y2="158" stroke="#9b2226" stroke-dasharray="4,3" stroke-width="1.2"/>
               <text x="42" y="161" font-size="9" text-anchor="end" fill="#9b2226" font-weight="bold">1,0</text>
               <text x="42" y="42" font-size="9" text-anchor="end" fill="#475569">6,0</text>
-              <!-- Barras -->
               <rect x="70" y="42" width="44" height="142" fill="#1e3a5f" rx="3"/>
               <text x="92" y="37" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">5,74</text>
               <text x="92" y="198" font-size="9" text-anchor="middle" fill="#334155">35-44</text>
@@ -316,12 +314,12 @@ anova(mod.0, mod.1, test = "Chisq")
           <div class="step">
             <span class="num">Passo 1</span>
             <h3>Descritiva: Média vs Var</h3>
-            Calcular média e variância geral e por grupo + gráficos. Se Var &gg; Média, já anotar suspeita de superdispersão.
+            Calcular média e variância geral e por grupo + gráficos. Se $\text{Var} \gg \text{Média}$, já anotar suspeita de superdispersão.
           </div>
           <div class="step">
             <span class="num">Passo 2</span>
             <h3>Definir Tipo de Modelo</h3>
-            Exposição fixa &rarr; Poisson; exposição variável &rarr; incluir <code>offset(log(t))</code> (ou testar H<sub>0</sub>: &theta;=1); tabela I&times;J &rarr; Log-Linear.
+            Exposição fixa $\rightarrow$ Poisson; exposição variável $\rightarrow$ incluir <code>offset(log(t))</code> (ou testar $H_0: \theta=1$); tabela $I\times J \rightarrow$ Log-Linear.
           </div>
           <div class="step">
             <span class="num">Passo 3</span>
@@ -331,7 +329,7 @@ anova(mod.0, mod.1, test = "Chisq")
           <div class="step">
             <span class="num">Passo 4</span>
             <h3>Bondade de Ajuste</h3>
-            Checar <strong>Deviance/gl</strong>, <strong>&chi;&sup2;<sub>P</sub>/gl</strong> (com <strong>&mu;&#770;<sub>i</sub> &ge; 5</strong>) e Pseudo-R&sup2; (<code>pR2</code>). Se D &gg; gl, auditar modelo / testar superdispersão.
+            Checar $D/\text{gl}$, $\chi_P^2/\text{gl}$ (com $\hat{\mu}_i \ge 5$) e Pseudo-$R^2$ (<code>pR2</code>). Se $D \gg \text{gl}$, auditar modelo / testar superdispersão.
           </div>
           <div class="step">
             <span class="num">Passo 5</span>
@@ -341,7 +339,7 @@ anova(mod.0, mod.1, test = "Chisq")
           <div class="step">
             <span class="num">Passo 6</span>
             <h3>Interpretar na Escala Original</h3>
-            Reportar <strong>RM</strong> ou <strong>IRR</strong> = <code>exp(&beta;&#770;)</code> (ou <code>exp(k&beta;&#770;)</code>) + IC 95%. Se houver interação, calcular por estrato!
+            Reportar <strong>RM</strong> ou <strong>IRR</strong> $= \exp(\hat{\beta})$ (ou $\exp(k\hat{\beta})$) + IC 95%. Se houver interação, calcular por estrato!
           </div>
         </div>
       </div>

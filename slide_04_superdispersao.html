@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Slide 04 — Superdispersão | MATD50 MLG</title>
   <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
   <header class="topbar">
@@ -33,9 +37,9 @@
           <div class="card navy">
             <h2>Definição &amp; Causas (Aulas 22–23)</h2>
             <ul class="bullets">
-              <li><strong>Definição:</strong> variância observada <strong>maior</strong> que a variância nominal imposta pelo modelo com <strong>&phi; = 1 fixo</strong> — Binomial (n<sub>i</sub>&gt;1: np(1&minus;p)) e Poisson (&mu;). Espera-se <strong>Deviance Residual &approx; g.l.</strong></li>
+              <li><strong>Definição:</strong> variância observada <strong>maior</strong> que a variância nominal imposta pelo modelo com $\phi = 1$ fixo — Binomial ($n_i > 1$: $np(1-p)$) e Poisson ($\mu$). Espera-se <strong>Deviance Residual $\approx$ g.l.</strong></li>
               <li><strong>4 Causas:</strong>
-                1) <strong>Heterogeneidade não modelada</strong> (p<sub>i</sub> ou &mu;<sub>i</sub> varia entre unidades: escolas, anúncios, pacientes);
+                1) <strong>Heterogeneidade não modelada</strong> ($p_i$ ou $\mu_i$ varia entre unidades: escolas, anúncios, pacientes);
                 2) <strong>Dependência / cluster</strong> (hospitais, dengue no quarteirão, 190);
                 3) <strong>Omissão de covariáveis / erro de especificação</strong>;
                 4) <strong>Excesso de zeros (Zero-Inflation)</strong>.
@@ -46,10 +50,10 @@
           <div class="card crimson">
             <h2>4 Consequências de Ignorar (Palavras Exatas!)</h2>
             <ul class="bullets">
-              <li><strong>Erros-padrão (muito) subestimados</strong> (por fator &radic;&phi;).</li>
+              <li><strong>Erros-padrão (muito) subestimados</strong> (por fator $\sqrt{\phi}$).</li>
               <li><strong>Intervalos de confiança estreitos demais</strong> (previsões falsamente "precisas").</li>
               <li><strong>Testes de significância liberais</strong> (aumenta chance de <strong>falso positivo</strong> / Erro Tipo I).</li>
-              <li><strong>Grandes distorções na deviance</strong> &rarr; seleção de <strong>modelos excessivamente complexos ou inapropriados</strong>.</li>
+              <li><strong>Grandes distorções na deviance</strong> $\rightarrow$ seleção de <strong>modelos excessivamente complexos ou inapropriados</strong>.</li>
             </ul>
           </div>
         </div>
@@ -84,19 +88,19 @@
         <div class="grid-2">
           <div class="card">
             <h2>Fórmulas Calculáveis na Mão</h2>
-            <div class="formula">&phi;&#770;<sub>dev</sub> = D / (n &minus; p) &nbsp;&nbsp;|&nbsp;&nbsp; &phi;&#771;<sub>Pearson</sub> = &chi;&sup2;<sub>P</sub> / (n &minus; p)</div>
+            <div class="formula">$$\hat{\phi}_{\text{dev}} = \frac{D}{n - p}, \qquad \tilde{\phi}_{\text{Pearson}} = \frac{\chi_P^2}{n - p}$$</div>
             <ul class="bullets">
-              <li><strong>Correção Quasi (SE na mão!):</strong><br/><strong>&beta;&#770;<sub>quasi</sub> = &beta;&#770;<sub>nominal</sub></strong> &nbsp; e &nbsp; <strong>SE<sub>quasi</sub> = &radic;&phi;&#771; &middot; SE<sub>nominal</sub></strong>.</li>
-              <li><strong>Exemplo Simulação (Aula 22, Slides 14–15):</strong> &phi;&#771; = 7,1823; SE<sub>bin</sub> = 0,01801 &rArr; SE<sub>qb</sub> = 0,01801 &times; &radic;7,1823 = <strong>0,04827</strong> (&beta;&#770; = &minus;0,89992 não muda!).</li>
-              <li><strong>Fator de heterogeneidade (Binomial n<sub>i</sub> = n):</strong><br/>&sigma;&#770;&sup2; = &chi;&sup2;/(g&minus;p) = 1 + (n&minus;1)&phi;&#770; &rArr; &phi;&#770; = (&sigma;&#770;&sup2;&minus;1)/(n&minus;1).</li>
-              <li><strong>Theta no <code>MASS::glm.nb</code> (Aula 23, Slide 44):</strong><br/><strong>&alpha; = 1 / Theta</strong> (Var = &mu; + &mu;&sup2;/Theta). Ex.: Theta = 15,40 &hArr; &alpha; = 0,06495. <em>Quanto MAIOR Theta, mais perto da Poisson!</em></li>
+              <li><strong>Correção Quasi (SE na mão!):</strong> $\hat{\beta}_{\text{quasi}} = \hat{\beta}_{\text{nominal}}$ e $SE_{\text{quasi}} = \sqrt{\tilde{\phi}}\cdot SE_{\text{nominal}}$.</li>
+              <li><strong>Exemplo Simulação (Aula 22, Slides 14–15):</strong> $\tilde{\phi} = 7{,}1823$; $SE_{\text{bin}} = 0{,}01801 \Rightarrow SE_{\text{qb}} = 0{,}01801\times\sqrt{7{,}1823} = \mathbf{0{,}04827}$ ($\hat{\beta} = -0{,}89992$ não muda!).</li>
+              <li><strong>Fator de heterogeneidade (Binomial $n_i = n$):</strong> $\hat{\sigma}^2 = \frac{\chi^2}{g-p} = 1 + (n-1)\hat{\phi} \Rightarrow \hat{\phi} = \frac{\hat{\sigma}^2 - 1}{n - 1}$.</li>
+              <li><strong>Theta no <code>MASS::glm.nb</code> (Aula 23, Slide 44):</strong> $\alpha = \frac{1}{\text{Theta}}$ ($\text{Var} = \mu + \frac{\mu^2}{\text{Theta}}$). Ex.: $\text{Theta} = 15{,}40 \iff \alpha = 0{,}06495$. <em>Quanto MAIOR Theta, mais perto da Poisson!</em></li>
             </ul>
           </div>
 
           <div class="card teal">
             <h2>Testes Formais (Binomial e Contagem)</h2>
             <ul class="bullets">
-              <li><strong>Binomial — Bogutchi, Colosimo &amp; Lamounier (2006)</strong> (1.000 simulações Monte Carlo):
+              <li><strong>Binomial — Bogutchi, Colosimo &amp; Lamounier (2006)</strong> ($1.000$ simulações Monte Carlo):
                 <ul style="padding-left:16px; margin-top:3px;">
                   <li><strong>Dean (1992):</strong> <em>melhor desempenho geral</em>.</li>
                   <li><strong>Pearson (McCullagh &amp; Nelder, 1989):</strong> <em>muito poderoso e plenamente adequado na prática</em>.</li>
@@ -104,14 +108,14 @@
                   <li><strong>Smith &amp; Heitjan (1993):</strong> <em>menor poder</em>.</li>
                 </ul>
               </li>
-              <li><strong>Teste Escore (H<sub>0</sub>: &delta;=0 vs &delta;&gt;0):</strong> Rotifers &rArr; Escore = 3,15 (p = 0,0008).</li>
-              <li><strong>Poisson — <code>AER::dispersiontest(mod)</code>:</strong> testa H<sub>0</sub>: dispersão = 1 vs H<sub>1</sub>: dispersão &gt; 1 (default = superdispersão).</li>
+              <li><strong>Teste Escore ($H_0: \delta=0$ vs $\delta>0$):</strong> Rotifers $\Rightarrow \text{Escore} = 3{,}15$ ($p = 0{,}0008$).</li>
+              <li><strong>Poisson — <code>AER::dispersiontest(mod)</code>:</strong> testa $H_0: \text{dispersão} = 1$ vs $H_1: \text{dispersão} > 1$ (default = superdispersão).</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>Nos modelos Quasi, testes individuais passam de z para t, e ANODEV passa de &chi;&sup2; para F (<code>test="F"</code>), sem AIC!</span>
+        <span>Nos modelos Quasi, testes individuais passam de $z$ para $t$, e ANODEV passa de $\chi^2$ para $F$ (<code>test="F"</code>), sem AIC!</span>
         <span>Slide 2 de 6</span>
       </div>
     </section>
@@ -130,21 +134,21 @@
           <tbody>
             <tr>
               <td><strong>Quasi-Binomial</strong><br/><code>family=quasibinomial</code></td>
-              <td>&phi;&middot;np(1&minus;p)</td>
-              <td>Erros-padrão (&times;&radic;&phi;)</td>
-              <td>Fácil; &beta;&#770; idênticos ao Binomial; interpretação marginal.</td>
-              <td>Não muda estrutura probabilística; <strong>sem AIC/BIC</strong>; ANODEV com teste <strong>F</strong>.</td>
+              <td>$\phi\,np(1-p)$</td>
+              <td>Erros-padrão ($\times\sqrt{\phi}$)</td>
+              <td>Fácil; $\hat{\beta}$ idênticos ao Binomial; interpretação marginal.</td>
+              <td>Não muda estrutura probabilística; <strong>sem AIC/BIC</strong>; ANODEV com teste <strong>$F$</strong>.</td>
             </tr>
             <tr>
               <td><strong>Beta-Binomial</strong><br/><code>gamlss(..., BB)</code></td>
-              <td>np(1&minus;p)[1+(n&minus;1)&sigma;/(1+&sigma;)]</td>
-              <td>Heterogeneidade em p (lotes, fração de cura)</td>
+              <td>$np(1-p)\!\left[1 + \frac{(n-1)\sigma}{1+\sigma}\right]$</td>
+              <td>Heterogeneidade em $p$ (lotes, fração de cura)</td>
               <td>Mistura conjugada (Bin+Beta); <strong>tem AIC/BIC</strong>; OR marginal.</td>
               <td>Fora do GLM (Newton-Raphson com Hessiana); <strong><code>sigma</code> em escala log</strong>; diagnóstico via <strong>resíduos quantil aleatorizados</strong> (<code>wp</code>).</td>
             </tr>
             <tr>
               <td><strong>GLMM (Logíst.-Normal)</strong><br/><code>lme4::glmer</code></td>
-              <td>Efeito aleatório &gamma;Z<sub>i</sub> no preditor</td>
+              <td>Efeito aleatório $\gamma Z_i$ no preditor</td>
               <td>Correlação intra-grupo (clusters / OLRE)</td>
               <td>Modelagem hierárquica completa; <strong>tem AIC/BIC</strong>.</td>
               <td>Integral via <strong>Quadratura Gaussiana</strong>; sem cluster usa <strong>OLRE</strong> <code>(1|id)</code>; OR é <strong>condicional (subject-specific)</strong>!</td>
@@ -156,13 +160,13 @@
           <h2>Comparação Real — <em>Rotifers</em> (Lista 7 Q1)</h2>
           <table class="tbl">
             <thead>
-              <tr><th>Modelo</th><th>&beta;&#770;<sub>Polyarthra</sub> (EP)</th><th>&beta;&#770;<sub>densidade</sub> (EP)</th><th>Dispersão / &sigma;&#770;</th><th>AIC</th></tr>
+              <tr><th>Modelo</th><th>$\hat{\beta}_{\text{Polyarthra}}$ (EP)</th><th>$\hat{\beta}_{\text{densidade}}$ (EP)</th><th>Dispersão / $\hat{\sigma}$</th><th>AIC</th></tr>
             </thead>
             <tbody>
-              <tr><td>Binomial padrão</td><td>1,4217 (<strong>0,0982</strong>)</td><td>107,62 (<strong>3,06</strong>)</td><td>&phi; = 1 (D/gl = 11,74)</td><td>594,80</td></tr>
-              <tr><td>Quasi-Binomial</td><td>1,4217 (0,3603)</td><td>107,62 (11,24)</td><td>&phi;&#770; = 13,48</td><td>NA</td></tr>
-              <tr><td>Beta-Binomial (<code>gamlss</code>)</td><td>1,0854 (0,2904)</td><td>92,49 (10,61)</td><td>&sigma;&#770; = 0,130</td><td>298,71</td></tr>
-              <tr><td><strong>Logístico-Normal (OLRE)</strong></td><td>1,1405 (0,3524)</td><td>110,58 (10,69)</td><td>&sigma;&#770;<sub>u</sub> = 1,041</td><td><strong>297,23</strong></td></tr>
+              <tr><td>Binomial padrão</td><td>1,4217 (<strong>0,0982</strong>)</td><td>107,62 (<strong>3,06</strong>)</td><td>$\phi = 1$ ($D/\text{gl} = 11{,}74$)</td><td>594,80</td></tr>
+              <tr><td>Quasi-Binomial</td><td>1,4217 (0,3603)</td><td>107,62 (11,24)</td><td>$\hat{\phi} = 13{,}48$</td><td>NA</td></tr>
+              <tr><td>Beta-Binomial (<code>gamlss</code>)</td><td>1,0854 (0,2904)</td><td>92,49 (10,61)</td><td>$\hat{\sigma} = 0{,}130$</td><td>298,71</td></tr>
+              <tr><td><strong>Logístico-Normal (OLRE)</strong></td><td>1,1405 (0,3524)</td><td>110,58 (10,69)</td><td>$\hat{\sigma}_u = 1{,}041$</td><td><strong>297,23</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -192,24 +196,24 @@
               <tr><td>Superdispersão + excesso de zeros</td><td><strong>ZINB</strong></td></tr>
               <tr><td>Estrutura hierárquica / clusters</td><td><strong>Poisson GLMM</strong> (Poisson-Normal)</td></tr>
               <tr><td>Superdispersão muito forte</td><td><strong>Poisson-Lognormal / PIG</strong></td></tr>
-              <tr><td>Subdispersão (Var &lt; Média)</td><td><strong>COM-Poisson</strong></td></tr>
-              <tr><td>Processos distintos p/ y=0 e y&gt;0</td><td><strong>Hurdle</strong></td></tr>
+              <tr><td>Subdispersão ($\text{Var} < \text{Média}$)</td><td><strong>COM-Poisson</strong></td></tr>
+              <tr><td>Processos distintos p/ $y=0$ e $y>0$</td><td><strong>Hurdle</strong></td></tr>
             </tbody>
           </table>
 
           <div class="card teal">
             <h2>Binomial Negativa (Mistura Poisson-Gama)</h2>
-            <div class="formula">Y|Z ~ Pois(Z), &nbsp; Z ~ Gama(&mu;, &phi;) &rArr; E(Y)=&mu;, &nbsp; V(Y) = &mu; + &mu;&sup2;/&phi;</div>
+            <div class="formula">$$Y\mid Z \sim \text{Pois}(Z), \quad Z \sim \text{Gama}(\mu, \phi) \implies E(Y)=\mu, \quad V(Y) = \mu + \frac{\mu^2}{\phi}$$</div>
             <ul class="bullets">
-              <li><strong>Ligação na prática:</strong> <code>log(&mu;) = X&beta;</code> &rarr; <strong>mesma interpretação multiplicativa exp(&beta;&#770;) da Poisson!</strong></li>
-              <li><strong>Células T4 (Lindsey, 1997 — Slide 26):</strong><br/>Poisson: &chi;&sup2;/gl = <strong>296,94</strong>, EP(&beta;) = <strong>0,0125</strong>.<br/>BN: &chi;&sup2;/gl = <strong>1,06</strong>, EP(&beta;) = <strong>0,1929</strong> (15&times; maior!).<br/>exp(0,4572) = <strong>1,58</strong> (+58% células T4 em Hodgkin).</li>
-              <li><strong>Suécia 1961 vs 1962 (Slide 37):</strong> Poisson AIC = 656,94 (D=235,2, p&lt;0,0001) &rarr; BN AIC = <strong>595,37</strong> (D=86,7, p=0,40; exp(&minus;0,37)=0,69 &rArr; &minus;31%).</li>
+              <li><strong>Ligação na prática:</strong> $\log(\mu) = X\beta \rightarrow$ <strong>mesma interpretação multiplicativa $\exp(\hat{\beta})$ da Poisson!</strong></li>
+              <li><strong>Células T4 (Lindsey, 1997 — Slide 26):</strong><br/>Poisson: $\chi^2/\text{gl} = \mathbf{296{,}94}$, $\text{EP}(\hat{\beta}) = \mathbf{0{,}0125}$.<br/>BN: $\chi^2/\text{gl} = \mathbf{1{,}06}$, $\text{EP}(\hat{\beta}) = \mathbf{0{,}1929}$ ($15\times$ maior!).<br/>$\exp(0{,}4572) = \mathbf{1{,}58}$ ($+58\%$ células T4 em Hodgkin).</li>
+              <li><strong>Suécia 1961 vs 1962 (Slide 37):</strong> Poisson $\text{AIC} = 656{,}94$ ($D=235{,}2, p<0{,}0001$) $\rightarrow$ BN $\text{AIC} = \mathbf{595{,}37}$ ($D=86{,}7, p=0{,}40$; $\exp(-0{,}37)=0{,}69 \Rightarrow -31\%$).</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>Função de variância geral em contagens: Var(Y) = &mu;(1 + &phi;&mu;<sup>&delta;</sup>) &rarr; &phi;=0 Poisson; &delta;=0 NB1/Quasi; &delta;=1 NB2.</span>
+        <span>Função de variância geral em contagens: $\text{Var}(Y) = \mu(1 + \phi\mu^\delta) \rightarrow \phi=0$ Poisson; $\delta=0$ NB1/Quasi; $\delta=1$ NB2.</span>
         <span>Slide 4 de 6</span>
       </div>
     </section>
@@ -222,23 +226,19 @@
       </div>
       <div class="slide-body">
         <div class="grid-2">
-          <!-- SVG 1: Envelope Poisson vs BN (Suécia / Rolos) -->
           <div class="svg-box">
             <svg viewBox="0 0 420 220" aria-label="Envelope Poisson vs Binomial Negativa">
               <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
-              <!-- Poisson -->
               <text x="108" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#9b2226">Poisson (Superdispersão)</text>
               <rect x="20" y="24" width="176" height="162" fill="#fdf2f2" stroke="#ecc6c7"/>
               <path d="M 32 146 L 184 64" stroke="#94a3b8" stroke-width="1"/>
               <path d="M 32 164 L 184 82" stroke="#94a3b8" stroke-width="1"/>
-              <!-- Pontos mais íngremes saindo nas 2 caudas -->
               <circle cx="36" cy="180" r="2.7" fill="#9b2226"/><circle cx="52" cy="168" r="2.7" fill="#9b2226"/>
               <circle cx="76" cy="140" r="2.5" fill="#334155"/><circle cx="106" cy="108" r="2.5" fill="#334155"/>
               <circle cx="136" cy="78" r="2.5" fill="#334155"/><circle cx="162" cy="52" r="2.7" fill="#9b2226"/>
               <circle cx="180" cy="34" r="2.7" fill="#9b2226"/>
               <text x="108" y="203" font-size="9" text-anchor="middle" fill="#9b2226">Pontos escapam nas caudas (inclinação &gt; bandas)</text>
 
-              <!-- Binomial Negativa -->
               <text x="314" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1d6f5c">Binomial Negativa (Corrigido)</text>
               <rect x="226" y="24" width="176" height="162" fill="#edf7f4" stroke="#bfe0d6"/>
               <path d="M 238 156 L 390 44" stroke="#94a3b8" stroke-width="1"/>
@@ -251,19 +251,15 @@
             <div class="svg-cap"><strong>Envelopes (Aula 23 Slide 39 / Lista 7 Q4):</strong> A assinatura visual clássica da superdispersão e sua correção via BN.</div>
           </div>
 
-          <!-- SVG 2: Worm Plot (gamlss Beta-Binomial) -->
           <div class="svg-box">
             <svg viewBox="0 0 420 220" aria-label="Worm Plot gamlss">
               <rect x="0" y="0" width="420" height="220" fill="#ffffff"/>
               <text x="210" y="16" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1e3a5f">Worm Plot — wp(fit_bb) (Beta-Binomial / GAMLSS)</text>
               <rect x="44" y="26" width="346" height="156" fill="#fafbfd" stroke="#94a3b8"/>
-              <!-- Eixo zero -->
               <line x1="44" y1="104" x2="390" y2="104" stroke="#64748b" stroke-width="1.2"/>
               <line x1="217" y1="26" x2="217" y2="182" stroke="#cbd5e1" stroke-dasharray="3,3"/>
-              <!-- Bandas elípticas pontilhadas -->
               <path d="M 60 56 Q 217 82 374 56" fill="none" stroke="#1e3a5f" stroke-dasharray="4,3" stroke-width="1.2"/>
               <path d="M 60 152 Q 217 126 374 152" fill="none" stroke="#1e3a5f" stroke-dasharray="4,3" stroke-width="1.2"/>
-              <!-- Pontos bem comportados -->
               <circle cx="84" cy="100" r="2.8" fill="#1d6f5c"/><circle cx="118" cy="108" r="2.8" fill="#1d6f5c"/>
               <circle cx="152" cy="102" r="2.8" fill="#1d6f5c"/><circle cx="186" cy="99" r="2.8" fill="#1d6f5c"/>
               <circle cx="217" cy="105" r="2.8" fill="#1d6f5c"/><circle cx="250" cy="101" r="2.8" fill="#1d6f5c"/>
@@ -291,8 +287,8 @@
         <div class="steps">
           <div class="step">
             <span class="num">Passo 1</span>
-            <h3>Ajustar Nominal (&phi;=1)</h3>
-            Ajustar Binomial (n<sub>i</sub>&gt;1) ou Poisson e calcular <strong>D/gl</strong> e <strong>&chi;&sup2;<sub>P</sub>/gl</strong>. Conferir p-valor &chi;&sup2; e envelope <code>hnp</code>.
+            <h3>Ajustar Nominal ($\phi=1$)</h3>
+            Ajustar Binomial ($n_i>1$) ou Poisson e calcular $D/\text{gl}$ e $\chi_P^2/\text{gl}$. Conferir p-valor $\chi^2$ e envelope <code>hnp</code>.
           </div>
           <div class="step">
             <span class="num">Passo 2</span>
@@ -302,7 +298,7 @@
           <div class="step">
             <span class="num">Passo 3</span>
             <h3>Teste Formal</h3>
-            Binomial: <strong>Pearson / Dean / Escore</strong>. Contagem: <strong><code>AER::dispersiontest()</code></strong>. Confirmar se &phi; &gt; 1 é significativo.
+            Binomial: <strong>Pearson / Dean / Escore</strong>. Contagem: <strong><code>AER::dispersiontest()</code></strong>. Confirmar se $\phi > 1$ é significativo.
           </div>
           <div class="step">
             <span class="num">Passo 4</span>
@@ -312,7 +308,7 @@
           <div class="step">
             <span class="num">Passo 5</span>
             <h3>Comparar &amp; Revalidar</h3>
-            Comparar <strong>AIC/BIC</strong> (apenas modelos com verossimilhança plena — Quasi dá <code>NA</code>!), rechecar D/gl, <code>hnp</code> ou <code>wp()</code>.
+            Comparar <strong>AIC/BIC</strong> (apenas modelos com verossimilhança plena — Quasi dá <code>NA</code>!), rechecar $D/\text{gl}$, <code>hnp</code> ou <code>wp()</code>.
           </div>
           <div class="step">
             <span class="num">Passo 6</span>
