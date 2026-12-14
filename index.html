@@ -173,165 +173,106 @@
     .btn-primary:hover { background: #0a203b; color: #fff; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Resumo Editorial Estruturado */
+    /* Resumo Editorial (1 Folha) */
     .sheet-bar {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 22px;
+      margin-bottom: 32px;
       gap: 16px;
       flex-wrap: wrap;
     }
-    .jump-bar {
+    .sheet-sec {
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+    }
+    .sheet-sec:first-of-type { border-top: 2px solid var(--accent); }
+    .sheet-sec h2 {
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+    .sheet-sec ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      color: var(--ink-2);
+      font-size: 0.98rem;
+    }
+    .sheet-sec li { position: relative; padding-left: 18px; }
+    .sheet-sec li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.68em;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .sheet-sec li strong { color: var(--ink); }
+    .toc-links {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 30px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
     }
-    .jump-link {
+    .toc-links a {
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 600;
-      color: var(--ink-2);
-      background: var(--surface);
-      border: 1px solid var(--line);
+      color: var(--accent);
+      background: var(--accent-soft);
       padding: 6px 13px;
       border-radius: 999px;
     }
-    .jump-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-
-    .sheet-sec {
-      padding: 32px 0;
-      border-top: 1px solid var(--line);
-      scroll-margin-top: 76px;
-    }
-    .sheet-sec:first-of-type { border-top: none; padding-top: 4px; }
-    .sheet-sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .sheet-sec h2 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-    }
-    .sheet-sec-tag {
-      font-size: 0.76rem;
+    .toc-links a:hover { background: #dfe9f5; }
+    .sub-h {
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    /* Grade de fórmulas em destaque */
-    .f-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .f-tile {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 14px 16px;
-    }
-    .f-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin: 22px 0 10px;
     }
-    .f-math {
-      font-size: 1.02rem;
+    .r-quote {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 11px 16px;
+      border-radius: 0 7px 7px 0;
+      margin: 12px 0;
+      font-size: 0.94rem;
       color: var(--ink);
+    }
+    .r-formula {
+      text-align: center;
+      padding: 8px 4px;
+      margin: 10px 0;
       overflow-x: auto;
     }
-    .f-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.42;
-    }
-
-    /* Duas colunas: Interpretação vs Pegadinha */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 16px;
-    }
-    .note-block {
-      border-left: 3px solid var(--accent);
-      padding: 12px 16px;
-      background: var(--accent-soft);
-      border-radius: 0 8px 8px 0;
-      font-size: 0.92rem;
-      line-height: 1.58;
-      color: var(--ink-2);
-    }
-    .note-block.warn {
-      border-left-color: var(--warn);
-      background: var(--warn-soft);
-      color: #6b3b0c;
-    }
-    .note-block.bad {
-      border-left-color: var(--bad);
-      background: var(--bad-soft);
-      color: #7f1d1d;
-    }
-    .note-block .nb-title {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-      display: block;
-      color: var(--accent);
-    }
-    .note-block.warn .nb-title { color: var(--warn); }
-    .note-block.bad .nb-title { color: var(--bad); }
-
-    /* Tabela limpa editorial */
-    table.ed-tbl {
+    table.r-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.91rem;
-      line-height: 1.5;
-      margin: 14px 0;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      margin: 12px 0 16px;
     }
-    table.ed-tbl th {
+    table.r-table th {
       text-align: left;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-weight: 600;
       color: var(--accent);
       border-bottom: 2px solid var(--accent);
       padding: 8px 10px;
     }
-    table.ed-tbl td {
+    table.r-table td {
       border-bottom: 1px solid var(--line);
-      padding: 9px 10px;
+      padding: 8px 10px;
       color: var(--ink-2);
       vertical-align: top;
     }
-    table.ed-tbl td strong { color: var(--ink); }
-    table.ed-tbl tr:last-child td { border-bottom: none; }
-
-    @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+    table.r-table td strong { color: var(--ink); }
+    table.r-table tr:last-child td { border-bottom: none; }
 
     code {
       font-family: var(--mono);
@@ -499,13 +440,10 @@
       .main { max-width: none; padding: 0; }
       #view-resumo { display: block !important; }
       #view-slides, #view-quiz { display: none !important; }
-      .sheet-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
-      .sheet-sec { padding: 8px 0; border-top: 1px solid var(--line-strong); }
-      .sheet-sec h2 { font-size: 0.92rem; margin-bottom: 5px; }
-      .sheet-sec ul { font-size: 0.72rem; gap: 4px; line-height: 1.38; }
-      .hero { margin-bottom: 10px; }
-      .hero h1 { font-size: 1.2rem; }
-      .hero p { display: none; }
+      .sheet-sec { padding: 14px 0; border-top: 1px solid var(--line-strong); }
+      .sheet-sec h2 { font-size: 1.15rem; margin-bottom: 8px; }
+      .sheet-sec ul, table.r-table { font-size: 0.84rem; line-height: 1.45; }
+      table.r-table { page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -557,232 +495,204 @@
       </div>
     </section>
 
-    <!-- ABA 2: RESUMO ESTRUTURADO -->
+    <!-- ABA 2: RESUMO COMPLETO -->
     <section class="view" id="view-resumo">
       <div class="sheet-bar">
         <div class="hero" style="margin-bottom:0;">
-          <div class="hero-kicker">Guia Rápido de Consulta · Prova Manual</div>
-          <h1>Resumo Completo da P3</h1>
-          <p>Fórmulas prontas para calcular na mão, tabelas de decisão e as pegadinhas exatas da Profa. Rose — organizado por bloco.</p>
+          <div class="hero-kicker">Guia de Revisão Completo · Prova Manual</div>
+          <h1>Resumo Completo da P3 (Todos os 4 Assuntos)</h1>
+          <p>Conceitos com as palavras da Profa. Rose, todas as fórmulas calculáveis na mão, tabelas de decisão, interpretações prontas, leitura de saídas do R e pegadinhas de prova.</p>
         </div>
         <button class="btn btn-primary no-print" onclick="window.print()">Imprimir / Salvar PDF</button>
       </div>
 
-      <div class="jump-bar no-print">
-        <a class="jump-link" href="#sec-dose">1. Dose-Resposta</a>
-        <a class="jump-link" href="#sec-poli">2. Politômica</a>
-        <a class="jump-link" href="#sec-cont">3. Contagem &amp; Taxas</a>
-        <a class="jump-link" href="#sec-super">4. Superdispersão</a>
-        <a class="jump-link" href="#sec-mestra">Tabela-Mestra de Prova</a>
+      <div class="toc-links no-print">
+        <a href="#sec-dose">1. Dose-Resposta</a>
+        <a href="#sec-poli">2. Logística Politômica</a>
+        <a href="#sec-cont">3. Contagem, Taxas &amp; Log-Linear</a>
+        <a href="#sec-super">4. Superdispersão</a>
+        <a href="#sec-cola">5. Tabela Rápida de Contas &amp; Pegadinhas</a>
       </div>
 
       <div class="sheet-print-grid">
         <!-- 1. DOSE-RESPOSTA -->
         <div class="sheet-sec" id="sec-dose">
-          <div class="sheet-sec-head">
-            <h2>1. Modelos de Dose-Resposta</h2>
-            <span class="sheet-sec-tag">Slide 18 · Lista 6 Q1–Q3</span>
+          <h2>1. Modelos de Dose-Resposta (Slide 18 + Lista 6 Q1–Q3)</h2>
+          <div class="r-quote">
+            "Ensaios do tipo dose-resposta são aqueles em que uma determinada droga é administrada em $k$ diferentes doses, $d_1, \dots, d_k$, a $m_1, \dots, m_k$ indivíduos (<strong>resposta quântica</strong>). Objetivos: <strong>predição de $\pi(x)$</strong> para uma dosagem $x$ e <strong>determinação da dose necessária para atingir $p$</strong> — dose letal ($DL_{100p}$) ou dose efetiva ($DE_{100p}$)."
           </div>
 
-          <div class="f-grid">
-            <div class="f-tile">
-              <div class="f-label">$DL_{50}$ · Logito e Probito</div>
-              <div class="f-math">$$\widehat{DL}_{50} = -\frac{\hat{\beta}_1}{\hat{\beta}_2}$$</div>
-              <div class="f-note">Simétricas em $\pi = 0{,}5$ ($\ln 1 = 0$, $\Phi^{-1}(0{,}5) = 0$).</div>
-            </div>
-            <div class="f-tile">
-              <div class="f-label">$DL_{50}$ · Cloglog (Assimétrica)</div>
-              <div class="f-math">$$\widehat{DL}_{50} = \frac{-0{,}3665 - \hat{\beta}_1}{\hat{\beta}_2}$$</div>
-              <div class="f-note">$\ln(\ln 2) \approx -0{,}3665 \neq 0$ (Valor Extremo — Besouros).</div>
-            </div>
-            <div class="f-tile">
-              <div class="f-label">IC 95% · Método Delta</div>
-              <div class="f-math">$$\widehat{DL} \pm 1{,}96\sqrt{D^T(X^T V X)^{-1} D}$$</div>
-              <div class="f-note">No logito ($p=0{,}5$): $D = \left[-\frac{1}{\beta_2},\; \frac{\beta_1}{\beta_2^2}\right]^T$.</div>
-            </div>
-          </div>
-
-          <table class="ed-tbl">
+          <div class="sub-h">Função de Tolerância $f(s)$ e Ligações</div>
+          <div class="r-formula">$$\pi(x) = \int_{-\infty}^{x} f(s)\,ds, \qquad g(\pi) = \beta_1 + \beta_2 x \quad (\beta_1 = \text{intercepto},\; \beta_2 = \text{dose})$$</div>
+          <table class="r-table">
             <thead>
-              <tr><th>Ligação</th><th>Tolerância $f(s)$</th><th>$\pi(x)$</th><th>Como Interpretar</th></tr>
+              <tr><th>Tolerância $f(s)$</th><th>Ligação $g(\pi)$</th><th>$\widehat{DL}_{100p}$</th><th>$\widehat{DL}_{50}$ ($p=0{,}5$)</th><th>Quando Usar / Interpretação</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Logito</strong></td><td>Logística (simétrica)</td><td>$\dfrac{e^{\beta_1+\beta_2 x}}{1+e^{\beta_1+\beta_2 x}}$</td><td>$\exp(\hat{\beta}_2)$ = <strong>OR</strong>. Se $x=\log_2(\text{Dose})$, $+1$ unid. = <strong>duplicar a dose</strong>.</td></tr>
-              <tr><td><strong>Probito</strong></td><td>Normal $N(\mu,\sigma^2)$</td><td>$\Phi(\beta_1+\beta_2 x)$</td><td><strong>Sem OR direto</strong>; interpretar via $\hat{\pi}(x)$ e $\widehat{DL}_{50}$.</td></tr>
-              <tr><td><strong>Cloglog</strong></td><td>Valor Extremo (assim.)</td><td>$1 - e^{-e^{\beta_1+\beta_2 x}}$</td><td>Usar quando mortalidade acelera rápido em doses altas (Besouros).</td></tr>
+              <tr>
+                <td><strong>Uniforme</strong> $[c_1,c_2]$</td>
+                <td>Identidade: $\pi = \beta_1+\beta_2 x$</td>
+                <td>$\dfrac{p - \hat{\beta}_1}{\hat{\beta}_2}$</td>
+                <td>$\dfrac{0{,}5 - \hat{\beta}_1}{\hat{\beta}_2}$</td>
+                <td>Raramente usada (restrição $c_1 \le x \le c_2$).</td>
+              </tr>
+              <tr>
+                <td><strong>Normal</strong> $N(\mu,\sigma^2)$</td>
+                <td><strong>Probito:</strong> $\Phi^{-1}(\pi)$</td>
+                <td>$\dfrac{\Phi^{-1}(p) - \hat{\beta}_1}{\hat{\beta}_2}$</td>
+                <td><strong>$-\dfrac{\hat{\beta}_1}{\hat{\beta}_2}$</strong></td>
+                <td>Simétrica; $x=\mu$ é $DL_{50}$. <strong>Sem OR direto</strong> (interpretar via $\hat{\pi}(x)$ e $DL_{50}$).</td>
+              </tr>
+              <tr>
+                <td><strong>Logística</strong></td>
+                <td><strong>Logito:</strong> $\ln\!\left(\dfrac{\pi}{1-\pi}\right)$</td>
+                <td>$\dfrac{\ln(p/(1-p)) - \hat{\beta}_1}{\hat{\beta}_2}$</td>
+                <td><strong>$-\dfrac{\hat{\beta}_1}{\hat{\beta}_2}$</strong></td>
+                <td>Canônica, simétrica; $\exp(\hat{\beta}_2)$ é <strong>Odds Ratio (OR)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Valor Extremo</strong></td>
+                <td><strong>Cloglog:</strong> $\ln(-\ln(1-\pi))$</td>
+                <td>$\dfrac{\ln(-\ln(1-p)) - \hat{\beta}_1}{\hat{\beta}_2}$</td>
+                <td><strong>$\dfrac{-0{,}3665 - \hat{\beta}_1}{\hat{\beta}_2}$</strong></td>
+                <td><strong>Assimétrica</strong> (sobe rápido em doses altas — ex.: Besouros).</td>
+              </tr>
             </tbody>
           </table>
 
-          <div class="two-col">
-            <div class="note-block">
-              <span class="nb-title">Diagnóstico — Envelope Simulado</span>
-              <strong>Curva em "S" dentro das bandas</strong> (Varsóvia, mesmo com $p=0{,}264$) $\Rightarrow$ falta termo quadrático $x^2$.<br/>
-              <strong>Pontos escapando das bandas</strong> $\Rightarrow$ testar <code>cloglog</code> (Besouros) ou <strong>superdispersão</strong> (Rotifers).
-            </div>
-            <div class="note-block bad">
-              <span class="nb-title">Pegadinhas da Rose</span>
-              1) Nunca usar $-\hat{\beta}_1/\hat{\beta}_2$ na <strong>Cloglog</strong>.<br/>
-              2) Nunca chamar $\exp(\hat{\beta})$ de OR no <strong>Probito</strong>.<br/>
-              3) Resposta agregada por dose chama-se <strong>resposta quântica</strong>.
-            </div>
-          </div>
+          <div class="sub-h">IC Assintótico pelo Método Delta (Série de Taylor de 1ª Ordem)</div>
+          <div class="r-formula">$$\widehat{\text{Var}}\!\left[\widehat{DL}_{100p}\right] = D(\hat{\beta})^T(\mathbf{X}^T\mathbf{V}\mathbf{X})^{-1}D(\hat{\beta}) = d_1^2\,\widehat{\text{Var}}(\hat{\beta}_1) + d_2^2\,\widehat{\text{Var}}(\hat{\beta}_2) + 2 d_1 d_2\,\widehat{\text{Cov}}(\hat{\beta}_1,\hat{\beta}_2)$$</div>
+          <ul>
+            <li><strong>Gradiente no Logito:</strong> $d_1 = -\dfrac{1}{\beta_2}$ e $d_2 = \dfrac{1}{\beta_2^2}\left[\beta_1 - \ln\!\left(\dfrac{p}{1-p}\right)\right]$ (para $p=0{,}5$: $d_2 = \dfrac{\beta_1}{\beta_2^2}$).</li>
+            <li><strong>Intervalo de 95%:</strong> $\widehat{DL}_{100p} \pm 1{,}96\sqrt{\widehat{\text{Var}}[d(\hat{\beta})]}$.</li>
+            <li><strong>Casos Clássicos da Rose:</strong>
+              (1) <em>Besouros ($CS_2$)</em>: Logito deu $\widehat{DL}_{50} = 60{,}72/34{,}27 = 1{,}772$ (IC $[1{,}764;\; 1{,}780]$), mas $D = 11{,}23$ em $6$ g.l. ($p=0{,}08$) e pontos escapando no envelope $\Rightarrow$ <strong>Cloglog</strong> ajusta muito melhor.
+              (2) <em>Menarca em Varsóvia</em>: Logito linear deu $D = 26{,}80$ ($p = 0{,}264$, $\widehat{DL}_{50} = 13{,}02$ anos), mas o envelope mostrou <strong>curvatura sistemática em "S" dentro das bandas</strong> $\Rightarrow$ incluir termo quadrático $x^2$ ($D = 23{,}40$, $p = 0{,}38$).
+              (3) <em>Traças (Lista 6 Q1)</em>: $\log_2(\text{Dose})$ aumenta $1$ unidade toda vez que a dose <strong>duplica</strong> $\Rightarrow \exp(\hat{\beta})$ é a OR ao dobrar a dose.
+            </li>
+          </ul>
         </div>
 
         <!-- 2. POLITÔMICA -->
         <div class="sheet-sec" id="sec-poli">
-          <div class="sheet-sec-head">
-            <h2>2. Regressão Logística Politômica (Multinomial)</h2>
-            <span class="sheet-sec-tag">Slide 19 · $r \ge 3$ categorias</span>
+          <h2>2. Regressão Logística Politômica / Multinomial (Slide 19)</h2>
+          <div class="r-quote">
+            "Resposta com $r \ge 3$ categorias: <strong>politômica</strong> (saúde) ou <strong>multinomial</strong> (finanças). Escala <strong>nominal</strong> $\Rightarrow$ <strong>Logito Generalizado</strong> ($(r-1)$ logitos simultâneos, exige <strong>tamanho amostral grande</strong>). Sem dados suficientes $\Rightarrow$ <strong>agrupar categorias</strong> e usar regressão logística dicotômica. Escala <strong>ordinal</strong> $\Rightarrow$ Odds Proporcionais (vários pressupostos, difícil interpretabilidade)."
           </div>
 
-          <div class="f-grid">
-            <div class="f-tile">
-              <div class="f-label">Logito Generalizado ($k = 1,\dots,r-1$)</div>
-              <div class="f-math">$$\ln\!\left(\frac{\pi_{hik}}{\pi_{hir}}\right) = \beta_{0k} + \beta_k^T X_{hi}$$</div>
-              <div class="f-note">Intercepto e coeficientes <strong>próprios</strong> por logito (ref. = $r$).</div>
-            </div>
-            <div class="f-tile">
-              <div class="f-label">OR entre 2 Não-Referências</div>
-              <div class="f-math">$$\widehat{OR}_{A/B}^{(k)} = \exp\!\left(\hat{\beta}_{Ak} - \hat{\beta}_{Bk}\right)$$</div>
-              <div class="f-note">Ex. Escolas: $e^{1{,}315 - 1{,}083} = 1{,}26$ (subtrair e exponenciar!).</div>
-            </div>
-            <div class="f-tile">
-              <div class="f-label">Graus de Liberdade &amp; Wald</div>
-              <div class="f-math">$$\Delta\text{g.l.} = (\text{dummies})\times(r-1), \quad Z = \frac{\hat{\beta}}{\text{EP}}$$</div>
-              <div class="f-note">No <code>nnet::multinom</code>, calcular $Z$ na mão ($|Z| > 1{,}96 \Rightarrow p < 0{,}05$).</div>
-            </div>
-          </div>
-
-          <div class="two-col">
-            <div class="note-block">
-              <span class="nb-title">Como Escrever na Prova (Padrão Rose)</span>
-              Sempre citar <strong>categoria $k$ em relação à referência $r$</strong>.<br/>
-              • Saúde = <em>politômica</em> | Finanças = <em>multinomial</em>.<br/>
-              • <code>VGAM::vglm</code> (ref. = <strong>última</strong> cat., muda com <code>refLevel</code>) vs <code>nnet::multinom</code> (usa <code>relevel</code> e <strong>não dá p-valor</strong>).
-            </div>
-            <div class="note-block warn">
-              <span class="nb-title">Amostra Pequena &amp; Diagnóstico</span>
-              • Exige <strong>$n$ grande</strong>. Se faltar dados $\Rightarrow$ <strong>agrupar categorias</strong> e usar logística dicotômica.<br/>
-              • Diagnóstico: resíduo padronizado$^2$ vs $\hat{\pi}$ feito <strong>separadamente por logito</strong>.
-            </div>
-          </div>
+          <div class="sub-h">Estrutura Matemática, Graus de Liberdade e Contas de OR</div>
+          <div class="r-formula">$$\ln\!\left(\frac{\pi_{hik}}{\pi_{hir}}\right) = \beta_{0k} + \boldsymbol{\beta}_k^T \mathbf{X}_{hi} \;\; (k=1,\dots,r-1), \qquad \pi_{hik} = \frac{e^{\eta_k}}{1 + \sum_{l=1}^{r-1} e^{\eta_l}}, \qquad \pi_{hir} = \frac{1}{1 + \sum_{l=1}^{r-1} e^{\eta_l}}$$</div>
+          <ul>
+            <li><strong>Parâmetros próprios por logito:</strong> cada função logito $k$ tem seu próprio intercepto $\beta_{0k}$ e seu próprio vetor de coeficientes $\boldsymbol{\beta}_k$.</li>
+            <li><strong>Regra dos Graus de Liberdade (ANODEV — Slide 18):</strong> ao modelar $(r-1)$ logitos simultaneamente, os graus de liberdade e parâmetros são multiplicados por <strong>$(r - 1)$</strong>! Ex.: nas Escolas ($r=3 \Rightarrow 2$ logitos), Nulo tem $10$ g.l., adicionar Escola ($2$ dummies) consome $2\times 2 = \mathbf{4\text{ g.l.}}$, Período ($1$ dummy) consome $\mathbf{2\text{ g.l.}}$, interação $X_1*X_2$ consome $\mathbf{4\text{ g.l.}}$ ($\Delta D = 1{,}78 \Rightarrow$ não significativa; mantém-se $X_1 + X_2$).</li>
+            <li><strong>OR na mão (Escolas — Ref. = Sala de Aula):</strong>
+              vs. referência da covariável $\Rightarrow \widehat{OR} = \exp(\hat{\beta}_{jk})$ (ex.: Período Padrão vs Integral: $e^{0{,}7474} = 2{,}11$ no Logito 1 e $e^{0{,}7426} = 2{,}10$ no Logito 2 — <em>"cerca do dobro"</em>).
+              <strong>Entre 2 níveis NÃO-referência (Escola 3 vs Escola 2):</strong> $\widehat{OR}_{3/2}^{(k)} = \exp(\hat{\beta}_{2k} - \hat{\beta}_{1k}) = \exp(1{,}3147 - 1{,}0828) = 1{,}26$ ($\approx 1{,}3\times$).
+            </li>
+            <li><strong>Sempre citar a categoria de referência da resposta</strong> ao interpretar qualquer OR!</li>
+            <li><strong>Dois pacotes no R:</strong>
+              (1) <code>VGAM::vglm(..., family = multinomial)</code>: referência padrão é a <strong>ÚLTIMA</strong> categoria (muda com <code>refLevel = 2</code>).
+              (2) <code>nnet::multinom()</code> (usa <code>relevel(y, ref = "academic")</code>): <strong>NÃO calcula p-valor no <code>summary()</code></strong>! Calcular na mão via <strong>Teste de Wald</strong>: $Z = \hat{\beta}/\text{EP}$ ($|Z| > 1{,}96 \Rightarrow p < 0{,}05$) e $p = 2[1 - \Phi(|Z|)]$.
+            </li>
+            <li><strong>Diagnóstico &amp; Leitura de Tabela de Artigo (Obesidade — Slides 25–26):</strong> diagnóstico de resíduos padronizados$^2$ vs $\hat{\pi}$ feito <strong>separadamente para cada logito</strong>. Em tabelas com RC e IC 95%: IC contendo $1$ = não significativo; $\text{RC} < 1$ = fator de proteção; $\text{RC} > 1$ = fator de risco.</li>
+          </ul>
         </div>
 
-        <!-- 3. CONTAGEM -->
+        <!-- 3. CONTAGEM, TAXAS E LOG-LINEAR -->
         <div class="sheet-sec" id="sec-cont">
-          <div class="sheet-sec-head">
-            <h2>3. Contagem: Poisson, Taxas (<em>Offset</em>) e Log-Linear</h2>
-            <span class="sheet-sec-tag">Aulas 20–21 · L6 Q4 · L7 Q2–Q4</span>
+          <h2>3. Contagem: Poisson, Taxas (*Offset*) e Modelos Log-Lineares (Aulas 20–21 + L6/L7)</h2>
+          <div class="r-quote">
+            "Contagens: <strong>intrinsecamente heterocedásticas, assimétricas positivas e uma variância que aumenta com a média</strong>. Na Poisson, $E(Y) = \text{Var}(Y) = \mu$ ($\phi = 1$). Por que não usar Normal ($Y$ ou $\sqrt{Y}$)? Viola suposições, pode predizer negativos e gera falsos outliers (ex.: obs. #1 nas bactérias a 300°F foi acomodada dentro do envelope na Poisson!)."
           </div>
 
-          <div class="f-grid">
-            <div class="f-tile">
-              <div class="f-label">Efeito Multiplicativo (Log)</div>
-              <div class="f-math">$$\text{RM}_{+1} = e^{\hat{\beta}}, \qquad \text{RM}_{+k} = e^{k\hat{\beta}}$$</div>
-              <div class="f-note">Variação $\% = (e^{\hat{\beta}} - 1)\times 100\%$. Redução de 1: $e^{-\hat{\beta}}$.</div>
-            </div>
-            <div class="f-tile">
-              <div class="f-label">Taxas com Offset &amp; IRR</div>
-              <div class="f-math">$$\ln(\mu_i) = x_i^T\beta + \ln(t_i)$$</div>
-              <div class="f-note">Coef. do offset fixo $= 1$ (testar $H_0: \theta = 1$). Com interação: $\widehat{\text{IRR}}_k = e^{\hat{\beta}_f + \hat{\beta}_{f:k}}$.</div>
-            </div>
-            <div class="f-tile">
-              <div class="f-label">Bondade de Ajuste ($\hat{\mu}_i \ge 5$)</div>
-              <div class="f-math">$$D = 2\sum y_i\ln\!\left(\frac{y_i}{\hat{\mu}_i}\right), \quad \chi_P^2 = \sum\frac{(y_i-\hat{\mu}_i)^2}{\hat{\mu}_i}$$</div>
-              <div class="f-note">Ambas $\sim \chi^2_{n-p}$ sob $H_0$ (exige $\hat{\mu}_i \ge 5$).</div>
-            </div>
-          </div>
+          <div class="sub-h">Regressão de Poisson, Efeitos Multiplicativos, Bondade de Ajuste e Resíduos</div>
+          <div class="r-formula">$$\ln(\mu_i) = x_i^T\beta \iff \mu_i = e^{\beta_0}(e^{\beta_1})^{x_{i1}}\cdots, \qquad D = 2\sum\left[y_i\ln\!\left(\frac{y_i}{\hat{\mu}_i}\right) - (y_i - \hat{\mu}_i)\right], \qquad \chi_P^2 = \sum\frac{(y_i - \hat{\mu}_i)^2}{\hat{\mu}_i}$$</div>
+          <ul>
+            <li><strong>Pesos IWLS (Slide 16):</strong> $\omega_i = \mu_i$ (ligação log), $\omega_i = 4$ (raiz quadrada), $\omega_i = \mu_i^{-1}$ (identidade). Com log + intercepto, $\sum(y_i - \hat{\mu}_i) = 0$ (o 2º termo da Deviance some!).</li>
+            <li><strong>Efeitos na escala da média ($\mu$):</strong> $+1$ unidade $\Rightarrow e^{\beta_1}$ (variação $(e^{\beta_1}-1)\times 100\%$); <strong>$+k$ unidades $\Rightarrow e^{k\beta_1}$</strong> (ex.: $+100\text{ m}$ nos rolos: $e^{100\times 0{,}00193} = 1{,}213 \Rightarrow +21{,}3\%$); $-1$ unidade $\Rightarrow e^{-\beta_1}$ (bactérias: $+25{,}9\%$); dicotômica $\Rightarrow \mu_B/\mu_A = e^{\beta_1}$ (<strong>Razão de Médias — RM</strong>).</li>
+            <li><strong>Exemplos literais (<code>store.dta</code>):</strong> Renda ($\hat{\beta}=-0{,}012 \Rightarrow e^{-0{,}012}=0{,}988 \Rightarrow$ decrescimento de $1{,}2\%$ por $+1$ mil USD); Dist1 ($\hat{\beta}=0{,}168 \Rightarrow e^{0{,}168}=1{,}183 \Rightarrow$ aumento de $18{,}3\%$ por $+1$ milha até o concorrente).</li>
+            <li><strong>Bondade de Ajuste ($H_0$: modelo ajusta bem):</strong> $D$ e $\chi_P^2 \sim \chi^2_{n-p}$ (espera-se $D/\text{gl} \approx 1$). <strong>Condição obrigatória: $\hat{\mu}_i \ge 5$!</strong></li>
+            <li><strong>Resíduos mais indicados pela Rose:</strong> <strong>Componente do desvio padronizado</strong> (para $y_i = 0$: $t_{D_i} = -\dfrac{\sqrt{2\hat{\mu}_i}}{\sqrt{1 - h_{ii}}}$) e <strong>Anscombe</strong>.</li>
+            <li><strong>Observações influentes (Lista 6 Q4h / Loja #20 e #43):</strong> não basta olhar Cook — é obrigatório <strong>retirar a(s) observação(ões), reajustar e verificar se muda a conclusão inferencial</strong>!</li>
+          </ul>
 
-          <table class="ed-tbl">
-            <thead>
-              <tr><th>Estrutura</th><th>Modelo no R</th><th>O que Testa / Como Interpretar</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Poisson (contagem pura)</strong></td><td><code>glm(y ~ x, family = poisson)</code></td><td><strong>Razão de Médias (RM)</strong>. Pesos IWLS: $\mu$ (log), $4$ ($\sqrt{\mu}$), $\mu^{-1}$ (id).</td></tr>
-              <tr><td><strong>Taxas (exposição $t_i$)</strong></td><td><code>glm(y ~ x + offset(log(t)), poisson)</code></td><td><strong>IRR</strong> por pessoa-tempo. Significância global compara com <code>~ 1 + offset(log(t))</code>.</td></tr>
-              <tr><td><strong>Log-Linear ($I\times J$)</strong></td><td><code>y ~ A + B</code> vs <code>y ~ A * B</code></td><td>Não distingue resposta/explicativa. TRV testa <strong>independência</strong> ($p > 0{,}05 \Rightarrow$ indep.).</td></tr>
-            </tbody>
-          </table>
-
-          <div class="two-col">
-            <div class="note-block">
-              <span class="nb-title">Resíduos Mais Indicados (Poisson)</span>
-              <strong>Componente do desvio padronizado</strong> (se $y_i=0$: $t_{D_i} = -\frac{\sqrt{2\hat{\mu}_i}}{\sqrt{1-h_{ii}}}$) e <strong>Anscombe</strong>.
-            </div>
-            <div class="note-block warn">
-              <span class="nb-title">Estratégia para Influentes (Lista 6 Q4h)</span>
-              Não basta ver no gráfico de Cook: <strong>retirar a observação, reajustar o modelo</strong> e checar se muda a conclusão inferencial!
-            </div>
-          </div>
+          <div class="sub-h">Modelagem de Taxas (*Offset* e IRR) &amp; Modelos Log-Lineares</div>
+          <ul>
+            <li><strong>Derivação do Offset:</strong> $\ln(\mu_i/t_i) = x_i^T\beta \iff \ln(\mu_i) = x_i^T\beta + \ln(t_i)$, onde <code>offset(log(t))</code> tem <strong>coeficiente fixo = 1</strong>. Para testar se $\ln(t_i)$ deve ser offset, ajusta-se $\theta\ln(t_i)$ livre e testa-se <strong>$H_0: \theta = 1$</strong>.</li>
+            <li><strong>IRR (<em>Incidence Rate Ratio</em>):</strong> $\exp(\hat{\beta}_j)$ mede razão de taxas por pessoa-tempo (ex.: Câncer de Pulmão Dinamarca: `70-74` vs `40-54` $\Rightarrow \text{IRR} = 6{,}40$). <strong>Com interação significativa (Lista 7 Q3 — Médicos):</strong> calcular separadamente por faixa etária via $\widehat{\text{IRR}}_k = \exp(\hat{\beta}_{\text{fumante}} + \hat{\beta}_{\text{fumante:idade}_k})$ ($5{,}74$ em 35–44 anos caindo até $0{,}90$ em 75–84 anos; o modelo aditivo ajustou mal justamente por omitir a interação!).</li>
+            <li><strong>Modelos Log-Lineares (Tabelas $I \times J$):</strong> não distinguem resposta de explicativa; as observações são as contagens das caselas (3 esquemas equivalentes: Poisson, Multinomial, Binomial/Produto de Multinomiais). <strong>Teste de independência:</strong> TRV entre <code>y ~ A + B</code> (independência) e <code>y ~ A * B</code> (saturado). Se $p > 0{,}05$ (ex.: Agresti $p=0{,}687$; IME-USP $p=0{,}126$), não rejeita independência; se rejeitar, $\exp(\hat{\mu}_{ij}^{AB})$ é a <strong>OR</strong>.</li>
+          </ul>
         </div>
 
         <!-- 4. SUPERDISPERSÃO -->
         <div class="sheet-sec" id="sec-super">
-          <div class="sheet-sec-head">
-            <h2>4. Superdispersão (Binomial e Contagem)</h2>
-            <span class="sheet-sec-tag">Aulas 22–23 · Lista 7 Q1, Q4, Q5</span>
+          <h2>4. Superdispersão em MLG — Binomial e Contagem (Aulas 22–23 + Lista 7 Q1, Q4, Q5)</h2>
+          <div class="r-quote">
+            "Ocorre em modelos com $\phi = 1$ fixo (Binomial $n_i > 1$ e Poisson) quando $\text{Var}_{\text{obs}} > \text{Var}_{\text{nom}}$ ($D > \text{g.l.}$). <strong>Consequências:</strong> erros-padrão (muito) subestimados ($\sqrt{\phi}$), ICs estreitos demais (falsa precisão), testes liberais (<strong>falsos positivos</strong>) e seleção de modelos complexos demais. <strong>Alertas:</strong> (1) <strong>não é sinônimo de dependência</strong>; (2) <strong>Etapa 0 obrigatória</strong> — verificar outliers, variáveis omitidas, interações e ligação antes de trocar de família!"
           </div>
 
-          <div class="f-grid">
-            <div class="f-tile">
-              <div class="f-label">Detecção ($\phi = 1$ nominal)</div>
-              <div class="f-math">$$\hat{\phi}_{\text{dev}} = \frac{D}{n-p}, \qquad \tilde{\phi}_P = \frac{\chi_P^2}{n-p}$$</div>
-              <div class="f-note">$\tilde{\phi} \gg 1$ + envelope escapando nas caudas. Poisson: <code>AER::dispersiontest()</code>.</div>
-            </div>
-            <div class="f-tile">
-              <div class="f-label">Correção Quasi (na mão!)</div>
-              <div class="f-math">$$\hat{\beta}_{\text{quasi}} = \hat{\beta}, \qquad SE_{\text{quasi}} = \sqrt{\tilde{\phi}}\cdot SE$$</div>
-              <div class="f-note">Testes viram <strong>$t$ e $F$</strong> (<code>test="F"</code>). <strong>SEM AIC</strong> (<code>NA</code>).</div>
-            </div>
-            <div class="f-tile">
-              <div class="f-label">Binomial Negativa (<code>glm.nb</code>)</div>
-              <div class="f-math">$$V(Y) = \mu + \frac{\mu^2}{\text{Theta}} \quad \left(\alpha = \frac{1}{\text{Theta}}\right)$$</div>
-              <div class="f-note"><strong>Quanto MAIOR <code>Theta</code></strong>, mais perto da Poisson! Mesma interpretação $\exp(\hat{\beta})$.</div>
-            </div>
-          </div>
+          <div class="sub-h">Causas, Detecção e Testes Formais</div>
+          <ul>
+            <li><strong>4 Causas:</strong> (1) Heterogeneidade não modelada ($p_i$ ou $\mu_i$ varia entre unidades); (2) Dependência / cluster (hospitais, quarteirões); (3) Omissão de covariáveis / erro de especificação; (4) Excesso de zeros (*Zero-Inflation*).</li>
+            <li><strong>Estimadores:</strong> $\hat{\phi}_{\text{dev}} = \dfrac{D}{n-p}$ e $\tilde{\phi}_{\text{Pearson}} = \dfrac{\chi_P^2}{n-p}$. Em Binomiais com $n_i = n$: $\hat{\sigma}^2 = \dfrac{\chi^2}{g-p} = 1 + (n-1)\hat{\phi} \Rightarrow \hat{\phi} = \dfrac{\hat{\sigma}^2 - 1}{n - 1}$.</li>
+            <li><strong>Testes Binomiais (Bogutchi et al., 2006 — 1.000 simulações):</strong> <strong>Dean (1992)</strong> = melhor desempenho geral; <strong>Pearson</strong> = muito poderoso e adequado na prática; <strong>Smith &amp; Heitjan</strong> = menor poder. (Também <strong>Teste Escore</strong>: Rotifers $= 3{,}15$, $p=0{,}0008$.)</li>
+            <li><strong>Teste Poisson:</strong> <code>AER::dispersiontest(mod)</code> testa $H_0: \text{dispersão} = 1$ vs $H_1: \text{dispersão} > 1$ (default).</li>
+          </ul>
 
-          <table class="ed-tbl">
+          <div class="sub-h">Modelos para Controlar Superdispersão (Binomial &amp; Contagem)</div>
+          <table class="r-table">
             <thead>
-              <tr><th>Dados / Situação</th><th>Modelo Recomendado</th><th>Detalhes que Caem na Prova</th></tr>
+              <tr><th>Contexto / Modelo</th><th>Variância / Estrutura</th><th>Pontos Críticos de Prova Manual</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Binomial</strong> — leve/moderada</td><td><strong>Quasi-Binomial</strong></td><td>$\hat{\beta}$ iguais; corrige $SE$; sem AIC.</td></tr>
-              <tr><td><strong>Binomial</strong> — heterogeneidade em $p$</td><td><strong>Beta-Binomial</strong> (<code>gamlss</code>)</td><td>Tem AIC; <code>sigma</code> em <strong>escala log</strong>; diagnóstico via <code>wp()</code>; OR marginal.</td></tr>
-              <tr><td><strong>Binomial</strong> — clusters / OLRE</td><td><strong>GLMM</strong> (<code>lme4::glmer</code>)</td><td>Quadratura Gaussiana; OLRE <code>(1|id)</code>; OR <strong>condicional (subject-specific)</strong>.</td></tr>
-              <tr><td><strong>Contagem</strong> — heterogeneidade</td><td><strong>Binomial Negativa</strong> (<code>glm.nb</code>)</td><td>Mistura Poisson-Gama (NB2); tem AIC; <code>Theta</code> $= 1/\alpha$.</td></tr>
-              <tr><td><strong>Contagem</strong> — casos especiais</td><td><strong>ZIP / ZINB / Hurdle / COM-Poisson</strong></td><td>ZIP (zeros), ZINB (zeros+superdisp.), Hurdle ($0$ vs $>0$), COM-Poisson (<strong>subdispersão</strong>).</td></tr>
+              <tr>
+                <td><strong>Quasi-Binomial / Quasi-Poisson</strong></td>
+                <td>$\phi\,np(1-p)$ ou $\phi\,\mu$</td>
+                <td><strong>$\hat{\beta}$ idênticos</strong> ao nominal; <strong>$SE_{\text{quasi}} = \sqrt{\tilde{\phi}}\cdot SE$</strong>; testes <strong>$t$ e $F$</strong>; <strong>SEM AIC (<code>NA</code>)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Beta-Binomial</strong> (<code>gamlss(..., BB)</code>)</td>
+                <td>$np(1-p)\left[1 + \frac{(n-1)\sigma}{1+\sigma}\right]$</td>
+                <td>Mistura Bin+Beta; <strong>tem AIC</strong>; <code>sigma</code> sai em <strong>escala log</strong>; diagnóstico via <strong>resíduos quantil aleatorizados</strong> (<code>wp</code>); OR marginal.</td>
+              </tr>
+              <tr>
+                <td><strong>GLMM Binomial</strong> (<code>lme4::glmer</code>)</td>
+                <td>$\text{logit}(v_i) = x_i^T\beta + \gamma Z_i$</td>
+                <td>Integral via <strong>Quadratura Gaussiana</strong>; sem cluster usa <strong>OLRE</strong> <code>(1|id)</code>; <strong>tem AIC</strong>; OR <strong>condicional (<em>subject-specific</em>)</strong>!</td>
+              </tr>
+              <tr>
+                <td><strong>Binomial Negativa</strong> (<code>MASS::glm.nb</code>)</td>
+                <td>$V(Y) = \mu + \dfrac{\mu^2}{\phi} = \mu + \alpha\mu^2$</td>
+                <td>Mistura Poisson-Gama; ligação log (mesma RM/IRR da Poisson); <strong>tem AIC</strong>. <strong>Pegadinha:</strong> <code>Theta</code> $= 1/\alpha$ — <strong>quanto MAIOR Theta, mais perto da Poisson!</strong></td>
+              </tr>
+              <tr>
+                <td><strong>ZIP / ZINB / Hurdle / COM-Poisson</strong></td>
+                <td>Especializados em contagem</td>
+                <td><strong>ZIP</strong> (só zeros) | <strong>ZINB</strong> (zeros + superdisp.) | <strong>Hurdle</strong> (processos distintos 0 vs $>0$) | <strong>COM-Poisson</strong> (subdispersão, $\text{Var} < \text{Média}$).</td>
+              </tr>
             </tbody>
           </table>
-
-          <div class="two-col">
-            <div class="note-block bad">
-              <span class="nb-title">Consequências de Ignorar</span>
-              EPs <strong>subestimados</strong> ($\sqrt{\phi}$), ICs estreitos (falsa precisão), testes <strong>liberais (falsos positivos)</strong> e modelos complexos demais.
-            </div>
-            <div class="note-block warn">
-              <span class="nb-title">2 Alertas da Rose &amp; Bogutchi (2006)</span>
-              1) <strong>Não é sinônimo de dependência</strong>; faça a <strong>Etapa 0</strong> (checar omissão, ligação, outliers) antes.<br/>
-              2) Binomiais: <strong>Dean</strong> (melhor) e <strong>Pearson</strong> (muito poderoso); Smith &amp; Heitjan (menor poder).
-            </div>
-          </div>
+          <ul>
+            <li><strong>Casos Clássicos:</strong> <em>Rotifers</em> (Binomial AIC $594{,}8 \to$ BB $298{,}7 \to$ GLMM $297{,}2$); <em>Células T4</em> (Poisson $\chi^2/\text{gl}=296{,}9$, EP $15\times$ subestimado $\to$ BN $\chi^2/\text{gl}=1{,}06$, $+58\%$); <em>Suécia 1961 vs 1962</em> (Poisson $D=235{,}2$, envelope fora $\to$ BN $D=86{,}7$, $p=0{,}40$, envelope perfeito, $-31\%$); <em>Rolos</em> (BN escolhida: $D/\text{gl}=1{,}04$, `hnp` perfeito, AIC $180{,}55$).</li>
+          </ul>
         </div>
 
-        <!-- TABELA-MESTRA DE DECISÃO -->
-        <div class="sheet-sec" id="sec-mestra">
-          <div class="sheet-sec-head">
-            <h2>Tabela-Mestra de Prova Manual ("Viu X $\rightarrow$ Faça Y")</h2>
-            <span class="sheet-sec-tag">Checklist Final</span>
-          </div>
-          <table class="ed-tbl">
+        <!-- 5. TABELA RÁPIDA DE CONTAS & PEGADINHAS -->
+        <div class="sheet-sec" id="sec-cola">
+          <h2>5. Quadro Rápido de Contas na Mão &amp; Pegadinhas Clássicas</h2>
+          <table class="r-table">
             <thead>
-              <tr><th>O que aparece na questão</th><th>O que fazer / responder na hora</th></tr>
+              <tr><th>O que a Prova Pede</th><th>Fórmula Direta na Mão</th><th>Pegadinha para NÃO Cair</th></tr>
             </thead>
             <tbody>
-              <tr><td>Envelope dentro das bandas, mas em <strong>"S"</strong> (p &gt; 0,05)</td><td>Incluir <strong>termo quadrático ($x^2$)</strong> na parte sistemática (caso Menarca/Varsóvia).</td></tr>
-              <tr><td>Saída do <code>nnet::multinom</code> <strong>sem p-valor</strong></td><td>Calcular <strong>Teste de Wald na mão</strong>: $Z = \hat{\beta}/\text{EP}$ (significativo a 5% se $|Z| > 1{,}96$).</td></tr>
-              <tr><td>Politômica com <strong>amostra pequena</strong></td><td><strong>Agrupar categorias</strong> da resposta e ajustar regressão logística dicotômica.</td></tr>
-              <tr><td>Poisson com <strong>exposições $t_i$ diferentes</strong></td><td>Incluir <code>offset(log(t))</code> (coef. $= 1$; testar $H_0: \theta=1$) e interpretar como <strong>IRR</strong>.</td></tr>
-              <tr><td>$D \gg \text{g.l.}$ e pontos saindo nas duas caudas</td><td><strong>Etapa 0</strong> (auditar especificação) $\rightarrow$ teste formal $\rightarrow$ <strong>BN</strong> (contagem) ou <strong>Beta-Bin / GLMM</strong> (binomial).</td></tr>
+              <tr><td>$DL_{50}$ (Logito / Probito)</td><td>$-\hat{\beta}_1 / \hat{\beta}_2$</td><td>Na <strong>Cloglog</strong>, usar $(-0{,}3665 - \hat{\beta}_1)/\hat{\beta}_2$!</td></tr>
+              <tr><td>OR entre 2 não-referências (Politômica)</td><td>$\exp(\hat{\beta}_A - \hat{\beta}_B)$</td><td>Nunca dividir $\hat{\beta}_A/\hat{\beta}_B$; sempre citar a ref. da resposta.</td></tr>
+              <tr><td>g.l. de uma variável na Politômica</td><td>$(\text{nº de dummies}) \times (r - 1)$</td><td>Esquecer de multiplicar por $(r - 1)$ na ANODEV!</td></tr>
+              <tr><td>Teste de Wald no <code>nnet::multinom</code></td><td>$Z = \hat{\beta} / \text{EP}$ ($|Z| > 1{,}96 \Rightarrow$ sig. 5%)</td><td><code>summary(multinom)</code> não imprime p-valor.</td></tr>
+              <tr><td>Efeito de $+k$ unidades na Poisson/BN</td><td>$\exp(k\,\hat{\beta})$</td><td>Nunca multiplicar $k \times \exp(\hat{\beta})$!</td></tr>
+              <tr><td>IRR com interação (ex.: fumo $\times$ idade)</td><td>$\exp(\hat{\beta}_{\text{principal}} + \hat{\beta}_{\text{interação}})$</td><td>Somar no log antes de exponenciar!</td></tr>
+              <tr><td>Erro-padrão no Quasi-Bin / Quasi-Pois</td><td>$SE_{\text{quasi}} = \sqrt{\tilde{\phi}}\cdot SE_{\text{nominal}}$</td><td>Multiplicar por $\sqrt{\tilde{\phi}}$ (não por $\tilde{\phi}$); $\hat{\beta}$ não muda; sem AIC.</td></tr>
+              <tr><td>Converter <code>Theta</code> do <code>glm.nb</code></td><td>$\alpha = 1/\text{Theta}$, $V = \mu + \mu^2/\text{Theta}$</td><td>Theta grande = pouca superdispersão (perto da Poisson)!</td></tr>
             </tbody>
           </table>
         </div>
