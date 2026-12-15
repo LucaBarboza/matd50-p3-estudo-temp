@@ -702,18 +702,18 @@
     <!-- ABA 3: QUIZ PRÉ-PROVA MANUAL (25 QUESTÕES — 1 POR VEZ) -->
     <section class="view" id="view-quiz">
       <div class="hero" style="margin-bottom:20px;">
-        <div class="hero-kicker">Simulado Interativo · Baseado nas Listas 6 e 7 (Prova Manual)</div>
-        <h1>Quiz Pré-Prova — Listas da Rose (25 Questões)</h1>
-        <p>Baseado diretamente nas questões reais das <strong>Listas 6 e 7</strong> (Traças, Rotifers, Kalythos, Geriatra, IME-USP, Médicos, Rolos e Diabetes) e nos slides de Politômica, adaptado 100% para <strong>prova escrita sem computador</strong>.</p>
+        <div class="hero-kicker">Simulado Interativo · Foco 100% em Prova Manual</div>
+        <h1>Quiz Pré-Prova (25 Questões)</h1>
+        <p>Uma questão por vez, com saídas reais do R, tabelas ANODEV, gráficos SVG e gabarito passo a passo no padrão da Profa. Rose.</p>
       </div>
 
       <div class="quiz-top">
         <div class="chips" id="chips">
           <button class="chip active" data-cat="all">Todos (25)</button>
-          <button class="chip" data-cat="dose">Dose-Resposta · L6 (6)</button>
-          <button class="chip" data-cat="poli">Politômica · S19 (5)</button>
-          <button class="chip" data-cat="cont">Contagem &amp; Taxas · L6/L7 (7)</button>
-          <button class="chip" data-cat="super">Superdispersão · L7 (7)</button>
+          <button class="chip" data-cat="dose">Dose-Resposta (6)</button>
+          <button class="chip" data-cat="poli">Politômica (6)</button>
+          <button class="chip" data-cat="cont">Contagem &amp; Taxas (7)</button>
+          <button class="chip" data-cat="super">Superdispersão (6)</button>
         </div>
         <button class="btn" id="btnRestart">Reiniciar</button>
       </div>
@@ -748,9 +748,9 @@
       });
     });
 
-    // SVGs embutidos para questões gráficas do Quiz
+    // SVGs embutidos para questões gráficas inéditas do Quiz
     const SVG_ENVEL_S = `<svg viewBox="0 0 420 190"><rect width="420" height="190" fill="#ffffff"/>
-      <text x="210" y="18" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f2d52">Envelope Simulado — Modelo Logístico Linear (Idade)</text>
+      <text x="210" y="18" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f2d52">Envelope Simulado — Germinação vs. Temperatura (Logito Linear)</text>
       <rect x="44" y="28" width="340" height="136" fill="#fdf6ec" stroke="#ebd3b3" rx="4"/>
       <path d="M 60 144 Q 214 96 368 42" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
       <path d="M 60 158 Q 214 114 368 62" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
@@ -758,10 +758,10 @@
       <circle cx="154" cy="126" r="3.4" fill="#9a5b13"/><circle cx="198" cy="100" r="3.4" fill="#9a5b13"/>
       <circle cx="246" cy="86" r="3.4" fill="#9a5b13"/><circle cx="298" cy="74" r="3.4" fill="#9a5b13"/>
       <circle cx="348" cy="64" r="3.4" fill="#9a5b13"/>
-      <text x="214" y="180" font-size="10" text-anchor="middle" fill="#64748b">Percentil da N(0,1) · Deviance = 26,80 (p = 0,264)</text></svg>`;
+      <text x="214" y="180" font-size="10" text-anchor="middle" fill="#64748b">Percentil da N(0,1) · Deviance Residual = 18,40 em 16 g.l. (p = 0,301)</text></svg>`;
 
     const SVG_ENVEL_SUPER = `<svg viewBox="0 0 420 190"><rect width="420" height="190" fill="#ffffff"/>
-      <text x="210" y="18" font-size="11.5" font-weight="600" text-anchor="middle" fill="#9b1c1c">Envelope Simulado — Regressão de Poisson</text>
+      <text x="210" y="18" font-size="11.5" font-weight="600" text-anchor="middle" fill="#9b1c1c">Envelope Simulado — Defeitos em Placas (Regressão de Poisson)</text>
       <rect x="44" y="28" width="340" height="136" fill="#fef2f2" stroke="#ecc6c7" rx="4"/>
       <path d="M 62 128 L 366 64" stroke="#94a3b8" stroke-width="1.2"/>
       <path d="M 62 142 L 366 78" stroke="#94a3b8" stroke-width="1.2"/>
@@ -769,10 +769,10 @@
       <circle cx="152" cy="122" r="3.2" fill="#334155"/><circle cx="212" cy="100" r="3.2" fill="#334155"/>
       <circle cx="268" cy="78" r="3.2" fill="#334155"/><circle cx="318" cy="54" r="3.4" fill="#9b1c1c"/>
       <circle cx="354" cy="36" r="3.4" fill="#9b1c1c"/>
-      <text x="214" y="180" font-size="10" text-anchor="middle" fill="#64748b">Deviance Residual = 235,17 em 84 g.l. (p &lt; 0,0001)</text></svg>`;
+      <text x="214" y="180" font-size="10" text-anchor="middle" fill="#64748b">Deviance Residual = 198,4 em 72 g.l. (p &lt; 0,0001) · dispersiontest p = 0,002</text></svg>`;
 
     const SVG_WORM = `<svg viewBox="0 0 420 185"><rect width="420" height="185" fill="#ffffff"/>
-      <text x="210" y="18" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f2d52">Worm Plot — wp(fit_bb)</text>
+      <text x="210" y="18" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f2d52">Worm Plot — wp(fit_bb) (Adesão em Clínicas · GAMLSS)</text>
       <rect x="44" y="28" width="340" height="130" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
       <line x1="44" y1="93" x2="384" y2="93" stroke="#64748b" stroke-width="1.2"/>
       <path d="M 62 52 Q 214 76 366 52" fill="none" stroke="#0f2d52" stroke-dasharray="5,4" stroke-width="1.2"/>
@@ -782,333 +782,341 @@
       <circle cx="290" cy="90" r="3.2" fill="#0f6b52"/><circle cx="342" cy="94" r="3.2" fill="#0f6b52"/>
       <text x="214" y="174" font-size="10" text-anchor="middle" fill="#64748b">Quantis teóricos N(0,1) — Resíduos quantil aleatorizados</text></svg>`;
 
-    // 25 Questões Baseadas nas Listas 6 e 7 + Slide 19 (Adaptadas para Prova Manual)
+    // 25 Questões INÉDITAS no estilo exato de prova manual da Profa. Rose
     const QUESTIONS = [
-      // DOSE-RESPOSTA (6) — Lista 6 Q1, Q3 + Slide 18
+      // DOSE-RESPOSTA (6)
       {
-        cat: 'dose', tag: 'Lista 6 · Q1 (Traças) — Escala log₂(Dose)',
-        stem: 'Na Lista 6 Q1 (traças expostas às doses $1, 2, 4, 8, 16, 32\\,\\mu\\text{g}$), por que a Profa. Rose pede para usar $\\log_2(\\text{Dose})$ como preditor e como interpretar $\\widehat{OR} = 2{,}74$ no modelo logístico?',
+        cat: 'dose', tag: 'Dose-Resposta · Bioensaio & Escala log₂',
+        stem: 'Um bioensaio expôs lotes de 25 mosquitos <em>Aedes aegypti</em> (linhagens Urbana e Rural) a doses crescentes de um larvicida ($2, 4, 8, 16, 32\\;\\mu\\text{g}$). Ajustou-se um modelo logístico aditivo usando <code>log2(Dose)</code> e <code>Linhagem</code> (ref. = Rural), obtendo-se a saída abaixo. Como interpretar <code>log2(Dose)</code> e <code>LinhagemUrbana</code>?',
+        code: `Coefficients:\n(Intercept)    -4.2000  (SE = 0.510, p < 0.001)\nlog2(Dose)      1.2000  (SE = 0.140, p < 0.001)  [exp = 3.32]\nLinhagemUrbana -0.6931  (SE = 0.280, p = 0.013)  [exp = 0.50]\nResidual deviance: 5.82 on 7 df (p = 0.561)`,
         opts: [
-          'Porque as doses dobram a cada nível; $\\log_2(\\text{Dose})$ espaça igualmente os pontos ($0,1,2,3,4,5$) e revela a curva em "S". Cada vez que a dose dobra, a chance de morte multiplica-se por $2{,}74$ vezes.',
-          'Para eliminar a superdispersão; cada $+1\\,\\mu\\text{g}$ aumenta a probabilidade de morte em $2{,}74\\%$.',
-          'Porque a ligação logito só aceita valores negativos no preditor.',
-          'Para transformar o modelo Binomial em modelo de Poisson.'
+          'Cada vez que a dose do larvicida duplica, a chance de morte multiplica-se por $3{,}32\\times$; para uma mesma dose, mosquitos da linhagem Urbana têm metade ($0{,}50\\times$) da chance de morte dos da linhagem Rural (maior resistência).',
+          'Cada $+1\\;\\mu\\text{g}$ na dose aumenta a probabilidade de morte em $3{,}32\\%$, e a linhagem Urbana morre $50\\%$ a mais.',
+          'O modelo apresenta forte superdispersão, pois a deviance residual é menor que os graus de liberdade.',
+          'A interação entre dose e linhagem é obrigatoriamente significativa porque o intercepto é negativo.'
         ],
         ans: 0,
-        exp: 'Lista 6 Q1c–d: Como as doses duplicam ($2^0, 2^1, \\dots, 2^5$), aumentar $\\log_2(\\text{Dose})$ em $1$ unidade equivale exatamente a dobrar a dose, multiplicando a chance (odds) de morte por $\\exp(\\hat{\\beta}) = 2{,}74$.'
+        exp: 'Aumentar $\\log_2(\\text{Dose})$ em $1$ unidade significa duplicar a dose ($2^1 = 2$). No logito, $\\exp(1{,}20) = 3{,}32$ multiplica a chance (odds). Para linhagem Urbana, $\\exp(-0{,}6931) = 0{,}50$ indica redução de $50\\%$ na chance de morte frente à Rural, mantendo a dose fixa.'
       },
       {
-        cat: 'dose', tag: 'Lista 6 · Q1e (Traças) — ANODEV & Interação',
-        stem: 'Observe a tabela ANODEV real da Lista 6 Q1e (Traças). Qual modelo escolher pelo princípio da parcimônia e como interpretar <code>SexoMacho</code> ($\\hat{\\beta} = 1{,}1007$, $\\widehat{OR} = 3{,}01$)?',
-        code: `Model 1: log2Dose         | Resid.Df = 10 | Resid.Dev = 16.984\nModel 2: log2Dose + Sexo  | Resid.Df =  9 | Resid.Dev =  6.757 | ΔD = 10.23 (p = 0.0014 **)\nModel 3: log2Dose * Sexo  | Resid.Df =  8 | Resid.Dev =  4.994 | ΔD =  1.76 (p = 0.1842)`,
+        cat: 'dose', tag: 'Dose-Resposta · Cálculo Manual de DE₅₀ (Logito vs Cloglog)',
+        stem: 'Em um estudo de resistência mecânica de cabos de aço submetidos a cargas $x$ (em kN), o ajuste Binomial com ligação <strong>Complementar Log-Log</strong> resultou em $\\hat{\\beta}_1 = -12{,}3665$ e $\\hat{\\beta}_2 = 0{,}4000$. Qual é a carga mediana estimada ($DE_{50}$) capaz de romper $50\\%$ dos cabos?',
         opts: [
-          'Escolher o modelo com interação (Model 3), pois tem a menor deviance residual ($4{,}99$).',
-          'Escolher o modelo aditivo (Model 2): Sexo é significativo ($p = 0{,}0014$), mas a interação não ($p = 0{,}184$). Para uma mesma dose, machos têm $3{,}01\\times$ a chance de morte das fêmeas (curvas paralelas no logito).',
-          'Escolher o Model 1 (sem Sexo), pois $16{,}98$ é próximo de $10$.',
-          'Machos morrem $1{,}10$ vezes mais que fêmeas, independente da dose.'
+          '$\\widehat{DE}_{50} = -\\dfrac{-12{,}3665}{0{,}4000} = 30{,}92\\text{ kN}$',
+          '$\\widehat{DE}_{50} = \\dfrac{\\ln(\\ln 2) - (-12{,}3665)}{0{,}4000} = \\dfrac{-0{,}3665 + 12{,}3665}{0{,}4000} = 30{,}00\\text{ kN}$',
+          '$\\widehat{DE}_{50} = \\dfrac{0{,}5 - (-12{,}3665)}{0{,}4000} = 32{,}17\\text{ kN}$',
+          '$\\widehat{DE}_{50} = \\exp(12{,}3665 / 0{,}4000)$'
         ],
         ans: 1,
-        exp: 'Lista 6 Q1e: A interação não é significativa ($\\Delta D = 1{,}76$, $p = 0{,}1842$), então retemos o modelo aditivo <code>log2Dose + Sexo</code> (bom ajuste: $D = 6{,}76$, $9$ g.l., $p = 0{,}662$).'
+        exp: 'Na ligação Cloglog, $\\ln(-\\ln(1 - 0{,}5)) = \\ln(\\ln 2) \\approx -0{,}3665 \\neq 0$! Logo, $\\widehat{DE}_{50} = (-0{,}3665 - (-12{,}3665))/0{,}40 = 12{,}00/0{,}40 = 30{,}00\\text{ kN}$. A fórmula $-\\hat{\\beta}_1/\\hat{\\beta}_2$ só vale para Logito e Probito.'
       },
       {
-        cat: 'dose', tag: 'Lista 6 · Q1f (Traças) — Probito vs Logito',
-        stem: 'Na Lista 6 Q1f, repete-se o ajuste das traças com ligação PROBITO. Qual é a diferença prática fundamental na interpretação dos coeficientes entre Probito e Logito?',
-        opts: [
-          'No Probito, $\\exp(\\hat{\\beta})$ continua sendo a Razão de Chances (OR).',
-          'No Probito, $\\hat{\\beta}$ não gera OR diretamente (mede variação no escore $z = \\Phi^{-1}(\\pi)$); a interpretação prática é feita pelas probabilidades preditas $\\hat{\\pi}(x)$ e pela $DL_{50} = -\\hat{\\beta}_1/\\hat{\\beta}_2$.',
-          'O Probito é uma ligação assimétrica, diferente do Logito.',
-          'O Probito não pode ser comparado ao Logito via Deviance e AIC.'
-        ],
-        ans: 1,
-        exp: 'Lista 6 Q1f & Slide 18: Tanto Logito quanto Probito são simétricos em $\\pi = 0{,}5$ e geram curvas muito próximas, mas apenas o Logito permite interpretar $\\exp(\\hat{\\beta})$ diretamente como OR.'
-      },
-      {
-        cat: 'dose', tag: 'Lista 6 · Q3 (Ilha de Kalythos) — Cálculo de DE₅₀',
-        stem: 'Na Lista 6 Q3 (cegueira por idade na Ilha de Kalythos, 50 homens por faixa), o modelo logístico resultou na saída abaixo. Calcule na mão a idade estimada para $50\\%$ de cegos ($DE_{50}$) e interprete a OR da idade.',
-        code: `(Intercept) = -3.5378  (SE = 0.5067)\nidade       =  0.08114 (SE = 0.01082)  ->  OR = 1.0845\nResidual deviance: 0.3171 on 3 df (p = 0.9568) | AIC: 24.13`,
-        opts: [
-          '$\\widehat{DE}_{50} = 3{,}5378 / 0{,}08114 \\approx 43{,}60$ anos; cada $+1$ ano de idade aumenta a chance de cegueira em $8{,}45\\%$.',
-          '$\\widehat{DE}_{50} = -3{,}5378 / 0{,}08114 \\approx -43{,}60$ anos; a idade reduz a cegueira.',
-          '$\\widehat{DE}_{50} = (-0{,}3665 + 3{,}5378)/0{,}08114 \\approx 39{,}08$ anos.',
-          '$\\widehat{DE}_{50} = 0{,}08114 \\times 50 = 4{,}06$ anos.'
-        ],
-        ans: 0,
-        exp: 'Lista 6 Q3: No Logito, $\\widehat{DE}_{50} = -\\hat{\\beta}_0/\\hat{\\beta}_1 = 3{,}5378/0{,}08114 \\approx 43{,}60$ anos (IC 95% pelo Método Delta: $[39{,}96;\\; 47{,}25]$). E $\\text{OR} = 1{,}0845 \\Rightarrow +8{,}45\\%$ na chance por ano.'
-      },
-      {
-        cat: 'dose', tag: 'Slide 18 · Varsóvia — Envelope em "S"',
-        stem: 'Observe o envelope simulado abaixo (ajuste logístico linear para idade da menarca em Varsóvia). Mesmo com Deviance $= 26{,}80$ ($p = 0{,}264$), qual o diagnóstico correto?',
+        cat: 'dose', tag: 'Dose-Resposta · Diagnóstico de Envelope',
+        stem: 'Um agrônomo modelou a proporção de sementes germinadas em função da temperatura usando ligação Logito linear. A deviance residual foi $18{,}40$ em $16$ g.l. ($p = 0{,}301$), mas o gráfico de envelope simulado gerou o padrão abaixo. Qual a conclusão técnica correta?',
         svg: SVG_ENVEL_S,
         opts: [
-          'O modelo linear está ótimo porque $p = 0{,}264 > 0{,}05$.',
-          'Há tendência sistemática (curvatura em "S") dentro do envelope, sugerindo incluir termo quadrático ($\\text{idade}^2$).',
-          'Deve-se ajustar uma Binomial Negativa imediatamente.',
-          'Deve-se trocar a resposta para contagem de Poisson.'
+          'O modelo linear é totalmente adequado porque todos os pontos ficaram dentro das bandas e $p > 0{,}05$.',
+          'Apesar do p-valor da deviance não rejeitar o ajuste global, a curvatura sistemática em "S" dentro do envelope denuncia falta de um termo não-linear (ex.: $\\text{temperatura}^2$) no preditor.',
+          'O gráfico comprova excesso de zeros, exigindo um modelo ZIP.',
+          'Deve-se substituir a Binomial pela distribuição Normal com transformação logarítmica.'
         ],
         ans: 1,
-        exp: 'Slide 18 (p. 22–23): Palavras exatas da Rose — "Gráfico do envelope simulado indica uma tendência sistemática dentro do envelope gerado, sugerindo inclusão de termo quadrático na parte sistemática."'
+        exp: 'Não basta olhar apenas o p-valor da deviance! Uma tendência sistemática (curvatura em "S") dentro das bandas do envelope indica especificação inadequada da parte sistemática, sugerindo incluir termo quadrático ($\\beta_3 x^2$).'
       },
       {
-        cat: 'dose', tag: 'Slide 18 · Besouros — Pegadinha da Cloglog',
-        stem: 'Na ligação Complementar Log-Log (ajustada aos besouros por causa da assimetria), com $\\hat{\\beta}_1 = -39{,}57$ e $\\hat{\\beta}_2 = 22{,}04$, qual é a fórmula correta da $DL_{50}$?',
+        cat: 'dose', tag: 'Dose-Resposta · Cálculo de IC pelo Método Delta',
+        stem: 'Em um modelo logístico simples para perda auditiva por idade ($x$, em anos), obteve-se $\\hat{\\beta}_1 = -10{,}0$, $\\hat{\\beta}_2 = 0{,}20$ e variância assintótica de $\\widehat{DE}_{50}$ (obtida pelo Método Delta) igual a $0{,}25$. Qual é a idade mediana estimada ($\\widehat{DE}_{50}$) e seu IC de $95\\%$?',
         opts: [
-          '$\\widehat{DL}_{50} = -\\hat{\\beta}_1 / \\hat{\\beta}_2 = 1{,}795$',
-          '$\\widehat{DL}_{50} = \\dfrac{\\ln(\\ln 2) - \\hat{\\beta}_1}{\\hat{\\beta}_2} = \\dfrac{-0{,}3665 + 39{,}57}{22{,}04} = 1{,}779$',
-          '$\\widehat{DL}_{50} = (0{,}5 - \\hat{\\beta}_1)/\\hat{\\beta}_2$',
-          '$\\widehat{DL}_{50} = \\exp(-\\hat{\\beta}_1/\\hat{\\beta}_2)$'
+          '$\\widehat{DE}_{50} = 50{,}0$ anos; $IC_{95\\%} = 50{,}0 \\pm 1{,}96 \\times 0{,}25 = [49{,}51;\; 50{,}49]$',
+          '$\\widehat{DE}_{50} = 50{,}0$ anos; $IC_{95\\%} = 50{,}0 \\pm 1{,}96\\sqrt{0{,}25} = 50{,}0 \\pm 0{,}98 = [49{,}02;\; 50{,}98]$',
+          '$\\widehat{DE}_{50} = 20{,}0$ anos; $IC_{95\\%} = [19{,}02;\; 20{,}98]$',
+          '$\\widehat{DE}_{50} = -50{,}0$ anos; $IC_{95\\%} = [-50{,}98;\; -49{,}02]$'
         ],
         ans: 1,
-        exp: 'Slide 18 (p. 13): Na Cloglog, $\\ln(-\\ln(1-0{,}5)) = \\ln(\\ln 2) \\approx -0{,}3665 \\neq 0$.'
+        exp: 'No Logito, $\\widehat{DE}_{50} = -\\hat{\\beta}_1/\\hat{\\beta}_2 = 10{,}0/0{,}20 = 50{,}0$ anos. Atenção: foi dada a VARIÂNCIA ($0{,}25$), então o erro-padrão é $\\sqrt{0{,}25} = 0{,}50$, e $1{,}96 \\times 0{,}50 = 0{,}98 \\Rightarrow [49{,}02;\; 50{,}98]$.'
+      },
+      {
+        cat: 'dose', tag: 'Dose-Resposta · Comparação de Ligações & Probito',
+        stem: 'Ao testar um medicamento em 6 doses, um pesquisador ajustou três modelos binomiais com os mesmos preditores: Logito ($\\text{Deviance} = 14{,}2$, $\\text{AIC} = 48{,}1$), Probito ($\\text{Deviance} = 13{,}9$, $\\text{AIC} = 47{,}8$) e Cloglog ($\\text{Deviance} = 4{,}1$, $\\text{AIC} = 38{,}0$). Qual decisão está correta?',
+        opts: [
+          'Escolher Cloglog, pois tem deviance e AIC substancialmente menores, capturando a assimetria da resposta — mas lembrando que $\\exp(\\hat{\\beta}_2)$ NÃO é uma Odds Ratio.',
+          'Escolher Logito obrigatoriamente porque é a ligação canônica da Binomial.',
+          'Escolher Probito e interpretar $\\exp(\\hat{\\beta}_2)$ como Razão de Chances.',
+          'Não é possível comparar os três modelos porque têm ligações diferentes.'
+        ],
+        ans: 0,
+        exp: 'Como os 3 modelos têm o mesmo número de parâmetros e mesma distribuição, compara-se diretamente Deviance e AIC. A Cloglog ajusta muito melhor quando a curva é assimétrica; porém, interpretação direta em OR só existe na ligação Logito.'
+      },
+      {
+        cat: 'dose', tag: 'Dose-Resposta · Teste de Paralelismo (Interação)',
+        stem: 'No bioensaio com mosquitos (2 linhagens), comparou-se o modelo aditivo <code>log2(Dose) + Linhagem</code> ($D = 5{,}82$, $7$ g.l.) com o modelo com interação <code>log2(Dose) * Linhagem</code> ($D = 5{,}10$, $6$ g.l.). O teste da razão de verossimilhanças deu $\\Delta D = 0{,}72$ em $1$ g.l. ($p = 0{,}396$). O que isso significa geometricamente e estatisticamente?',
+        opts: [
+          'A interação não é significativa; adota-se o modelo aditivo, no qual as curvas das duas linhagens são paralelas na escala do logito (mesma inclinação da dose).',
+          'As duas linhagens têm exatamente a mesma mortalidade em todas as doses.',
+          'Deve-se manter a interação porque a deviance diminuiu de $5{,}82$ para $5{,}10$.',
+          'A redução de $0{,}72$ prova que a função de ligação deve ser trocada para Probito.'
+        ],
+        ans: 0,
+        exp: 'Como $\\Delta D = 0{,}72$ ($1$ g.l., $p = 0{,}396 > 0{,}05$), não há evidência de que a taxa de aumento da mortalidade com a dose difira entre linhagens. Prefere-se o modelo aditivo (curvas paralelas no logito, diferindo apenas pelo deslocamento do intercepto).'
       },
 
-      // POLITÔMICA (5) — Slide 19
+      // POLITÔMICA (6)
       {
-        cat: 'poli', tag: 'Slide 19 · Escolas — Graus de Liberdade & ANODEV',
-        stem: 'Na regressão logística multinomial das Escolas ($r = 3$ categorias: Individual, Grupo, Sala de Aula), adicionar <code>Escola</code> ($3$ níveis $\\rightarrow 2$ dummies) consome quantos g.l.? E se a interação <code>Escola*Período</code> der $\\Delta D = 1{,}78$ em $4$ g.l., o que fazer?',
+        cat: 'poli', tag: 'Politômica · ANODEV e Graus de Liberdade',
+        stem: 'Em uma pesquisa sobre preferência de transporte urbano com $r = 4$ categorias nominais (<em>Carro</em>, <em>Ônibus</em>, <em>Metrô</em>, <em>Bicicleta</em> [ref.]), deseja-se incluir no modelo a variável <code>Renda</code> com $3$ faixas ($2$ dummies) e <code>Sexo</code> ($1$ dummy). Quantos parâmetros adicionais (ou $\\Delta\\text{g.l.}$) essa inclusão consome?',
         opts: [
-          'Consome $2$ g.l.; manter a interação.',
-          'Consome $4$ g.l. ($2\\text{ dummies} \\times 2\\text{ logitos}$); como $\\Delta D = 1{,}78$ em $4$ g.l. não é significativo, descartar a interação e manter o modelo aditivo $X_1 + X_2$.',
-          'Consome $6$ g.l.; descartar Escola e Período.',
-          'Consome $3$ g.l.; trocar para modelo ordinal.'
+          '$3$ graus de liberdade.',
+          '$6$ graus de liberdade.',
+          '$9$ graus de liberdade ($3\\text{ dummies} \\times 3\\text{ logitos simultâneos}$).',
+          '$12$ graus de liberdade.'
         ],
-        ans: 1,
-        exp: 'Slide 19 (p. 18): Com $r = 3$ categorias ($2$ logitos simultâneos), os parâmetros e g.l. duplicam: $2 \\times 2 = 4$ g.l. Como $\\Delta D = 1{,}78$ ($4$ g.l.) não é significativo, retém-se $X_1 + X_2$.'
+        ans: 2,
+        exp: 'Com $r = 4$ categorias, ajustam-se $(r - 1) = 3$ logitos generalizados simultaneamente. Como são $2 + 1 = 3$ dummies, cada uma entra nos $3$ logitos com coeficiente próprio: $3 \\times 3 = 9$ parâmetros ($\\Delta\\text{g.l.} = 9$).'
       },
       {
-        cat: 'poli', tag: 'Slide 19 · Escolas — Cálculo Manual de OR (3 vs 2)',
-        stem: 'No Logito 1 (Individual vs Sala de Aula), os coeficientes em relação à Escola 1 foram $\\hat{\\beta}(\\text{Escola 2}) = 1{,}0828$ e $\\hat{\\beta}(\\text{Escola 3}) = 1{,}3147$. Como calcular a OR comparando Escola 3 vs Escola 2?',
+        cat: 'poli', tag: 'Politômica · Cálculo de OR entre Níveis Não-Referência',
+        stem: 'Em um modelo multinomial para escolha de modalidade de consulta (<em>Telemedicina</em>, <em>Domiciliar</em>, <em>Presencial</em> [ref.]), o logito <strong>Telemedicina vs Presencial</strong> apresentou, em relação à Região Sul (ref.): $\\hat{\\beta}(\\text{Nordeste}) = 0{,}45$ e $\\hat{\\beta}(\\text{Sudeste}) = 1{,}15$. Qual é a Razão de Chances (OR) de preferir Telemedicina (em relação a Presencial) comparando <strong>Sudeste com Nordeste</strong>?',
         opts: [
-          '$\\exp(1{,}3147 / 1{,}0828) = 3{,}37$',
-          '$\\exp(1{,}3147 - 1{,}0828) = \\exp(0{,}2319) = 1{,}26$ ($\\approx 1{,}3$ vezes).',
-          '$1{,}3147 - 1{,}0828 = 0{,}2319$',
-          '$\\exp(1{,}3147 + 1{,}0828) = 11{,}00$'
+          '$\\exp(1{,}15 / 0{,}45) = 12{,}88$',
+          '$\\exp(1{,}15 - 0{,}45) = \\exp(0{,}70) = 2{,}01$ (cerca do dobro).',
+          '$1{,}15 - 0{,}45 = 0{,}70$',
+          '$\\exp(1{,}15 + 0{,}45) = 4{,}95$'
         ],
         ans: 1,
-        exp: 'Slide 19 (p. 22): Entre dois níveis não-referência, subtraem-se os coeficientes no logito e exponencia-se: $\\widehat{OR}_{3/2} = \\exp(\\hat{\\beta}_{21} - \\hat{\\beta}_{11}) = 1{,}26$.'
+        exp: 'Para comparar dois níveis não-referência de um fator dentro do mesmo logito, subtrai-se na escala logito e exponencia-se: $\\widehat{OR}_{\\text{SE/NE}} = \\exp(\\hat{\\beta}_{\\text{SE}} - \\hat{\\beta}_{\\text{NE}}) = \\exp(1{,}15 - 0{,}45) = 2{,}01$.'
       },
       {
-        cat: 'poli', tag: 'Slide 19 · prog.dta — Saída nnet::multinom',
-        stem: 'Na saída abaixo de <code>nnet::multinom</code> (ref. = <code>academic</code>), como calcular o teste de Wald na mão para <code>write</code> em <code>general</code> e como interpretar?',
-        code: `Coefficients (general):  write = -0.0590  (exp = 0.943)\nStd. Errors  (general):  write =  0.0224`,
+        cat: 'poli', tag: 'Politômica · Saída do nnet::multinom (Wald na Mão)',
+        stem: 'Analise o trecho de saída de <code>nnet::multinom</code> para escolha de plano de celular (ref. = <code>Básico</code>). Como testar a significância de <code>Idade</code> em <code>Premium</code> na mão e interpretar o resultado?',
+        code: `Coefficients (ref = Básico):\n            (Intercept)   Idade (anos)\nIntermed       1.2000       -0.0200   [exp = 0.980]\nPremium        2.4500       -0.0500   [exp = 0.951]\n\nStd. Errors:\nIntermed       0.4500        0.0150\nPremium        0.5200        0.0200`,
         opts: [
-          '$Z = -0{,}0590 / 0{,}0224 = -2{,}63$ ($|Z| > 1{,}96 \\Rightarrow$ significativo a 5%). Cada $+1$ ponto em escrita reduz em $5{,}7\\%$ a chance de escolher general em relação a academic.',
-          'Não dá para testar pois o <code>multinom</code> não calcula p-valor.',
-          '$Z = -0{,}0590 \\times 0{,}0224 = -0{,}0013$ (não significativo).',
-          'Cada $+1$ ponto em escrita aumenta em $94{,}3\\%$ a chance de escolher general.'
+          'Em <code>Premium</code>, $Z = -0{,}0500 / 0{,}0200 = -2{,}50$ ($|Z| > 1{,}96 \\Rightarrow$ significativo a 5%). Cada $+1$ ano de idade reduz em $4{,}9\\%$ a chance de escolher Premium em relação a Básico.',
+          'Em <code>Intermed</code>, $Z = -0{,}0200 / 0{,}0150 = -1{,}33$ (significativo a 5%).',
+          'Não é possível avaliar significância sem rodar <code>anova()</code>, pois <code>multinom</code> não permite teste de Wald.',
+          'Cada $+1$ ano de idade reduz em $95{,}1\\%$ a chance de escolher Premium.'
         ],
         ans: 0,
-        exp: 'Slide 19 (p. 28–30): <code>summary(multinom)</code> não imprime p-valor, então faz-se $Z = \\hat{\\beta}/\\text{EP} = -2{,}63$ ($p = 0{,}0084$). E $\\text{OR} = 0{,}943 \\Rightarrow -5{,}7\\%$ na chance de general vs academic.'
+        exp: 'Como <code>summary(multinom)</code> não calcula p-valor, fazemos o Teste de Wald: $Z = \\hat{\\beta}/\\text{EP}$. Em <code>Premium</code>, $Z = -2{,}50$ ($|Z| > 1{,}96 \\Rightarrow p < 0{,}05$); em <code>Intermed</code>, $Z = -1{,}33$ (não significativo). E $1 - 0{,}951 = 4{,}9\\%$ de redução.'
       },
       {
-        cat: 'poli', tag: 'Slide 19 · Requisito Amostral',
-        stem: 'Quando não há tamanho amostral suficiente para ajustar um modelo de logitos generalizados com estabilidade, qual alternativa prática a Profa. Rose indica?',
+        cat: 'poli', tag: 'Politômica · Amostra Pequena & Estratégia',
+        stem: 'Uma pesquisa clínica com apenas $n = 55$ pacientes pretende modelar um desfecho nominal com $5$ categorias de diagnóstico em função de $4$ covariáveis via logitos generalizados. O que tende a acontecer e qual a conduta recomendada?',
         opts: [
-          'Usar ligação complementar log-log.',
-          'Simplificar a variável resposta (agrupar categorias) e ajustar uma regressão logística dicotômica.',
-          'Adicionar um termo <code>offset</code>.',
-          'Ajustar uma regressão linear normal.'
+          'Nenhum problema, pois a máxima verossimilhança é exata para qualquer $n$.',
+          'Como são $4$ logitos simultâneos, faltam dados nas subpopulações (problemas de estimação/convergência); recomenda-se agrupar categorias da resposta e ajustar regressão logística dicotômica.',
+          'Basta trocar o pacote <code>nnet</code> pelo <code>VGAM</code> que o problema amostral desaparece.',
+          'Deve-se ajustar um modelo de Poisson com offset igual ao número de categorias.'
         ],
         ans: 1,
-        exp: 'Slide 19 (p. 15): Palavras literais — "simplificar a estrutura da variável resposta (agrupar categorias) e utilizar, por exemplo, o modelo de regressão logística dicotômica."'
+        exp: 'Logitos generalizados multiplicam os parâmetros por $(r-1)$, exigindo amostras grandes. Sem dados suficientes, a alternativa prática recomendada pela Rose é simplificar a resposta (agrupando categorias) e usar logística binária.'
       },
       {
-        cat: 'poli', tag: 'Slide 19 · Obesidade — Tabela de RC e IC 95%',
-        stem: 'Na tabela de Risco Cardiovascular (ref. = Normal), <code>Refeições/dia</code> teve $\\text{RC} = 0{,}596$ (IC 95%: $0{,}421\\text{--}0{,}843$) em "Alto" e $\\text{RC} = 0{,}813$ (IC 95%: $0{,}633\\text{--}1{,}045$) em "Muito Alto". Qual a leitura correta?',
+        cat: 'poli', tag: 'Politômica · Leitura de Tabela de Artigo (RC e IC 95%)',
+        stem: 'Em um artigo sobre padrão alimentar (ref. = <em>Saudável</em>), a variável "Atividade Física Regular (Sim vs Não)" obteve: logito <em>Misto</em> $\\text{RC} = 0{,}72$ (IC 95%: $0{,}48\\text{--}1{,}08$) e logito <em>Ultraprocessado</em> $\\text{RC} = 0{,}45$ (IC 95%: $0{,}28\\text{--}0{,}72$). Qual interpretação está correta?',
         opts: [
-          'Fator de proteção significativo para risco Alto ($-40{,}4\\%$ na chance vs Normal), mas NÃO significativo a 5% para Muito Alto (IC inclui $1$).',
-          'Fator de risco significativo nos dois logitos.',
-          'Não significativo nos dois logitos pois $\\text{RC} < 1$.',
-          'Aumenta a chance de risco Alto em $59{,}6\\%$.'
+          'Atividade física é fator de proteção significativo para o padrão Ultraprocessado ($-55\\%$ na chance vs Saudável), mas NÃO é significativa a 5% para o padrão Misto (IC inclui $1$).',
+          'Atividade física é fator de proteção significativo em ambos os logitos porque $\\text{RC} < 1$.',
+          'Atividade física aumenta em $45\\%$ a chance de ter padrão Ultraprocessado.',
+          'O modelo é inválido porque os dois logitos tiveram significâncias diferentes.'
         ],
         ans: 0,
-        exp: 'Slide 19 (p. 25): IC 95% abaixo de $1$ com $\\text{RC} < 1$ = fator de proteção significativo; IC contendo $1$ = não significativo a 5%.'
+        exp: 'Quando o IC 95% inclui $1$ ($0{,}48\\text{--}1{,}08$), não há significância estatística a $5\\%$ naquele logito. Quando $\\text{RC} < 1$ e todo o IC está abaixo de $1$ ($0{,}28\\text{--}0{,}72$), há efeito protetor significativo ($1 - 0{,}45 = 55\\%$ menor chance).'
+      },
+      {
+        cat: 'poli', tag: 'Politômica · Diferença entre VGAM e nnet & Diagnóstico',
+        stem: 'Sobre a implementação e o diagnóstico da regressão logística multinomial, assinale a alternativa CORRETA:',
+        opts: [
+          'No <code>VGAM::vglm</code> a referência padrão é a última categoria da resposta (alterável com <code>refLevel</code>); o diagnóstico de resíduos (ex.: resíduo padronizado² vs $\\hat{\\pi}$) deve ser feito separadamente para cada logito.',
+          'O diagnóstico é feito construindo um único gráfico de resíduos para todas as categorias juntas.',
+          'Em respostas ordinais, o modelo de odds proporcionais tem menos pressupostos e interpretação mais simples que o logito generalizado.',
+          'Todos os $(r-1)$ logitos compartilham obrigatoriamente o mesmo intercepto $\\beta_0$.'
+        ],
+        ans: 0,
+        exp: 'No <code>VGAM</code>, a última categoria é referência por padrão (muda com <code>refLevel</code>); cada logito tem intercepto e coeficientes próprios; e o diagnóstico é realizado separadamente para cada função logito.'
       },
 
-      // CONTAGEM, TAXAS E LOG-LINEAR (7) — Lista 6 Q4 + Lista 7 Q2 e Q3
+      // CONTAGEM, TAXAS E LOG-LINEAR (7)
       {
-        cat: 'cont', tag: 'Lista 6 · Q4b (Geriatra) — Média vs Variância',
-        stem: 'Na Lista 6 Q4b (quedas em 100 idosos), observe a tabela real de Média e Variância. O que você afirma sobre essas duas medidas?',
-        code: `Grupo           Media  Variancia  Razao (Var/Media)\nGeral            3.04     5.9378             1.9532\nEducacao (0)     4.52     5.7649             1.2754\nEduc+Exerc (1)   1.56     1.7616             1.1293`,
+        cat: 'cont', tag: 'Contagem · Interpretação Multiplicativa (+k unidades)',
+        stem: 'Em um estudo de segurança viária, modelou-se o número mensal de acidentes em cruzamentos por Regressão de Poisson (ligação log) em função do fluxo diário de veículos (em centenas). O coeficiente obtido foi $\\hat{\\beta} = 0{,}035$. Qual o impacto esperado de um aumento de $10$ centenas ($+1.000$ veículos/dia) no fluxo?',
         opts: [
-          'Como a variância geral é quase o dobro da média ($1{,}95$), há superdispersão severa e a Poisson não serve.',
-          'A variância acompanha a média entre grupos (violando homocedasticidade do modelo normal), mas dentro de cada grupo de intervenção a variância fica muito próxima da média (razões $1{,}28$ e $1{,}13$), compatível com a equidispersão da Poisson.',
-          'A variância é constante entre os grupos, favorecendo o modelo linear normal.',
-          'Como as médias são menores que 5, é proibido ajustar Poisson.'
+          'Aumento aditivo de $10 \\times 0{,}035 = 0{,}35$ acidentes por mês.',
+          'Efeito multiplicativo de $\\exp(10 \\times 0{,}035) = \\exp(0{,}35) = 1{,}419$ (aumento esperado de $41{,}9\\%$ no nº médio de acidentes).',
+          'Efeito multiplicativo de $10 \\times \\exp(0{,}035) = 10{,}36$.',
+          'Redução de $3{,}5\\%$ nos acidentes.'
         ],
         ans: 1,
-        exp: 'Lista 6 Q4b: Excelente pegadinha! No marginal (geral), misturar dois grupos com médias diferentes ($4{,}52$ e $1{,}56$) infla a variância. Condicionado à intervenção, $\\text{Var} \\approx \\text{Média}$, confirmando a Poisson!'
+        exp: 'Na ligação log da Poisson, um aumento de $k$ unidades em $x$ multiplica a média $\\mu$ por $\\exp(k\\hat{\\beta})$. Para $k = 10$: $\\exp(10 \\times 0{,}035) = 1{,}419$ ($+41{,}9\\%$).'
       },
       {
-        cat: 'cont', tag: 'Lista 6 · Q4c (Geriatra) — Falha do Modelo Linear Normal',
-        stem: 'Na Lista 6 Q4c, ajustou-se <code>lm(quedas ~ interv + sexo + balanco + forca)</code> e obteve-se Shapiro-Wilk $W = 0{,}928$ ($p = 3{,}94\\times 10^{-5}$), efeito funil nos resíduos vs ajustados e assimetria à direita. Qual a conclusão?',
+        cat: 'cont', tag: 'Contagem · Por que MLG Poisson e Não Regressão Linear Normal?',
+        stem: 'Em um estudo prospectivo sobre o número de crises de enxaqueca em 6 meses (contagens de $0$ a $14$), um aluno ajustou inicialmente um modelo linear normal <code>lm()</code>. Quais violações clássicas tornam o <code>lm()</code> inadequado e justificam migrar para o MLG de Poisson?',
         opts: [
-          'O modelo normal é aceitável porque $R^2 = 45\\%$ e o teste F global deu significativo.',
-          'Os pressupostos de normalidade e homocedasticidade são violados; por se tratar de contagem discreta não-negativa cuja variância cresce com a média, deve-se usar MLG de Poisson (ligação log).',
-          'Basta retirar a variável <code>sexo</code> do <code>lm()</code> para corrigir a normalidade.',
-          'Deve-se ajustar uma regressão logística binária.'
-        ],
-        ans: 1,
-        exp: 'Lista 6 Q4c: Contagens são intrinsecamente heterocedásticas e assimétricas positivas (Aula 20 Slide 3); o <code>lm()</code> viola normalidade ($p < 0{,}001$) e homocedasticidade (funil).'
-      },
-      {
-        cat: 'cont', tag: 'Lista 6 · Q4d–f (Geriatra) — Seleção e Interpretação Poisson',
-        stem: 'Na Lista 6 Q4e–f (Geriatra), todas as interações com <code>interv</code> deram $p = 0{,}678$ e adicionar <code>sexo</code> deu $\\Delta D = 0{,}15$ ($p = 0{,}698$). No modelo final <code>quedas ~ interv + balanco + forca</code> (saída abaixo), como interpretar <code>interv</code>?',
-        code: `interv  = -1.0778 (SE = 0.1314, p < 0.001) -> exp = 0.3404 (IC95%: 0.262; 0.438)\nbalanco =  0.0095 (p = 0.0014)             -> exp = 1.0095\nforca   =  0.0090 (p = 0.0321)             -> exp = 1.0090\nResidual deviance: 108.94 on 96 df (p = 0.1729) | AIC: 375.44`,
-        opts: [
-          'Mantendo balanço e força fixos, a intervenção (educação + exercícios) reduz o número médio esperado de quedas em $66{,}0\\%$ ($1 - 0{,}3404$) em relação a educação somente; o modelo ajusta bem ($p = 0{,}173$).',
-          'A intervenção reduz as quedas em $1{,}08$ quedas por semestre.',
-          'Como o coeficiente é negativo, a intervenção aumenta o risco de quedas em $34\\%$.',
-          'Deve-se manter <code>sexo</code> e as interações mesmo com $p > 0{,}67$.'
+          'Dados de contagem são assimétricos positivos, intrinsecamente heterocedásticos (variância cresce com a média), e o <code>lm()</code> pode predizer valores negativos e gerar falsos outliers no envelope.',
+          'O modelo linear normal só aceita covariáveis categóricas.',
+          'A Poisson não possui pressupostos sobre a relação entre média e variância.',
+          'O <code>lm()</code> sempre gera AIC menor que a Poisson.'
         ],
         ans: 0,
-        exp: 'Lista 6 Q4f: Pelo princípio da parcimônia, retiram-se interações e <code>sexo</code> (menor AIC $= 375{,}44$). Na Poisson com ligação log, $\\exp(-1{,}0778) = 0{,}3404 \\Rightarrow$ redução de $66{,}0\\%$ na média de quedas.'
+        exp: 'Contagens são discretas não-negativas, assimétricas positivas e heterocedásticas (variância aumenta com a média). Usar <code>lm()</code> viola normalidade e homocedasticidade e pode gerar predições negativas.'
       },
       {
-        cat: 'cont', tag: 'Lista 6 · Q4h (Geriatra) — Estratégia para Influentes',
-        stem: 'Na Lista 6 Q4h, a Profa. Rose pede: "Avalie se existem observações influentes, apresentando a estratégia utilizada." Qual é a estratégia completa exigida?',
+        cat: 'cont', tag: 'Contagem · Bondade de Ajuste & Condição μ̂ᵢ ≥ 5',
+        stem: 'Após ajustar uma Regressão de Poisson com intercepto e ligação log, um analista calcula a Deviance Residual ($D = 42{,}1$) e o Qui-Quadrado de Pearson ($\\chi_P^2 = 40{,}8$) em $45$ g.l. Sobre esse teste de bondade de ajuste, é CORRETO afirmar:',
         opts: [
-          'Olhar apenas o maior valor de $Y$ na tabela descritiva.',
-          'Identificar candidatas via Distância de Cook / <code>diag_cook_pois</code>, retirar cada observação (e em conjunto), reajustar o modelo e verificar a variação % nos $\\hat{\\beta}$ e se há mudança na significância inferencial.',
-          'Excluir automaticamente qualquer ponto com resíduo acima de $1{,}5$.',
-          'Rodar o teste de Shapiro-Wilk nos resíduos.'
-        ],
-        ans: 1,
-        exp: 'Lista 6 Q4h & Aula 20 Slide 37: Só se confirma influência real reajustando sem a(s) observação(ões) e verificando se muda a conclusão inferencial.'
-      },
-      {
-        cat: 'cont', tag: 'Lista 7 · Q2 (IME-USP) — Modelo Log-Linear 3×3',
-        stem: 'Na Lista 7 Q2 (174 alunos do IME-USP: Curso $\\times$ Desempenho), observe a saída real do modelo log-linear de Poisson. Qual a conclusão sobre associação e como interpretar <code>Reprovado</code>?',
-        code: `anova(mod_indep, mod_sat, test = "Chisq"): ΔD = 7.20, df = 4, p = 0.1257\nAIC: mod_indep = 58.70 | mod_sat = 59.50\nmod_indep (ref = Pedagogia, Aprovado):\n  resultadoReprovado   = -0.7239 (p < 0.001) -> exp = 0.485\n  resultadoReavaliacao = -1.2993 (p < 0.001) -> exp = 0.273`,
-        opts: [
-          'Rejeita-se independência; o curso determina fortemente o desempenho.',
-          'Não se rejeita independência ($p = 0{,}1257 > 0{,}05$ e menor AIC em <code>mod_indep</code>): não há associação significativa entre curso e resultado. Independente do curso, a frequência esperada de reprovados é $48{,}5\\%$ da de aprovados.',
-          'A frequência de reprovados é $72{,}4\\%$ maior que a de aprovados.',
-          'Há superdispersão severa porque o modelo saturado tem Deviance $= 0$.'
-        ],
-        ans: 1,
-        exp: 'Lista 7 Q2: No modelo log-linear, a interação testa independência. Com $p = 0{,}1257$ e AIC menor no aditivo, não há associação; interpreta-se $\\exp(\\hat{\\beta})$ do modelo de independência.'
-      },
-      {
-        cat: 'cont', tag: 'Lista 7 · Q3a–c (Médicos Ingleses) — Offset & Interação',
-        stem: 'Na Lista 7 Q3 (mortes coronarianas em médicos ingleses com <code>offset(log(pop))</code>), o TRV entre <code>fumante + idade</code> e <code>fumante * idade</code> deu $\\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}0164$). Sendo $\\hat{\\beta}(\\text{fumante}) = 1{,}747$ (ref. 35–44) e $\\hat{\\beta}(\\text{fumante:45–54}) = -0{,}987$, qual a IRR em 45–54 anos?',
-        opts: [
-          '$\\exp(1{,}747) = 5{,}74$ (igual em todas as idades).',
-          '$\\exp(1{,}747 - 0{,}987) = \\exp(0{,}760) = 2{,}14$; o efeito relativo do fumo depende da idade (cai de $5{,}74$ em 35–44 anos até $0{,}90$ em 75–84 anos).',
-          '$\\exp(-0{,}987) = 0{,}37$.',
-          'A interação não é significativa pois $p = 0{,}0164 < 0{,}05$.'
-        ],
-        ans: 1,
-        exp: 'Lista 7 Q3c: Com interação significativa ($p = 0{,}0164$), o efeito do fumo é modificado pela idade e calcula-se por faixa etária: $\\widehat{\\text{IRR}}_k = \\exp(\\hat{\\beta}_{\\text{fumante}} + \\hat{\\beta}_{\\text{fumante:idade}_k})$.'
-      },
-      {
-        cat: 'cont', tag: 'Lista 7 · Q3e (Médicos Ingleses) — Qualidade do Ajuste',
-        stem: 'Na Lista 7 Q3e, o modelo aditivo (<code>fumante + idade + offset(log(pop))</code>) apresentou Deviance $= 12{,}13$ ($4$ g.l., $p = 0{,}0164$), $\\chi_P^2 = 11{,}16$ ($p = 0{,}0249$) e menor valor ajustado $\\hat{\\mu}_{\\min} = 6{,}83$. Qual a justificativa correta?',
-        opts: [
-          'A aproximação $\\chi^2$ é válida (pois todos $\\hat{\\mu}_i \\ge 5$), mas o modelo aditivo NÃO ajusta bem aos dados ($p < 0{,}05$) justamente por omitir a interação significativa <code>fumante:idade</code>.',
-          'O modelo ajusta bem porque $\\hat{\\mu}_{\\min} = 6{,}83 > 5$.',
-          'A falta de ajuste prova que há excesso de zeros (usar ZIP).',
-          'A aproximação $\\chi^2$ é inválida porque $n = 10$.'
+          'Com ligação log + intercepto, o termo $\\sum(y_i - \\hat{\\mu}_i)$ se anula na Deviance; a aproximação $\\chi^2_{45}$ é válida desde que as contagens esperadas satisfaçam $\\hat{\\mu}_i \\ge 5$.',
+          'Como $D < 45$, rejeita-se $H_0$ e conclui-se que o modelo está mal ajustado.',
+          'A condição de validade exige que todas as contagens observadas sejam $y_i \\ge 30$.',
+          'Deviance e Pearson nunca podem ser usados em modelos de Poisson.'
         ],
         ans: 0,
-        exp: 'Lista 7 Q3e: Todos os $\\hat{\\mu}_i \\ge 5$ validam o teste $\\chi^2$, que rejeita bom ajuste ($p = 0{,}0164$) pela ausência da interação — exemplo perfeito da Etapa 0!'
+        exp: 'Na Poisson com ligação log e intercepto, as equações escore garantem $\\sum y_i = \\sum \\hat{\\mu}_i$, simplificando $D = 2\\sum y_i\\ln(y_i/\\hat{\\mu}_i)$. A aproximação assintótica $\\chi^2_{n-p}$ requer $\\hat{\\mu}_i \\ge 5$.'
+      },
+      {
+        cat: 'cont', tag: 'Contagem · Resíduos na Poisson',
+        stem: 'Qual tipo de resíduo é apontado como um dos MAIS recomendados para detectar heterogeneidade e outliers na Regressão de Poisson, e como ele se simplifica quando $y_i = 0$?',
+        opts: [
+          'Resíduo ordinário; quando $y_i = 0$, vale $-\\hat{\\mu}_i$.',
+          'Componente do desvio padronizado (e Anscombe); quando $y_i = 0$, vale $t_{D_i} = -\\dfrac{\\sqrt{2\\hat{\\mu}_i}}{\\sqrt{1 - h_{ii}}}$.',
+          'Resíduo de Pearson simples; quando $y_i = 0$, vale $0$.',
+          'Resíduo de Hosmer-Lemeshow.'
+        ],
+        ans: 1,
+        exp: 'Na Poisson, os resíduos mais indicados são o componente do desvio padronizado e o de Anscombe. Para $y_i = 0$, $\\lim_{y\\to 0^+} y\\ln(y/\\hat{\\mu}) = 0$, simplificando para $-\\sqrt{2\\hat{\\mu}_i}/\\sqrt{1-h_{ii}}$.'
+      },
+      {
+        cat: 'cont', tag: 'Taxas · Offset & Teste de H₀: θ = 1',
+        stem: 'Para modelar a taxa de infecções hospitalares em UTIs que têm números diferentes de pacientes-dia ($t_i$), inclui-se <code>offset(log(t))</code> na Poisson. Qual é o papel matemático desse termo e como testar se $\\ln(t_i)$ deve mesmo entrar como <em>offset</em>?',
+        opts: [
+          'Fixa o coeficiente de $\\ln(t_i)$ em $1$ (pois $\\ln(\\mu_i/t_i) = X\\beta \\iff \\ln\\mu_i = X\\beta + \\ln t_i$). Para testar, ajusta-se $\\theta\\ln(t_i)$ como preditor comum e testa-se $H_0: \\theta = 1$.',
+          'Estima o coeficiente de $\\ln(t_i)$ livremente e testa-se $H_0: \\theta = 0$.',
+          'Divide a variância da resposta por $t_i$ para eliminar superdispersão.',
+          'Substitui o intercepto do modelo.'
+        ],
+        ans: 0,
+        exp: 'O <em>offset</em> é um termo de exposição com coeficiente fixo igual a $1$. Incluir $\\theta\\ln(t_i)$ e não rejeitar $H_0: \\theta = 1$ valida a suposição de taxa constante ao longo da exposição.'
+      },
+      {
+        cat: 'cont', tag: 'Taxas · IRR com Interação Significativa',
+        stem: 'Um estudo de coorte avaliou a taxa de internação respiratória em crianças (com <code>offset(log(pessoa_ano))</code>) em função de <code>Tabagismo_Pais</code> (Sim/Não) e <code>Faixa_Etaria</code> (0–2 [ref.], 3–5, 6–10 anos). A interação <code>Tabagismo:Faixa_Etaria</code> foi significativa ($p = 0{,}012$), com $\\hat{\\beta}(\\text{Tabagismo}) = 1{,}10$ e $\\hat{\\beta}(\\text{Tabagismo:6–10}) = -0{,}80$. Qual a IRR de tabagismo dos pais para crianças de 6–10 anos?',
+        opts: [
+          '$\\exp(1{,}10) = 3{,}00$',
+          '$\\exp(-0{,}80) = 0{,}45$',
+          '$\\exp(1{,}10 - 0{,}80) = \\exp(0{,}30) = 1{,}35$ (taxa $35\\%$ maior, bem menor que o $3{,}00\\times$ observado em 0–2 anos).',
+          '$\\exp(1{,}10) - \\exp(0{,}80) = 0{,}77$'
+        ],
+        ans: 2,
+        exp: 'Com interação significativa, o efeito do tabagismo depende da idade! Soma-se o efeito principal ao termo de interação na escala log antes de exponenciar: $\\widehat{\\text{IRR}}_{6\\text{--}10} = \\exp(1{,}10 - 0{,}80) = 1{,}35$.'
+      },
+      {
+        cat: 'cont', tag: 'Log-Linear · Tabela de Contingência 3×3',
+        stem: 'Uma empresa classificou $240$ funcionários segundo <code>Turno</code> (Manhã, Tarde, Noite) e <code>Satisfacao</code> (Baixa, Média, Alta). Ajustaram-se os modelos log-lineares de Poisson abaixo. Qual a conclusão correta?',
+        code: `mod.0: y ~ Turno + Satisfacao  (Dev = 5.42, 4 df, AIC = 64.1)\nmod.1: y ~ Turno * Satisfacao  (Dev = 0.00, 0 df, AIC = 66.7)\nanova(mod.0, mod.1, test = "Chisq") -> Deviance = 5.42, df = 4, Pr(>Chi) = 0.247`,
+        opts: [
+          'Não se rejeita a hipótese de independência ($p = 0{,}247 > 0{,}05$ e menor AIC em <code>mod.0</code>): não há evidência de associação entre Turno e Satisfação.',
+          'Rejeita-se independência porque a deviance do modelo saturado é zero.',
+          'O modelo é inválido porque no modelo log-linear uma variável deve ser obrigatoriamente explicativa e a outra resposta.',
+          'Há superdispersão severa porque $5{,}42 > 4$.'
+        ],
+        ans: 0,
+        exp: 'No modelo log-linear de tabela de contingência, não há distinção resposta/explicativa e a interação testa o desvio da independência. Como $p = 0{,}247 > 0{,}05$ e <code>mod.0</code> tem menor AIC, conclui-se por independência.'
       },
 
-      // SUPERDISPERSÃO (7) — Lista 7 Q1, Q4, Q5 + Aulas 22–23
+      // SUPERDISPERSÃO (6)
       {
-        cat: 'super', tag: 'Lista 7 · Q1 (Rotifers) — Comparação dos 4 Modelos',
-        stem: 'Observe a tabela real da Lista 7 Q1 (*Rotifers*). Por que o Binomial falha e qual modelo você escolheria?',
-        code: `Modelo             beta_Poly (EP)   Dispersao/sigma    AIC\nBinomial padrao    1.4217 (0.0982)  D/gl = 11.74      594.80\nQuasi-Binomial     1.4217 (0.3603)  phi  = 13.48         NA\nBeta-Binomial      1.0854 (0.2904)  sig  = 0.130      298.71\nLogistico-Normal   1.1405 (0.3524)  s_u  = 1.041      297.23`,
-        opts: [
-          'Binomial falha por forte superdispersão ($D/\\text{gl} = 11{,}74$, EPs subestimados ~4×). Escolher Logístico-Normal (menor AIC $= 297{,}23$; Beta-Binomial também é excelente com AIC $= 298{,}71$), lembrando que no GLMM a OR é condicional.',
-          'Escolher Quasi-Binomial porque tem $\\text{AIC} = \\texttt{NA}$ e coeficientes idênticos.',
-          'Manter o Binomial padrão porque tem o menor erro-padrão ($0{,}0982$).',
-          'Ajustar Binomial Negativa, pois *Rotifers* são contagens sem denominador.'
-        ],
-        ans: 0,
-        exp: 'Lista 7 Q1: O menor erro-padrão no Binomial é justamente o ERRO (falsa precisão sob superdispersão!). Tanto Beta-Binomial quanto Logístico-Normal derrubam o AIC em ~300 pontos; GLMM tem o menor AIC ($297{,}23$).'
-      },
-      {
-        cat: 'super', tag: 'Lista 7 · Q4 (Rolos de Tecido) — Poisson vs BN (+100 m)',
-        stem: 'Na Lista 7 Q4 (<code>rolos.txt</code>), a Poisson teve $D/\\text{gl} = 2{,}06$ ($p = 0{,}0006$), <code>dispersiontest</code> $p = 0{,}027$ e envelope fora das bandas (abaixo). Na Binomial Negativa, $\\hat{\\beta} = 0{,}001883$, $D/\\text{gl} = 1{,}04$ ($p = 0{,}40$), <code>hnp</code> limpo e AIC cai de $189{,}06$ para $180{,}55$. Qual modelo indicar e qual o efeito de $+100\\text{ m}$?',
+        cat: 'super', tag: 'Superdispersão · Diagnóstico Gráfico & Etapa 0',
+        stem: 'Observe o envelope simulado abaixo de uma Regressão de Poisson para defeitos em placas eletrônicas ($D = 198{,}4$ em $72$ g.l., <code>dispersiontest</code> $p = 0{,}002$). Qual afirmação é COMPLETAMENTE verdadeira?',
         svg: SVG_ENVEL_SUPER,
         opts: [
-          'Indicar Quasi-Poisson, pois tem menor AIC.',
-          'Indicar Binomial Negativa (corrige superdispersão, coloca pontos no envelope, menor AIC e tem verossimilhança completa). A cada $+100\\text{ m}$, a média de falhas multiplica por $\\exp(100 \\times 0{,}001883) = 1{,}207$ ($+20{,}7\\%$).',
-          'Manter Poisson, pois $D/\\text{gl} = 2{,}06$ é aceitável.',
-          'A cada $+100\\text{ m}$, aumenta $0{,}188$ falhas.'
-        ],
-        ans: 1,
-        exp: 'Lista 7 Q4: Binomial Negativa resolve a superdispersão (envelope limpo, $D/\\text{gl} = 1{,}04$, menor AIC). Para $+100\\text{ m}$, $\\exp(100 \\times 0{,}001883) = 1{,}2072 \\Rightarrow +20{,}7\\%$.'
-      },
-      {
-        cat: 'super', tag: 'Lista 7 · Q5b–c (Diabetes) — Diagnóstico de Superdispersão',
-        stem: 'Na Lista 7 Q5 (adesão em 30 dias de 300 pacientes diabéticos), o modelo logístico binomial deu a saída abaixo. Como interpretar <code>idade</code> e justificar se há superdispersão?',
-        code: `idade   = -0.00978 (p = 3.4e-7) -> OR = 0.9903\ncomplic = -0.67822 (p < 2e-16)\nnovo_med = 0.35133 (p = 1.2e-14)\nDeviance / gl = 6.573 (1945.60 / 296) | X2 Pearson / gl = 5.951 (p ~ 0)`,
-        opts: [
-          'Cada $+1$ ano de idade reduz a chance de adesão em $\\approx 1\\%$ ($\\text{OR} = 0{,}990$). Sim, há fortíssima superdispersão: $D/\\text{gl} = 6{,}57$ e $X^2/\\text{gl} = 5{,}95$ (muito acima de $1$, $p \\approx 0$), confirmada por pontos fora do <code>hnp</code>.',
-          'Não há superdispersão porque os p-valores das covariáveis são muito pequenos.',
-          'A idade aumenta a adesão em $99\\%$ ao ano.',
-          'Como $n = 300$, não pode haver superdispersão.'
+          'Os pontos escapam nas duas caudas indicando superdispersão; mas antes de trocar de família (Etapa 0), deve-se auditar se não faltam covariáveis, interações, offset ou se há outliers. Ignorar superdispersão subestima erros-padrão e infla falsos positivos.',
+          'O gráfico prova definitivamente que existe correlação temporal entre as placas.',
+          'Ignorar esse problema torna os intervalos de confiança largos demais e os testes conservadores.',
+          'Como a média é positiva, basta usar <code>lm(log(y + 1) ~ x)</code>.'
         ],
         ans: 0,
-        exp: 'Lista 7 Q5b–c: P-valores minúsculos nas covariáveis são justamente um sintoma típico de EPs subestimados sob superdispersão ($D/\\text{gl} = 6{,}57 \\gg 1$)!'
+        exp: 'Superdispersão NÃO é sinônimo de dependência, e antes de trocar de família faz-se a Etapa 0 (auditar especificação/outliers). Ignorá-la subestima EPs por $\\sqrt{\\phi}$, estreita ICs e aumenta o Erro Tipo I (falsos positivos).'
       },
       {
-        cat: 'super', tag: 'Lista 7 · Q5d–e (Diabetes) — Beta-Binomial & Worm Plot',
-        stem: 'Ainda na Lista 7 Q5d–e (Diabetes), ajustou-se a Beta-Binomial via <code>gamlss(..., family = BB)</code> (AIC caiu de $2941{,}4$ para $1894{,}8$; <code>sigma = -1.556</code> $\\to \\exp = 0{,}211$; ORs: <code>complic = 0.499</code>, <code>novo_med = 1.468</code>) e gerou-se o <code>wp()</code> abaixo. Qual conclusão está correta?',
+        cat: 'super', tag: 'Superdispersão · Cálculo Manual (Quasi-Binomial)',
+        stem: 'Em um estudo de aprovação escolar em $40$ turmas ($n_i = 30$ alunos/turma), o ajuste Binomial deu $\\hat{\\beta}_{\\text{horas}} = 0{,}250$ com $SE = 0{,}040$ e $\\tilde{\\phi}_{\\text{Pearson}} = 6{,}25$. Ao ajustar <code>family = quasibinomial</code>, quais serão $\\hat{\\beta}_{\\text{horas}}$, $SE$ e o valor de <code>AIC()</code>?',
+        opts: [
+          '$\\hat{\\beta} = 0{,}250$ (inalterado), $SE = 0{,}040 \\times \\sqrt{6{,}25} = 0{,}040 \\times 2{,}5 = 0{,}100$, e <code>AIC()</code> retorna <code>NA</code>.',
+          '$\\hat{\\beta} = 0{,}250$, $SE = 0{,}040 \\times 6{,}25 = 0{,}250$, e o AIC cai drasticamente.',
+          '$\\hat{\\beta} = 0{,}250 / 2{,}5 = 0{,}100$, $SE = 0{,}040$, e <code>AIC()</code> retorna <code>NA</code>.',
+          '$\\hat{\\beta} = 0{,}250$, $SE = 0{,}040$, e os testes continuam usando distribuição $z$ e $\\chi^2$.'
+        ],
+        ans: 0,
+        exp: 'A quase-verossimilhança mantém $\\hat{\\beta}$ idêntico, multiplica $SE$ por $\\sqrt{\\tilde{\\phi}}$ ($\\sqrt{6{,}25} = 2{,}5$), troca testes $z/\\chi^2$ por $t/F$ e NÃO possui verossimilhança plena (AIC = <code>NA</code>).'
+      },
+      {
+        cat: 'super', tag: 'Superdispersão · Beta-Binomial, Worm Plot & GLMM',
+        stem: 'Para controlar superdispersão em dados binomiais agrupados de adesão medicamentosa em clínicas, ajustou-se uma Beta-Binomial (<code>gamlss(..., family = BB)</code>, $\\text{AIC} = 312{,}4$, Worm Plot abaixo) e um GLMM Logístico-Normal (<code>glmer</code> com <code>(1|id)</code>, $\\text{AIC} = 310{,}8$). Assinale a correta:',
         svg: SVG_WORM,
         opts: [
-          'As 3 estratégias para binomiais são Quasi-Binomial, Beta-Binomial e Logístico-Normal (GLMM). O Worm Plot confirma ótimo ajuste (pontos dentro das elipses em torno de 0); ter complicação reduz a chance de adesão em $\\approx 50{,}1\\%$ e o novo medicamento aumenta em $\\approx 46{,}8\\%$.',
-          'O Worm Plot indica falha grave da Beta-Binomial.',
-          'Ter complicação aumenta a chance de adesão em $49{,}9\\%$.',
-          'O parâmetro <code>sigma</code> no <code>gamlss</code> já está na escala original ($-1{,}556$).'
+          'O Worm Plot mostra resíduos quantil aleatorizados dentro das bandas elípticas (bom ajuste da Beta-Binomial); enquanto na Beta-Binomial $\\exp(\\hat{\\beta})$ é OR marginal, no GLMM $\\exp(\\hat{\\beta})$ é OR condicional ao efeito aleatório (<em>subject-specific</em>).',
+          'Na Beta-Binomial o parâmetro <code>sigma</code> já é reportado na escala original, sem transformação log.',
+          'O GLMM não permite calcular AIC porque usa Quadratura Gaussiana.',
+          'O Worm Plot indica falha grave do modelo Beta-Binomial.'
         ],
         ans: 0,
-        exp: 'Lista 7 Q5d–e: Beta-Binomial derrubou o AIC em mais de 1.000 pontos, validou-se pelo <code>wp()</code> e manteve OR marginal clara: <code>complic</code> $= 0{,}499$ ($-50{,}1\\%$), <code>novo_med</code> $= 1{,}468$ ($+46{,}8\\%$).'
+        exp: 'No <code>gamlss</code> com <code>family = BB</code>, <code>sigma</code> sai em escala log, o diagnóstico usa resíduos quantil aleatorizados (<code>wp</code>) e a OR é marginal; já no GLMM (<code>glmer</code>), a OR é condicional ao efeito aleatório (<em>subject-specific</em>).'
       },
       {
-        cat: 'super', tag: 'Aula 22 · Cálculo Manual no Quasi-Binomial',
-        stem: 'Em um modelo Binomial agrupado, $\\hat{\\beta} = -0{,}900$, $SE = 0{,}020$ e $\\tilde{\\phi}_{\\text{Pearson}} = 9{,}0$. Quais serão $\\hat{\\beta}$, $SE$ e o AIC ao ajustar <code>family = quasibinomial</code>?',
+        cat: 'super', tag: 'Superdispersão · Saída de MASS::glm.nb (Theta)',
+        stem: 'Ao modelar o número anual de consultas médicas em $500$ pacientes via <code>MASS::glm.nb</code>, obteve-se a saída abaixo. Como interpretar <code>Theta = 4.00</code> na variância do modelo?',
+        code: `Residual deviance: 518.2 on 496 df | AIC: 1842.5 (Poisson AIC: 2190.8)\nTheta: 4.00 (Std. Err.: 0.42)`,
         opts: [
-          '$\\hat{\\beta} = -0{,}900$ (idêntico!), $SE = 0{,}020 \\times \\sqrt{9} = 0{,}060$ e $\\text{AIC} = \\texttt{NA}$.',
-          '$\\hat{\\beta} = -0{,}900$, $SE = 0{,}020 \\times 9 = 0{,}180$ e AIC menor.',
-          '$\\hat{\\beta} = -0{,}300$, $SE = 0{,}060$ e AIC igual ao Binomial.',
-          '$\\hat{\\beta} = -2{,}700$, $SE = 0{,}020$ e $\\text{AIC} = \\texttt{NA}$.'
+          '$\\text{Var}(Y) = \\mu + \\dfrac{\\mu^2}{4{,}00} = \\mu + 0{,}25\\mu^2$, pois $\\alpha = 1/\\text{Theta} = 0{,}25$. Quanto MAIOR <code>Theta</code>, menor a superdispersão (mais próximo da Poisson).',
+          '$\\text{Var}(Y) = 4{,}00\\cdot\\mu$, pois <code>Theta</code> é o fator multiplicativo linear.',
+          '$\\text{Var}(Y) = \\mu + 4{,}00\\mu^2$; quanto maior <code>Theta</code>, maior a superdispersão.',
+          'O modelo Binomial Negativa não permite usar a interpretação multiplicativa $\\exp(\\hat{\\beta})$.'
         ],
         ans: 0,
-        exp: 'Aula 22 (Slides 14–15): Quasi-Binomial e Quasi-Poisson não alteram $\\hat{\\beta}$, multiplicam $SE$ por $\\sqrt{\\tilde{\\phi}}$, usam testes $t$ e $F$, e não têm AIC.'
+        exp: 'No <code>MASS::glm.nb()</code>, <code>Theta</code> é o inverso do parâmetro de dispersão $\\alpha$ ($V(Y) = \\mu + \\mu^2/\\text{Theta}$). Aqui $\\alpha = 1/4 = 0{,}25$. Quando $\\text{Theta} \\to \\infty$, $V(Y) \\to \\mu$ (Poisson).'
       },
       {
-        cat: 'super', tag: 'Aula 23 · Saída MASS::glm.nb (Pegadinha do Theta)',
-        stem: 'Na saída de <code>MASS::glm.nb(Nclientes ~ Dist1)</code> (<code>store.dta</code>), aparece <code>Theta: 15.40</code>. O que esse número significa?',
-        code: `Residual deviance: 124.72 on 108 df | AIC: 632.22\nTheta: 15.40 (Std. Err.: 5.21)`,
-        opts: [
-          '$\\text{Var}(Y) = 15{,}40\\cdot\\mu$.',
-          '<code>Theta</code> é o inverso do parâmetro de dispersão $\\alpha$: $\\alpha = 1/15{,}40 = 0{,}065$, logo $\\text{Var}(Y) = \\mu + \\mu^2/15{,}40$. Quanto MAIOR Theta, mais próximo da Poisson.',
-          'Significa que $15{,}40\\%$ dos dados são zeros estruturais.',
-          'Significa que o AIC reduziu $15{,}40$ pontos.'
-        ],
-        ans: 1,
-        exp: 'Aula 23 (Slide 44): A Rose destaca explicitamente que $\\text{Theta} = 1/\\alpha$ ($15{,}40 = 1/0{,}0649524$). Quando $\\text{Theta} \\to \\infty$, recupera-se a Poisson.'
-      },
-      {
-        cat: 'super', tag: 'Aula 23 · Escolha do Modelo em Contagens',
-        stem: 'Segundo a tabela da Profa. Rose (Aula 23, Slide 8), associe corretamente: (I) Superdispersão + excesso de zeros; (II) Subdispersão ($\\text{Var} < \\text{Média}$); (III) Processos distintos para $y = 0$ e $y > 0$.',
+        cat: 'super', tag: 'Superdispersão · Escolha do Modelo em Contagens',
+        stem: 'Escolha o modelo mais indicado para cada cenário inédito: (I) Nº de cáries em escolares com $65\\%$ de zeros e forte variabilidade nas contagens positivas; (II) Nº de filhos em casais onde a variância observada é MENOR que a média; (III) Decisão de comprar ou não um seguro ($0$ vs $>0$) e nº de sinistros entre os segurados (processos distintos).',
         opts: [
           '(I) ZINB; (II) COM-Poisson; (III) Hurdle.',
-          '(I) ZIP; (II) Binomial Negativa; (III) Quasi-Poisson.',
-          '(I) Hurdle; (II) Quasi-Poisson; (III) ZINB.',
-          '(I) Beta-Binomial; (II) GLMM; (III) ZIP.'
+          '(I) ZIP; (II) Quasi-Poisson; (III) Binomial Negativa.',
+          '(I) Hurdle; (II) Binomial Negativa; (III) ZINB.',
+          '(I) Beta-Binomial; (II) COM-Poisson; (III) ZIP.'
         ],
         ans: 0,
-        exp: 'Aula 23 (Slide 8): Superdispersão + zero-inflation $\\rightarrow$ ZINB; Subdispersão $\\rightarrow$ COM-Poisson; Processos distintos para $0$ e $>0$ $\\rightarrow$ Hurdle.'
+        exp: 'Tabela Guia da Aula 23 (Slide 8): Superdispersão + excesso de zeros $\\rightarrow$ ZINB; Subdispersão ($\\text{Var} < \\text{Média}$) $\\rightarrow$ COM-Poisson; Processos distintos para $0$ e $>0$ $\\rightarrow$ Hurdle.'
+      },
+      {
+        cat: 'super', tag: 'Superdispersão · Testes Formais em Binomiais',
+        stem: 'Sobre os testes formais para detectar superdispersão em dados com resposta binomial (estudo de simulação de Bogutchi, Colosimo & Lamounier, 2006), qual alternativa está CORRETA?',
+        opts: [
+          'O teste de Dean (1992) apresentou o melhor desempenho geral e o Qui-Quadrado de Pearson mostrou-se muito poderoso e plenamente adequado na prática, enquanto Smith & Heitjan (1993) teve menor poder.',
+          'O teste de Smith & Heitjan teve o maior poder e o teste de Pearson não deve mais ser usado.',
+          'O teste de Pearson identifica automaticamente se a causa é correlação intra-grupo ou omissão de covariável.',
+          'A superdispersão binomial é facilmente detectada em dados Bernoulli desagrupados ($n_i = 1$) sem clusters.'
+        ],
+        ans: 0,
+        exp: 'Aula 22 (Slides 9–12): Dean teve melhor desempenho geral; Pearson continuou extremamente poderoso e adequado; Smith & Heitjan teve menor poder; e testes em geral detectam a presença, não a causa da superdispersão.'
       }
     ];
 
     let activeCat = 'all';
     let filtered = [];
     let pos = 0;
-    let answers = {}; // question global idx -> chosen option
+    let answers = {}; // question global idx -> chosen original option idx
+    let optOrders = {}; // question global idx -> shuffled array of original option indices
+
+    function getOrder(gid, len) {
+      if (!optOrders[gid]) {
+        const arr = Array.from({ length: len }, (_, i) => i);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        optOrders[gid] = arr;
+      }
+      return optOrders[gid];
+    }
 
     function loadCategory(cat) {
       activeCat = cat;
@@ -1183,16 +1191,18 @@
       `;
 
       const optsEl = document.getElementById('qOpts');
-      q.opts.forEach((txt, idx) => {
+      const order = getOrder(q.gid, q.opts.length);
+      order.forEach((origIdx, dispIdx) => {
+        const txt = q.opts[origIdx];
         const b = document.createElement('button');
         b.className = 'opt';
-        b.innerHTML = `<strong>${String.fromCharCode(65 + idx)})</strong> ${txt}`;
+        b.innerHTML = `<strong>${String.fromCharCode(65 + dispIdx)})</strong> ${txt}`;
         if (answered) {
           b.disabled = true;
-          if (idx === q.ans) b.classList.add('correct');
-          else if (idx === chosen) b.classList.add('wrong');
+          if (origIdx === q.ans) b.classList.add('correct');
+          else if (origIdx === chosen) b.classList.add('wrong');
         } else {
-          b.onclick = () => { answers[q.gid] = idx; renderQuestion(); };
+          b.onclick = () => { answers[q.gid] = origIdx; renderQuestion(); };
         }
         optsEl.appendChild(b);
       });
@@ -1216,7 +1226,7 @@
       };
     });
 
-    document.getElementById('btnRestart').onclick = () => { answers = {}; pos = 0; renderQuestion(); };
+    document.getElementById('btnRestart').onclick = () => { answers = {}; optOrders = {}; pos = 0; renderQuestion(); };
 
     loadCategory('all');
   </script>
