@@ -277,9 +277,9 @@
             <div>
               <div class="sec-h">Por que o Offset é Indispensável?</div>
               <ul class="list">
-                <li><strong>Problema:</strong> se uma faixa tem $52.407$ pessoas-ano e outra tem $1.462$, comparar contagens brutas confunde <strong>risco real</strong> com <strong>tamanho da exposição $t_i$</strong>.</li>
-                <li><strong>Mecanismo:</strong> <code>offset(log(t))</code> entra com <strong>coeficiente fixo $= 1$</strong> (não é estimado e <strong>não consome g.l.</strong>), garantindo que $\mu_i = t_i\exp(x_i^T\beta)$ seja proporcional à exposição.</li>
-                <li><strong>Interpretação:</strong> $\exp(\hat{\beta}_j) = \mathbf{IRR}$ (razão de taxas de incidência por pessoa-tempo).</li>
+                <li><strong>Não confunda:</strong> quem separa os grupos são as <em>covariáveis</em>; o <strong>offset</strong> corrige o tamanho da exposição ($t_i$) para virar uma <strong>taxa justa</strong>!</li>
+                <li><strong>Exemplo (35–44 anos):</strong> $32$ mortes/$52.407$ vs $2$ mortes/$18.790$. Bruto parece $16\times$, mas a taxa real é $(32/52.407)/(2/18.790) = \mathbf{5{,}74\times}$!</li>
+                <li><strong>Por que não jogar $Y/t$ na resposta?</strong> Porque a Poisson exige $Y_i$ <strong>inteiro</strong> ($0,1,2,\dots$); passar $\ln(t_i)$ pro preditor trava o coef. em $1$ (<strong>não gasta g.l.</strong>) e dá $\exp(\hat{\beta}) = \mathbf{IRR}$.</li>
               </ul>
             </div>
             <div>
