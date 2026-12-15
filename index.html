@@ -525,7 +525,8 @@
         <a href="#sec-poli">2. Logística Politômica</a>
         <a href="#sec-cont">3. Contagem, Taxas &amp; Log-Linear</a>
         <a href="#sec-super">4. Superdispersão</a>
-        <a href="#sec-cola">5. Tabela Rápida de Contas &amp; Pegadinhas</a>
+        <a href="#sec-cola">5. Contas &amp; Pegadinhas</a>
+        <a href="#sec-porques">6. Os 10 "Porquês" Teóricos</a>
       </div>
 
       <div class="sheet-print-grid">
@@ -712,6 +713,23 @@
               <tr><td>Converter <code>Theta</code> do <code>glm.nb</code></td><td>$\alpha = 1/\text{Theta}$, $V = \mu + \mu^2/\text{Theta}$</td><td>Theta grande = pouca superdispersão (perto da Poisson)!</td></tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- 6. OS 10 "PORQUÊS" TEÓRICOS DA PROVA ESCRITA -->
+        <div class="sheet-sec" id="sec-porques">
+          <h2>6. Os 10 "Porquês" Teóricos que a Profa. Rose Cobra na Prova Escrita</h2>
+          <ul>
+            <li><strong>1) Por que o $Z$ de Wald isolado NÃO testa interação global?</strong> Cada $Z$ testa apenas 1 nível contra a categoria de referência (mudar a referência muda todos os p-valores!), inflaciona o Erro Tipo I por múltiplas comparações e ignora a covariância conjunta entre os termos. O teste formal da interação é sempre o <strong>TRV / ANODEV</strong> testando conjuntamente $H_0: \beta_{\text{int},1} = \dots = \beta_{\text{int},k} = 0$.</li>
+            <li><strong>2) Por que um Modelo Saturado ($0$ g.l., Deviance $\approx 0$) NÃO prova que o modelo é bom?</strong> Porque tem tantos parâmetros quanto caselas: ele apenas <em>interpola</em> os dados observados, sem graus de liberdade residuais para avaliar bondade de ajuste ou capacidade preditiva.</li>
+            <li><strong>3) Por que o <code>offset(log(t))</code> tem coeficiente fixo igual a 1 (e não consome g.l.)?</strong> Porque modelamos a taxa $\mu_i/t_i$: $\ln(\mu_i/t_i) = X\beta \iff \ln\mu_i = X\beta + 1\cdot\ln(t_i)$, impondo proporcionalidade direta entre contagens esperadas e exposição ($\mu_i \propto t_i$). Só se testa como covariável livre ($\theta\ln t_i$) para checar $H_0: \theta = 1$.</li>
+            <li><strong>4) Por que NÃO existe superdispersão identificável em dados binários desagrupados ($n_i = 1$, Bernoulli)?</strong> Porque para $Y_i \in \{0, 1\}$, $Y_i^2 = Y_i \implies \text{Var}(Y_i) = \pi_i(1-\pi_i)$ é matematicamente determinada pela média. Superdispersão binomial só aparece para $n_i > 1$ (proporções agrupadas) ou em estruturas de <em>clusters</em> (efeitos aleatórios).</li>
+            <li><strong>5) Por que no Quasi-Binomial / Quasi-Poisson os $\hat{\beta}$ são IDÊNTICOS ao modelo nominal, mas o SE aumenta por $\sqrt{\tilde{\phi}}$ e não existe AIC?</strong> Nas equações-escore $U_j(\beta) = \sum \frac{y_i - \mu_i}{\phi V(\mu_i)}\frac{\partial\mu_i}{\partial\beta_j} = 0$, a constante $\phi$ se cancela (logo $\hat{\beta}$ não muda!). Porém $\widehat{\text{Cov}}(\hat{\beta}) = \tilde{\phi}(X^T W X)^{-1}$ escala os EPs por $\sqrt{\tilde{\phi}}$. E como só se especificam média e variância (sem distribuição probabilística completa), não existe log-verossimilhança plena $\Rightarrow$ <strong>AIC = <code>NA</code></strong>.</li>
+            <li><strong>6) Por que na Quase-Verossimilhança os testes mudam de $z / \chi^2$ para $t / F$?</strong> Na Binomial/Poisson nominal, $\phi = 1$ é conhecido; na Quasi, $\phi$ passa a ser <em>estimado</em> a partir dos dados ($\tilde{\phi}$), introduzindo incerteza adicional na escala — exigindo $t_{n-p}$ individualmente e Teste $F$ na ANODEV ($F_0 = \frac{(D_m - D_q)/(q-m)}{\tilde{\phi}}$).</li>
+            <li><strong>7) Por que na Binomial Negativa (NB2) usamos ligação <code>log</code> em vez da ligação canônica?</strong> A ligação canônica da BN é $\ln\!\left(\frac{\mu\alpha}{1+\mu\alpha}\right)$, que depende do parâmetro desconhecido $\alpha$ e destrói a interpretação simples. A ligação <code>log</code> preserva exatamente a interpretação multiplicativa ($\exp(\hat{\beta})$ = RM / IRR) e permite comparação direta com a Poisson.</li>
+            <li><strong>8) Por que no GLMM (Logístico-Normal) os coeficientes costumam ser maiores em módulo que na Beta-Binomial?</strong> Pela não-linearidade do logito: no GLMM, $\exp(\hat{\beta})$ é a OR <strong>condicional</strong> ao efeito aleatório $\delta_i$ fixo (<em>subject-specific</em>); ao integrar sobre $\delta_i$ para obter o efeito <strong>marginal</strong> (populacional, como na Beta-Binomial), a curva sigmoidal se achata em direção a zero.</li>
+            <li><strong>9) Qual a diferença conceitual entre modelos ZIP/ZINB e modelos Hurdle?</strong> Em <strong>ZIP/ZINB</strong> existem <em>dois tipos de zero</em> (zeros estruturais "certos" + zeros aleatórios vindos da Poisson/BN). No <strong>Hurdle (barreira)</strong>, todos os zeros vêm de um único processo binário ($Y=0$ vs $Y>0$) e as contagens positivas seguem uma distribuição <em>truncada em zero</em> ($Y \mid Y > 0$).</li>
+            <li><strong>10) Por que transformar a covariável ($\log_2(\text{Dose})$) é totalmente diferente de transformar a resposta ($\sqrt{Y}$ ou $\ln Y$)?</strong> Transformar $X$ mantém a distribuição exata e a escala original de $Y$. Já transformar $Y$ no modelo linear clássico modela $E[g(Y)]$ em vez de $g(E[Y])$: pela desigualdade de Jensen ($E[g(Y)] \neq g(E[Y])$), voltar à escala original introduz viés, além de falhar quando há zeros ($y=0$).</li>
+          </ul>
         </div>
       </div>
     </section>
