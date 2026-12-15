@@ -370,11 +370,12 @@ Residual deviance: 23.447 on 15 df | AIC: 137.84</pre>
               <div class="fig-cap">Razão de taxas (IRR) de mortalidade coronariana (Fumantes vs Não-Fumantes) por faixa etária.</div>
             </div>
             <div>
-              <div class="sec-h">Cálculo na Mão &amp; Lições da Q3</div>
+              <div class="sec-h">Cálculo na Mão &amp; Padrão Oficial da Rose</div>
               <ul class="list">
-                <li><strong>TRV da interação:</strong> $\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}0164$) $\Rightarrow$ interação significativa!</li>
-                <li><strong>Fórmula por estrato $k$:</strong><br/>$\widehat{\text{IRR}}_k = \exp\!\left(\hat{\beta}_{\text{fumante}} + \hat{\beta}_{\text{fumante:idade}_k}\right)$.</li>
-                <li><strong>Por que o modelo aditivo ajustou mal?</strong> Sua Deviance ($12{,}13$, $p=0{,}016$) e Pearson ($11{,}16$, $p=0{,}025$) rejeitaram bom ajuste justamente por <strong>omitir a interação</strong>!</li>
+                <li><strong>NUNCA usar $z$ de Wald individual p/ interação!</strong> 3 dos 4 termos individuais tiveram $p > 0{,}05$ (dependem da referência e perdem poder). Use o <strong>TRV conjunto</strong>: $\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}0164$).</li>
+                <li><strong>Fórmula por estrato:</strong> Fumantes vs Não: $\exp(\hat{\beta}_{\text{fum}} + \hat{\beta}_{\text{inter}})$. Idade entre fumantes: $\exp(\hat{\beta}_{\text{idade}} + \hat{\beta}_{\text{inter}})$ ($31{,}4\times$ em 75–84).</li>
+                <li><strong>Cautela (p. 3):</strong> $n$ cai nas idades altas + <strong>sobrevivência seletiva</strong>.</li>
+                <li><strong>Pegadinha do Saturado (p. 4):</strong> $D \approx 0$ em $0$ g.l. reproduz os dados, mas <strong>NÃO prova</strong> que o modelo é adequado para explicar/predizer!</li>
               </ul>
             </div>
           </div>

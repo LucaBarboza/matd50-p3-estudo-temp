@@ -632,8 +632,9 @@
 
           <div class="sub-h">Modelagem de Taxas (*Offset* e IRR) &amp; Modelos Log-Lineares</div>
           <ul>
-            <li><strong>Derivação do Offset:</strong> $\ln(\mu_i/t_i) = x_i^T\beta \iff \ln(\mu_i) = x_i^T\beta + \ln(t_i)$, onde <code>offset(log(t))</code> tem <strong>coeficiente fixo = 1</strong>. Para testar se $\ln(t_i)$ deve ser offset, ajusta-se $\theta\ln(t_i)$ livre e testa-se <strong>$H_0: \theta = 1$</strong>.</li>
-            <li><strong>IRR (<em>Incidence Rate Ratio</em>):</strong> $\exp(\hat{\beta}_j)$ mede razão de taxas por pessoa-tempo (ex.: Câncer de Pulmão Dinamarca: `70-74` vs `40-54` $\Rightarrow \text{IRR} = 6{,}40$). <strong>Com interação significativa (Lista 7 Q3 — Médicos):</strong> calcular separadamente por faixa etária via $\widehat{\text{IRR}}_k = \exp(\hat{\beta}_{\text{fumante}} + \hat{\beta}_{\text{fumante:idade}_k})$ ($5{,}74$ em 35–44 anos caindo até $0{,}90$ em 75–84 anos; o modelo aditivo ajustou mal justamente por omitir a interação!).</li>
+            <li><strong>Derivação e Papel do Offset:</strong> Quando as unidades têm exposições $t_i$ diferentes (ex.: população-ano, pacientes-dia), não se pode comparar contagens brutas — modela-se a <strong>taxa</strong> $\lambda_i = \mu_i / t_i$: $\ln(\mu_i/t_i) = x_i^T\beta \iff \ln(\mu_i) = x_i^T\beta + 1\cdot\ln(t_i)$. O <code>offset(log(t))</code> tem <strong>coeficiente fixado em 1</strong> (não estimado) e deve constar também no <strong>modelo nulo</strong> (<code>y ~ 1 + offset(log(t))</code>). Para testar se $\ln(t_i)$ deve ser offset, ajusta-se $\theta\ln(t_i)$ livre e testa-se <strong>$H_0: \theta = 1$</strong>.</li>
+            <li><strong>Por que $z$ de Wald individual NÃO testa interação (nem fator multicategórico):</strong> Cada $z$ de Wald testa apenas <em>uma</em> dummy contra a referência (depende da escolha da referência, sofre com comparações múltiplas e perde poder — ex.: na Q3, 3 das 4 interações deram $p > 0{,}05$ isoladamente!). Para testar a interação formalmente, usa-se o <strong>TRV conjunto</strong> (<code>anova(sem_inter, com_inter, test="Chisq")</code>), que é invariante à referência e testa todos os termos simultaneamente ($\Delta D = 12{,}13$, $4$ g.l., $p = 0{,}0164$).</li>
+            <li><strong>IRR com Interação &amp; Alerta do Modelo Saturado (Padrão Rose):</strong> (1) Efeito de fumar por idade: $\exp(\hat{\beta}_{\text{fum}} + \hat{\beta}_{\text{inter}})$ ($5{,}74 \to 2{,}14 \to 1{,}47 \to 1{,}36 \to 0{,}90$, cautela por <em>sobrevivência seletiva</em> e menor $n$ em idosos); (2) Efeito da idade entre fumantes: $\exp(\hat{\beta}_{\text{idade}} + \hat{\beta}_{\text{inter}})$; (3) <strong>Pegadinha do Saturado:</strong> $D \approx 0$ em $0$ g.l. apenas reproduz perfeitamente os dados (10 parâmetros para 10 caselas) — <strong>não confundir isso com prova de que o modelo é adequado para explicar ou predizer!</strong></li>
             <li><strong>Modelos Log-Lineares (Tabelas $I \times J$):</strong> não distinguem resposta de explicativa; as observações são as contagens das caselas (3 esquemas equivalentes: Poisson, Multinomial, Binomial/Produto de Multinomiais). <strong>Teste de independência:</strong> TRV entre <code>y ~ A + B</code> (independência) e <code>y ~ A * B</code> (saturado). Se $p > 0{,}05$ (ex.: Agresti $p=0{,}687$; IME-USP $p=0{,}126$), não rejeita independência; se rejeitar, $\exp(\hat{\mu}_{ij}^{AB})$ é a <strong>OR</strong>.</li>
           </ul>
         </div>
@@ -1164,16 +1165,16 @@
         exp: 'Aula 21 (Slides 11–12): Componente do desvio padronizado e Anscombe são os mais indicados. Para $y_i = 0$, $y_i\\ln(y_i/\\hat{\\mu}_i) \\to 0$, restando $-\\sqrt{2\\hat{\\mu}_i}/\\sqrt{1-h_{ii}}$.'
       },
       {
-        cat: 'cont', diff: 'dificil', tag: 'Contagem · Estratégia para Provar Observações Influentes',
-        stem: 'No gráfico de Distância de Cook de uma Regressão de Poisson, duas observações (#14 e #58) destacam-se acima das demais. Qual procedimento é OBRIGATÓRIO para afirmar se elas são realmente influentes?',
+        cat: 'cont', diff: 'dificil', tag: 'Taxas · Por que Wald Individual Não Testa Interação + Saturado',
+        stem: 'Em um modelo de Poisson com <code>offset(log(pop))</code> para taxas em $10$ estratos ($5$ faixas etárias $\\times\\; 2$ grupos de exposição), ao incluir a interação ($4$ termos), 3 dos 4 testes $z$ de Wald individuais deram $p > 0{,}05$, mas o TRV conjunto deu $\\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}016$) e o modelo com interação ficou com $D \\approx 0$ em $0$ g.l. Qual afirmação está TOTALMENTE CORRETA?',
         opts: [
-          'Retirá-las (uma a uma e em conjunto), reajustar o modelo, calcular a variação percentual nos $\\hat{\\beta}$ e verificar se ocorre mudança na conclusão inferencial (significância dos preditores).',
-          'Excluí-las definitivamente do banco de dados sem necessidade de reajuste.',
-          'Substituir seus valores pela média amostral de $Y$.',
-          'Apenas conferir se o $R^2$ de McFadden é maior que $0{,}30$.'
+          'Não se deve usar $z$ de Wald isolado como teste global da interação (depende da referência, dilui poder e gera múltiplas comparações — vale o TRV conjunto, $p = 0{,}016$); além disso, $D \\approx 0$ em $0$ g.l. é apenas consequência de o modelo ser saturado e NÃO prova adequação para explicar ou predizer.',
+          'Como 3 dos 4 termos tiveram $p > 0{,}05$ no teste de Wald, deve-se descartar a interação e ignorar o TRV.',
+          'Como o modelo com interação teve $D \\approx 0$, está matematicamente provado que ele é o modelo ideal para predizer novas observações.',
+          'Deve-se retirar o <code>offset(log(pop))</code> para ganhar graus de liberdade.'
         ],
         ans: 0,
-        exp: 'Apontar um ponto no gráfico de Cook apenas o identifica como candidato. Provar influência exige retirar, reajustar e checar a mudança nos coeficientes e nas conclusões inferenciais.'
+        exp: 'Dois pontos cruciais da Profa. Rose: (1) Interação com múltiplos termos deve ser testada conjuntamente pelo TRV (<code>anova(..., test="Chisq")</code>), nunca pelos $z$ de Wald isolados; (2) Um modelo saturado ($0$ g.l., $D = 0$) sempre reproduz os dados perfeitamente, o que NÃO demonstra que ele seja adequado para explicar ou predizer.'
       },
 
       // ==================== SUPERDISPERSÃO (10: 3 Fácil, 4 Média, 3 Difícil) ====================
