@@ -495,7 +495,7 @@
           <span class="deck-cta">Abrir apresentação →</span>
         </a>
         <a class="deck-item" href="slide_03_contagem.html">
-          <div class="deck-meta"><span>Bloco 03</span><span class="count">14 slides</span></div>
+          <div class="deck-meta"><span>Bloco 03</span><span class="count">15 slides</span></div>
           <h2>Contagem, Taxas &amp; Log-Linear</h2>
           <p>Poisson, efeitos multiplicativos ($e^{k\beta}$), bondade de ajuste ($\hat{\mu}_i \ge 5$), resíduos recomendados, <code>offset(log(t))</code> e IRR com interação, e modelos log-lineares em tabelas $I \times J$.</p>
           <span class="deck-cta">Abrir apresentação →</span>
@@ -630,11 +630,13 @@
             <li><strong>Observações influentes (Lista 6 Q4h / Loja #20 e #43):</strong> não basta olhar Cook — é obrigatório <strong>retirar a(s) observação(ões), reajustar e verificar se muda a conclusão inferencial</strong>!</li>
           </ul>
 
-          <div class="sub-h">Modelagem de Taxas (*Offset* e IRR) &amp; Modelos Log-Lineares</div>
+          <div class="sub-h">Modelagem de Taxas (*Offset* em Profundidade), Interação (Wald vs. TRV) &amp; Modelos Log-Lineares</div>
           <ul>
-            <li><strong>Derivação e Papel do Offset:</strong> Quando as unidades têm exposições $t_i$ diferentes (ex.: população-ano, pacientes-dia), não se pode comparar contagens brutas — modela-se a <strong>taxa</strong> $\lambda_i = \mu_i / t_i$: $\ln(\mu_i/t_i) = x_i^T\beta \iff \ln(\mu_i) = x_i^T\beta + 1\cdot\ln(t_i)$. O <code>offset(log(t))</code> tem <strong>coeficiente fixado em 1</strong> (não estimado) e deve constar também no <strong>modelo nulo</strong> (<code>y ~ 1 + offset(log(t))</code>). Para testar se $\ln(t_i)$ deve ser offset, ajusta-se $\theta\ln(t_i)$ livre e testa-se <strong>$H_0: \theta = 1$</strong>.</li>
-            <li><strong>Por que $z$ de Wald individual NÃO testa interação (nem fator multicategórico):</strong> Cada $z$ de Wald testa apenas <em>uma</em> dummy contra a referência (depende da escolha da referência, sofre com comparações múltiplas e perde poder — ex.: na Q3, 3 das 4 interações deram $p > 0{,}05$ isoladamente!). Para testar a interação formalmente, usa-se o <strong>TRV conjunto</strong> (<code>anova(sem_inter, com_inter, test="Chisq")</code>), que é invariante à referência e testa todos os termos simultaneamente ($\Delta D = 12{,}13$, $4$ g.l., $p = 0{,}0164$).</li>
-            <li><strong>IRR com Interação &amp; Alerta do Modelo Saturado (Padrão Rose):</strong> (1) Efeito de fumar por idade: $\exp(\hat{\beta}_{\text{fum}} + \hat{\beta}_{\text{inter}})$ ($5{,}74 \to 2{,}14 \to 1{,}47 \to 1{,}36 \to 0{,}90$, cautela por <em>sobrevivência seletiva</em> e menor $n$ em idosos); (2) Efeito da idade entre fumantes: $\exp(\hat{\beta}_{\text{idade}} + \hat{\beta}_{\text{inter}})$; (3) <strong>Pegadinha do Saturado:</strong> $D \approx 0$ em $0$ g.l. apenas reproduz perfeitamente os dados (10 parâmetros para 10 caselas) — <strong>não confundir isso com prova de que o modelo é adequado para explicar ou predizer!</strong></li>
+            <li><strong>Por que existe o Offset?</strong> Quando as unidades têm exposições $t_i$ diferentes (população sob risco, pessoa-tempo, horas), modelar a contagem bruta $Y_i$ confunde risco real com tamanho do grupo. Modelamos a <strong>taxa</strong> $\lambda_i = \mu_i/t_i$: $\ln(\mu_i/t_i) = x_i^T\beta \iff \ln(\mu_i) = x_i^T\beta + 1\cdot\ln(t_i)$. Assim, <code>offset(log(t))</code> tem <strong>coeficiente fixado em 1</strong> (não é estimado e <strong>não consome grau de liberdade</strong>), garantindo $\mu_i \propto t_i$. Para testar se $\ln(t_i)$ deve mesmo ser offset, ajusta-se $\theta\ln(t_i)$ livre e testa-se <strong>$H_0: \theta = 1$</strong> (não rejeitar confirma taxa constante).</li>
+            <li><strong>IRR (<em>Incidence Rate Ratio</em>) e Significância Global:</strong> $\exp(\hat{\beta}_j)$ mede razão de taxas por pessoa-tempo (ex.: <em>"médicos fumantes apresentam taxa de mortalidade estimada ~42,5% maior que não fumantes, considerando o mesmo grupo etário"</em>). A <strong>significância global dos preditores</strong> compara a <strong>Deviance Nula</strong> (modelo apenas com intercepto + <code>offset</code>) com a <strong>Deviance Residual</strong> ($\Delta D = D_{\text{nula}} - D_{\text{res}}$).</li>
+            <li><strong>Por que o $Z$ de Wald isolado NÃO testa interação global (teoria da Rose — Resolução Q3)!</strong> Cada estatística $Z$ de Wald testa apenas <em>um nível específico contra a categoria de referência</em> (mudar a referência muda todos os p-valores individuais!), sofre com múltiplas comparações e <strong>ignora a covariância conjunta</strong> entre os termos da interação — por isso, mesmo quando 3 de 4 termos têm $p > 0{,}05$ isoladamente, o <strong>TRV / ANODEV</strong> (<code>anova(mod_sem_inter, mod_com_inter, test="Chisq")</code>) testa conjuntamente $H_0: \beta_{\text{int},1} = \dots = \beta_{\text{int},k} = 0$ (invariante à referência) e confirma a interação ($p = 0{,}0164$).</li>
+            <li><strong>IRR com interação &amp; Cautela Epidemiológica:</strong> Calcula-se por estrato via $\widehat{\text{IRR}}_k = \exp(\hat{\beta}_{\text{principal}} + \hat{\beta}_{\text{interação}_k})$ (ex.: cai de $5{,}74$ em 35–44 anos até $0{,}90$ em 75–84 anos). <em>Cautela da Rose:</em> nas faixas mais idosas o nº de observados cai muito (menor precisão) e ocorre <strong>sobrevivência seletiva</strong>, não podendo atribuir a queda exclusivamente à modificação do efeito do fumo.</li>
+            <li><strong>Armadilha do Modelo Saturado ($0$ g.l., Deviance $\approx 0$):</strong> <em>"Não devemos confundir o fato de o modelo com interação reproduzir perfeitamente os dados (modelo saturado) com a demonstração de que ele é um modelo adequado para explicar ou predizer."</em> Sem g.l. residuais, não há como testar bondade de ajuste!</li>
             <li><strong>Modelos Log-Lineares (Tabelas $I \times J$):</strong> não distinguem resposta de explicativa; as observações são as contagens das caselas (3 esquemas equivalentes: Poisson, Multinomial, Binomial/Produto de Multinomiais). <strong>Teste de independência:</strong> TRV entre <code>y ~ A + B</code> (independência) e <code>y ~ A * B</code> (saturado). Se $p > 0{,}05$ (ex.: Agresti $p=0{,}687$; IME-USP $p=0{,}126$), não rejeita independência; se rejeitar, $\exp(\hat{\mu}_{ij}^{AB})$ é a <strong>OR</strong>.</li>
           </ul>
         </div>
@@ -1153,28 +1155,28 @@
         exp: 'Com interação significativa, soma-se o efeito principal e o termo de interação na escala log antes de exponenciar: $\\widehat{\\text{IRR}}_{6\\text{--}10} = \\exp(1{,}10 - 0{,}80) = 1{,}35$.'
       },
       {
-        cat: 'cont', diff: 'dificil', tag: 'Contagem · Resíduos na Poisson (Caso yᵢ = 0)',
-        stem: 'Qual resíduo é um dos MAIS indicados para detectar heterogeneidade e outliers na Regressão de Poisson, e como ele se simplifica quando $y_i = 0$?',
+        cat: 'cont', diff: 'dificil', tag: 'Taxas · Por que Z de Wald NÃO Testa Interação Global?',
+        stem: 'Em uma Regressão de Poisson para taxa de acidentes (com <code>offset</code>) envolvendo <code>Turno</code> (Noturno vs Diurno) e <code>Setor</code> ($5$ setores $\\rightarrow 4$ termos de interação), três dos quatro termos de interação tiveram $p > 0{,}05$ no teste $Z$ de Wald do <code>summary()</code>, mas <code>anova(mod_sem_inter, mod_com_inter, test="Chisq")</code> retornou $p = 0{,}014$. Por que NÃO devemos usar os $Z$ de Wald isolados para decidir sobre a interação?',
         opts: [
-          'Componente do desvio padronizado (e Anscombe); para $y_i = 0$, $t_{D_i} = -\\dfrac{\\sqrt{2\\hat{\\mu}_i}}{\\sqrt{1 - h_{ii}}}$.',
-          'Resíduo ordinário; para $y_i = 0$, vale $-\\hat{\\mu}_i$.',
-          'Resíduo de Pearson simples; para $y_i = 0$, vale $0$.',
-          'Resíduo de Hosmer-Lemeshow.'
+          'Porque cada $Z$ de Wald testa apenas 1 nível contra a categoria de referência (mudando se trocarmos a referência) e ignora a covariância conjunta entre os termos; o teste formal da interação exige o TRV (ANODEV) testando conjuntamente $H_0: \\beta_{\\text{int},1} = \\dots = \\beta_{\\text{int},4} = 0$.',
+          'Porque o teste $Z$ de Wald não existe para modelos de Poisson.',
+          'Porque basta 1 termo de interação ter $p > 0{,}05$ para descartar toda a interação.',
+          'Porque o <code>summary()</code> da Poisson usa distribuição $t$ em vez de Normal.'
         ],
         ans: 0,
-        exp: 'Aula 21 (Slides 11–12): Componente do desvio padronizado e Anscombe são os mais indicados. Para $y_i = 0$, $y_i\\ln(y_i/\\hat{\\mu}_i) \\to 0$, restando $-\\sqrt{2\\hat{\\mu}_i}/\\sqrt{1-h_{ii}}$.'
+        exp: 'Ponto teórico-chave da Profa. Rose: os $Z$ individuais são apenas indícios parciais dependentes da categoria de referência e sofrem com múltiplas comparações. Testar se há efeito diferencial (interação) exige testar conjuntamente todos os termos via TRV (<code>anova(..., test="Chisq")</code>).'
       },
       {
-        cat: 'cont', diff: 'dificil', tag: 'Taxas · Por que Wald Individual Não Testa Interação + Saturado',
-        stem: 'Em um modelo de Poisson com <code>offset(log(pop))</code> para taxas em $10$ estratos ($5$ faixas etárias $\\times\\; 2$ grupos de exposição), ao incluir a interação ($4$ termos), 3 dos 4 testes $z$ de Wald individuais deram $p > 0{,}05$, mas o TRV conjunto deu $\\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}016$) e o modelo com interação ficou com $D \\approx 0$ em $0$ g.l. Qual afirmação está TOTALMENTE CORRETA?',
+        cat: 'cont', diff: 'dificil', tag: 'Taxas · Armadilha do Modelo Saturado (0 g.l.)',
+        stem: 'Em uma tabela agregada de taxas com $10$ caselas ($5$ faixas etárias $\\times\\; 2$ grupos de exposição), o modelo de Poisson com interação estima $10$ parâmetros e produz <code>Residual deviance = 2.2e-14 on 0 degrees of freedom</code>. O que podemos concluir sobre a qualidade global do ajuste desse modelo?',
         opts: [
-          'Não se deve usar $z$ de Wald isolado como teste global da interação (depende da referência, dilui poder e gera múltiplas comparações — vale o TRV conjunto, $p = 0{,}016$); além disso, $D \\approx 0$ em $0$ g.l. é apenas consequência de o modelo ser saturado e NÃO prova adequação para explicar ou predizer.',
-          'Como 3 dos 4 termos tiveram $p > 0{,}05$ no teste de Wald, deve-se descartar a interação e ignorar o TRV.',
-          'Como o modelo com interação teve $D \\approx 0$, está matematicamente provado que ele é o modelo ideal para predizer novas observações.',
-          'Deve-se retirar o <code>offset(log(pop))</code> para ganhar graus de liberdade.'
+          'O modelo com interação é saturado ($0$ g.l.): ele apenas reproduz exatamente os dados observados, mas isso NÃO demonstra que é um modelo adequado para explicar ou predizer o fenômeno.',
+          'Como a deviance residual é praticamente zero, fica provado estatisticamente que o modelo tem poder preditivo perfeito em novas amostras.',
+          'Deviance igual a zero prova que há subdispersão severa e exige COM-Poisson.',
+          'O modelo com interação é inválido porque <code>offset</code> não pode ser usado com interação.'
         ],
         ans: 0,
-        exp: 'Dois pontos cruciais da Profa. Rose: (1) Interação com múltiplos termos deve ser testada conjuntamente pelo TRV (<code>anova(..., test="Chisq")</code>), nunca pelos $z$ de Wald isolados; (2) Um modelo saturado ($0$ g.l., $D = 0$) sempre reproduz os dados perfeitamente, o que NÃO demonstra que ele seja adequado para explicar ou predizer.'
+        exp: 'Palavras literais da Profa. Rose (Resolução Q3, p. 4): "não devemos confundir o fato de o modelo com interação reproduzir perfeitamente os dados com a demonstração de que ele é um modelo adequado para explicar ou predizer." Com $0$ g.l. não há teste de bondade de ajuste!'
       },
 
       // ==================== SUPERDISPERSÃO (10: 3 Fácil, 4 Média, 3 Difícil) ====================

@@ -17,7 +17,7 @@
     </div>
     <div class="nav-right">
       <button class="nav-btn" id="btnPrev">← Anterior</button>
-      <span class="nav-counter" id="navCounter">1 / 14</span>
+      <span class="nav-counter" id="navCounter">1 / 15</span>
       <button class="nav-btn" id="btnNext">Próximo →</button>
       <button class="nav-btn" id="btnOverview">Ver Todos</button>
       <button class="nav-btn" onclick="window.print()">PDF</button>
@@ -75,7 +75,7 @@
             </tbody>
           </table>
         </div>
-        <div class="s-foot"><span>Contagem · Panorama Geral</span><span>2 / 14</span></div>
+        <div class="s-foot"><span>Contagem · Panorama Geral</span><span>2 / 15</span></div>
       </section>
 
       <!-- SLIDE 3: POISSON NA FAMÍLIA EXPONENCIAL -->
@@ -107,7 +107,7 @@
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Contagem · Estrutura Matemática</span><span>3 / 14</span></div>
+        <div class="s-foot"><span>Contagem · Estrutura Matemática</span><span>3 / 15</span></div>
       </section>
 
       <!-- SLIDE 4: INTERPRETAÇÃO MULTIPLICATIVA -->
@@ -142,7 +142,7 @@
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Na escala $\ln\mu$, o efeito é aditivo ($\pm\beta_j$); na escala de $\mu$, é sempre multiplicativo!</span><span>4 / 14</span></div>
+        <div class="s-foot"><span>Na escala $\ln\mu$, o efeito é aditivo ($\pm\beta_j$); na escala de $\mu$, é sempre multiplicativo!</span><span>4 / 15</span></div>
       </section>
 
       <!-- SLIDE 5: BONDADE DE AJUSTE -->
@@ -176,7 +176,7 @@
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Pseudo-$R^2$ no R: <code>pscl::pR2(modelo)</code> (McFadden, r2ML, r2CU)</span><span>5 / 14</span></div>
+        <div class="s-foot"><span>Pseudo-$R^2$ no R: <code>pscl::pR2(modelo)</code> (McFadden, r2ML, r2CU)</span><span>5 / 15</span></div>
       </section>
 
       <!-- SLIDE 6: RESÍDUOS NA POISSON -->
@@ -214,7 +214,7 @@
             </tbody>
           </table>
         </div>
-        <div class="s-foot"><span>Contagem · Resíduos</span><span>6 / 14</span></div>
+        <div class="s-foot"><span>Contagem · Resíduos</span><span>6 / 15</span></div>
       </section>
 
       <!-- SLIDE 7: BACTÉRIAS NORMAL VS POISSON (SVG) -->
@@ -260,40 +260,39 @@
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Contagem · Superioridade do MLG Poisson</span><span>7 / 14</span></div>
+        <div class="s-foot"><span>Contagem · Superioridade do MLG Poisson</span><span>7 / 15</span></div>
       </section>
 
       <!-- SLIDE 8: TAXAS E OFFSET -->
       <section class="slide">
         <div>
-          <div class="s-kicker">07 · Modelagem de Taxas (Aula 21, Slides 17–19 e 26)</div>
-          <h1 class="s-title">O Termo <em>Offset</em>, Pessoa-Tempo e Razão de Taxas (IRR)</h1>
+          <div class="s-kicker">07 · Modelagem de Taxas (Aula 21 + Padrão Q3 Rose)</div>
+          <h1 class="s-title">Por que Usar <em>Offset</em>? Dedução, Papel Matemático e Teste $H_0: \theta = 1$</h1>
         </div>
         <div class="s-body">
           <div class="math-hero">
-            $$\ln\!\left(\frac{\mu_i}{t_i}\right) = x_i^T\beta \quad \Longleftrightarrow \quad \ln(\mu_i) = x_i^T\beta + \underbrace{\ln(t_i)}_{\text{offset (coef. fixo = 1)}}$$
+            $$\ln\!\left(\frac{\mu_i}{t_i}\right) = x_i^T\beta \quad \Longleftrightarrow \quad \ln(\mu_i) = x_i^T\beta + \underbrace{1 \cdot \ln(t_i)}_{\text{offset (coef. fixo = 1)}}$$
           </div>
           <div class="cols-2">
             <div>
-              <div class="sec-h">Regras do Offset (Palavras da Rose)</div>
+              <div class="sec-h">Por que o Offset é Indispensável?</div>
               <ul class="list">
-                <li>Usado quando as unidades têm <strong>diferentes exposições $t_i$</strong> (dias fora do hospital, população sob risco, horas de máquina).</li>
-                <li>O termo <code>offset(log(t))</code> tem <strong>coeficiente fixado em 1</strong> (não é estimado).</li>
-                <li><strong>Interpretação:</strong> $\exp(\hat{\beta}_j) = \mathbf{IRR}$ (<em>Incidence Rate Ratio</em> — razão de taxas de incidência).</li>
+                <li><strong>Problema:</strong> se uma faixa tem $52.407$ pessoas-ano e outra tem $1.462$, comparar contagens brutas confunde <strong>risco real</strong> com <strong>tamanho da exposição $t_i$</strong>.</li>
+                <li><strong>Mecanismo:</strong> <code>offset(log(t))</code> entra com <strong>coeficiente fixo $= 1$</strong> (não é estimado e <strong>não consome g.l.</strong>), garantindo que $\mu_i = t_i\exp(x_i^T\beta)$ seja proporcional à exposição.</li>
+                <li><strong>Interpretação:</strong> $\exp(\hat{\beta}_j) = \mathbf{IRR}$ (razão de taxas de incidência por pessoa-tempo).</li>
               </ul>
             </div>
             <div>
-              <div class="sec-h warn">Como Testar se $\ln(t_i)$ Deve Ser Offset?</div>
+              <div class="sec-h warn">Offset vs. Covariável Comum ($H_0: \theta = 1$)</div>
               <div class="callout warn">
-                Inclua $\ln(t_i)$ como covariável livre:
-                $$\ln(\mu_i) = \theta\ln(t_i) + x_i^T\beta$$
-                e teste <strong>$H_0: \theta = 1$ vs $H_1: \theta \neq 1$</strong>.<br/>
-                Não rejeitar $H_0$ confirma que $\ln(t_i)$ entra como <em>offset</em> (taxa constante / tempos exponenciais).
+                <strong>Como testar se $\ln(t_i)$ deve mesmo ser offset?</strong><br/>
+                Ajuste $\ln(\mu_i) = \theta\ln(t_i) + x_i^T\beta$ (com $\theta$ livre) e teste <strong>$H_0: \theta = 1$ vs $H_1: \theta \neq 1$</strong>.<br/><br/>
+                Não rejeitar $H_0$ confirma que o número de eventos cresce proporcionalmente a $t_i$ (taxa constante / tempos exponenciais) $\Rightarrow$ manter como <em>offset</em>!
               </div>
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Contagem · Taxas e Offset</span><span>8 / 14</span></div>
+        <div class="s-foot"><span>O modelo nulo com offset é <code>y ~ 1 + offset(log(t))</code> — nunca esqueça o offset ao testar significância global!</span><span>8 / 15</span></div>
       </section>
 
       <!-- SLIDE 9: SAÍDA DINAMARCA -->
@@ -327,7 +326,7 @@ Residual deviance: 23.447 on 15 df | AIC: 137.84</pre>
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Contagem · Taxas com Offset no R</span><span>9 / 14</span></div>
+        <div class="s-foot"><span>Contagem · Taxas com Offset no R</span><span>9 / 15</span></div>
       </section>
 
       <!-- SLIDE 10: IRR COM INTERAÇÃO (MÉDICOS) -->
@@ -370,17 +369,52 @@ Residual deviance: 23.447 on 15 df | AIC: 137.84</pre>
               <div class="fig-cap">Razão de taxas (IRR) de mortalidade coronariana (Fumantes vs Não-Fumantes) por faixa etária.</div>
             </div>
             <div>
-              <div class="sec-h">Cálculo na Mão &amp; Padrão Oficial da Rose</div>
+              <div class="sec-h">Cálculo na Mão &amp; Lições da Q3</div>
               <ul class="list">
-                <li><strong>NUNCA usar $z$ de Wald individual p/ interação!</strong> 3 dos 4 termos individuais tiveram $p > 0{,}05$ (dependem da referência e perdem poder). Use o <strong>TRV conjunto</strong>: $\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}0164$).</li>
-                <li><strong>Fórmula por estrato:</strong> Fumantes vs Não: $\exp(\hat{\beta}_{\text{fum}} + \hat{\beta}_{\text{inter}})$. Idade entre fumantes: $\exp(\hat{\beta}_{\text{idade}} + \hat{\beta}_{\text{inter}})$ ($31{,}4\times$ em 75–84).</li>
-                <li><strong>Cautela (p. 3):</strong> $n$ cai nas idades altas + <strong>sobrevivência seletiva</strong>.</li>
-                <li><strong>Pegadinha do Saturado (p. 4):</strong> $D \approx 0$ em $0$ g.l. reproduz os dados, mas <strong>NÃO prova</strong> que o modelo é adequado para explicar/predizer!</li>
+                <li><strong>TRV da interação:</strong> $\Delta D = 12{,}13$ ($4$ g.l., $p = 0{,}0164$) $\Rightarrow$ interação significativa!</li>
+                <li><strong>Fórmula por estrato $k$:</strong><br/>$\widehat{\text{IRR}}_k = \exp\!\left(\hat{\beta}_{\text{fumante}} + \hat{\beta}_{\text{fumante:idade}_k}\right)$.</li>
+                <li><strong>Por que o modelo aditivo ajustou mal?</strong> Sua Deviance ($12{,}13$, $p=0{,}016$) e Pearson ($11{,}16$, $p=0{,}025$) rejeitaram bom ajuste justamente por <strong>omitir a interação</strong>!</li>
               </ul>
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Na Q3d, significância global compara <code>mortes ~ 1 + offset(log(pop))</code> vs modelo completo.</span><span>10 / 14</span></div>
+        <div class="s-foot"><span>Na Q3d, significância global compara <code>mortes ~ 1 + offset(log(pop))</code> vs modelo completo.</span><span>10 / 15</span></div>
+      </section>
+
+      <!-- SLIDE 11 (NOVO): WALD VS TRV NA INTERAÇÃO + MODELO SATURADO -->
+      <section class="slide">
+        <div>
+          <div class="s-kicker">09B · Teoria Crítica da Profa. Rose (Resolução Q3)</div>
+          <h1 class="s-title">Por que $Z$ de Wald NÃO Testa Interação? &amp; A Armadilha do Modelo Saturado</h1>
+        </div>
+        <div class="s-body">
+          <div class="cols-2">
+            <div>
+              <div class="sec-h bad">1) Por que $Z$ de Wald isolado é fraco indício?</div>
+              <div class="rose-quote" style="margin-bottom:10px;">
+                "É importante <strong>não interpretar os coeficientes de interação isoladamente como um teste global</strong> da influência da idade. Precisamos testar conjuntamente usando o <strong>teste da RV</strong>."
+                <span class="who">Profa. Rose — Resolução Q3 (p. 2)</span>
+              </div>
+              <ul class="list">
+                <li><strong>Depende da referência:</strong> cada $Z$ testa só 1 nível contra a categoria basal (`35–44`); trocar a referência altera todos os p-valores individuais!</li>
+                <li><strong>Ignora covariância conjunta:</strong> testar vários $Z$ separados infla Erro Tipo I e perde poder (na Q3, 3 de 4 termos tinham $p > 0{,}05$ isolados, mas o TRV conjunto deu $p = 0{,}0164$!).</li>
+                <li><strong>Solução:</strong> usar <strong>TRV / ANODEV</strong> testando $H_0: \beta_{\text{int},1} = \dots = \beta_{\text{int},k} = 0$ (invariante à referência).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sec-h warn">2) Modelo Saturado (0 g.l.) &amp; Cautela Epidemiológica</div>
+              <div class="rose-quote" style="margin-bottom:10px;">
+                "<strong>Não devemos confundir</strong> o fato de o modelo com interação reproduzir perfeitamente os dados ($D \approx 0$, $0$ g.l.) com a demonstração de que ele é um modelo adequado para explicar ou predizer."
+                <span class="who">Profa. Rose — Resolução Q3 (p. 4)</span>
+              </div>
+              <ul class="list">
+                <li><strong>Modelo saturado</strong> tem nº de parâmetros = nº de caselas ($0$ g.l.): ele apenas <em>interpola</em> os dados observados, sem graus de liberdade para testar bondade de ajuste!</li>
+                <li><strong>Cautela na interpretação (p. 3):</strong> em faixas etárias altas, o nº de indivíduos cai muito (menor precisão) e ocorre <strong>sobrevivência seletiva</strong> — não atribuir a queda da IRR só à modificação do efeito do fumo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Significância global: $\Delta D = D_{\text{nula}} - D_{\text{res}}$ (sem inter.: $935{,}07 - 12{,}13 = 922{,}94$, 5 gl; com inter.: $935{,}07$, 9 gl).</span><span>11 / 15</span></div>
       </section>
 
       <!-- SLIDE 11: MODELOS LOG-LINEARES CONCEITO -->
@@ -413,7 +447,7 @@ Residual deviance: 23.447 on 15 df | AIC: 137.84</pre>
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Contagem · Modelos Log-Lineares</span><span>11 / 14</span></div>
+        <div class="s-foot"><span>Contagem · Modelos Log-Lineares</span><span>12 / 15</span></div>
       </section>
 
       <!-- SLIDE 12: LOG-LINEAR SAÍDA -->
@@ -444,7 +478,7 @@ AIC(mod.0, mod.1) # mod.0 = 35.41 | mod.1 = 37.25</pre>
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Contagem · Teste de Independência</span><span>12 / 14</span></div>
+        <div class="s-foot"><span>Contagem · Teste de Independência</span><span>13 / 15</span></div>
       </section>
 
       <!-- SLIDE 13: DIAGNÓSTICO E INFLUENTES -->
@@ -474,7 +508,7 @@ AIC(mod.0, mod.1) # mod.0 = 35.41 | mod.1 = 37.25</pre>
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Contagem · Diagnóstico de Influência</span><span>13 / 14</span></div>
+        <div class="s-foot"><span>Contagem · Diagnóstico de Influência</span><span>14 / 15</span></div>
       </section>
 
       <!-- SLIDE 14: PASSO A PASSO -->
@@ -517,7 +551,7 @@ AIC(mod.0, mod.1) # mod.0 = 35.41 | mod.1 = 37.25</pre>
             </div>
           </div>
         </div>
-        <div class="s-foot"><span>Fim do Bloco 03 — Próximo: 04 · Superdispersão</span><span>14 / 14</span></div>
+        <div class="s-foot"><span>Fim do Bloco 03 — Próximo: 04 · Superdispersão</span><span>15 / 15</span></div>
       </section>
 
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
