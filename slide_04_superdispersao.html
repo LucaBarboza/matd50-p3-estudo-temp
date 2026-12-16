@@ -276,29 +276,27 @@ dispersiontest(mod)
         <div class="s-foot"><span>Superdispersão · Exemplo Rotifers</span><span>8 / 14</span></div>
       </section>
 
-      <!-- SLIDE 9: TABELA GUIA CONTAGENS -->
+      <!-- SLIDE 9: MODELOS APROFUNDADOS EM CONTAGENS -->
       <section class="slide">
         <div>
-          <div class="s-kicker">08 · Superdispersão em Dados de Contagem (Aula 23, Slide 8)</div>
-          <h1 class="s-title">Tabela Guia Definitiva para Escolha do Modelo em Contagens</h1>
+          <div class="s-kicker">08 · Superdispersão em Dados de Contagem (Aula 23)</div>
+          <h1 class="s-title">Modelos de Contagem Aprofundados pela Profa. Rose</h1>
         </div>
         <div class="s-body">
           <table class="clean">
             <thead>
-              <tr><th>Situação / Característica nos Dados</th><th>Modelo Recomendado</th><th>Função / Pacote no R</th></tr>
+              <tr><th>Situação nos Dados</th><th>Modelo Aprofundado</th><th>Estrutura de Variância / R</th></tr>
             </thead>
             <tbody>
-              <tr><td>Equidispersão ($\text{Var} \approx \text{Média}$)</td><td><strong>Poisson</strong></td><td><code>glm(..., family = poisson)</code></td></tr>
-              <tr><td>Superdispersão leve</td><td><strong>Quasi-Poisson</strong></td><td><code>glm(..., family = quasipoisson)</code></td></tr>
-              <tr><td>Heterogeneidade entre unidades</td><td><strong>Binomial Negativa (NB2)</strong></td><td><code>MASS::glm.nb(...)</code></td></tr>
-              <tr><td>Excesso de zeros (<em>Zero-Inflation</em>)</td><td><strong>ZIP</strong></td><td><code>pscl::zeroinfl(..., dist="poisson")</code></td></tr>
-              <tr><td>Superdispersão + excesso de zeros</td><td><strong>ZINB</strong></td><td><code>pscl::zeroinfl(..., dist="negbin")</code></td></tr>
-              <tr><td>Estrutura hierárquica / clusters</td><td><strong>Poisson GLMM</strong> (Poisson-Normal)</td><td><code>lme4::glmer(..., family = poisson)</code></td></tr>
-              <tr><td>Superdispersão muito forte</td><td><strong>Poisson-Lognormal / PIG</strong></td><td><code>gamlss</code> / GLMM</td></tr>
-              <tr><td>Subdispersão ($\text{Var} < \text{Média}$)</td><td><strong>COM-Poisson</strong></td><td><code>COMPoissonReg</code> / <code>glmmTMB</code></td></tr>
-              <tr><td>Processos distintos para $y=0$ e $y>0$</td><td><strong>Hurdle</strong></td><td><code>pscl::hurdle(...)</code></td></tr>
+              <tr><td>Equidispersão ($\text{Var} \approx \text{Média}$)</td><td><strong>Poisson</strong></td><td>$V(Y) = \mu$, $\phi = 1$ · <code>glm(..., poisson)</code></td></tr>
+              <tr><td>Superdispersão leve</td><td><strong>Quasi-Poisson</strong></td><td>$V(Y) = \phi\mu$ (linear); $\hat{\beta}$ igual, $SE \times \sqrt{\tilde{\phi}}$, sem AIC · <code>quasipoisson</code></td></tr>
+              <tr><td>Heterogeneidade / Superdispersão forte</td><td><strong>Binomial Negativa (NB2)</strong></td><td>Mistura Poisson-Gama; $V(Y) = \mu + \mu^2/\phi$ (quadrática); tem AIC · <code>MASS::glm.nb</code></td></tr>
+              <tr><td>Dois estágios / Clusters (efeito aleatório)</td><td><strong>Poisson-Normal (GLMM)</strong></td><td>$\ln\mu_i = X\beta + \sigma Z_i$, $Z_i \sim N(0,1)$ · <code>lme4::glmer(..., poisson)</code></td></tr>
             </tbody>
           </table>
+          <div class="callout">
+            <strong>Citados apenas de passagem no Slide 8 (sem contas em aula):</strong> ZIP/ZINB (excesso de zeros), Hurdle (processos distintos para $0$ e $>0$), COM-Poisson (subdispersão, $\text{Var} < \text{Média}$) e Poisson-Lognormal / PIG.
+          </div>
         </div>
         <div class="s-foot"><span>Nota da Rose (Slide 46): superdispersão e excesso de zeros às vezes produzem ajustes semelhantes; métodos Bayesianos também são usados.</span><span>9 / 14</span></div>
       </section>

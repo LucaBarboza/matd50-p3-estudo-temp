@@ -720,9 +720,9 @@
                 <td>Mistura Poisson-Gama; ligação log (mesma RM/IRR da Poisson); <strong>tem AIC</strong>. <strong>Pegadinha:</strong> <code>Theta</code> $= 1/\alpha$ — <strong>quanto MAIOR Theta, mais perto da Poisson!</strong></td>
               </tr>
               <tr>
-                <td><strong>ZIP / ZINB / Hurdle / COM-Poisson</strong></td>
-                <td>Especializados em contagem</td>
-                <td><strong>ZIP</strong> (só zeros) | <strong>ZINB</strong> (zeros + superdisp.) | <strong>Hurdle</strong> (processos distintos 0 vs $>0$) | <strong>COM-Poisson</strong> (subdispersão, $\text{Var} < \text{Média}$).</td>
+                <td><strong>Poisson-Normal / GLMM</strong> (<code>glmer</code>)</td>
+                <td>$\ln\mu_i = X\beta + \sigma Z_i$, $Z_i \sim N(0,1)$</td>
+                <td>Modelo em dois estágios para contagens com efeito aleatório / estrutura hierárquica; estimação por Quadratura Gaussiana / pseudo-verossimilhança.</td>
               </tr>
             </tbody>
           </table>
@@ -763,7 +763,7 @@
             <li><strong>6) Por que na Quase-Verossimilhança os testes mudam de $z / \chi^2$ para $t / F$?</strong> Na Binomial/Poisson nominal, $\phi = 1$ é conhecido; na Quasi, $\phi$ passa a ser <em>estimado</em> a partir dos dados ($\tilde{\phi}$), introduzindo incerteza adicional na escala — exigindo $t_{n-p}$ individualmente e Teste $F$ na ANODEV ($F_0 = \frac{(D_m - D_q)/(q-m)}{\tilde{\phi}}$).</li>
             <li><strong>7) Por que na Binomial Negativa (NB2) usamos ligação <code>log</code> em vez da ligação canônica?</strong> A ligação canônica da BN é $\ln\!\left(\frac{\mu\alpha}{1+\mu\alpha}\right)$, que depende do parâmetro desconhecido $\alpha$ e destrói a interpretação simples. A ligação <code>log</code> preserva exatamente a interpretação multiplicativa ($\exp(\hat{\beta})$ = RM / IRR) e permite comparação direta com a Poisson.</li>
             <li><strong>8) Por que no GLMM (Logístico-Normal) os coeficientes costumam ser maiores em módulo que na Beta-Binomial?</strong> Pela não-linearidade do logito: no GLMM, $\exp(\hat{\beta})$ é a OR <strong>condicional</strong> ao efeito aleatório $\delta_i$ fixo (<em>subject-specific</em>); ao integrar sobre $\delta_i$ para obter o efeito <strong>marginal</strong> (populacional, como na Beta-Binomial), a curva sigmoidal se achata em direção a zero.</li>
-            <li><strong>9) Qual a diferença conceitual entre modelos ZIP/ZINB e modelos Hurdle?</strong> Em <strong>ZIP/ZINB</strong> existem <em>dois tipos de zero</em> (zeros estruturais "certos" + zeros aleatórios vindos da Poisson/BN). No <strong>Hurdle (barreira)</strong>, todos os zeros vêm de um único processo binário ($Y=0$ vs $Y>0$) e as contagens positivas seguem uma distribuição <em>truncada em zero</em> ($Y \mid Y > 0$).</li>
+            <li><strong>9) Por que ao migrar da Poisson para a Binomial Negativa o $\hat{\beta}$ quase não muda, mas o $SE$ dispara e $\chi^2/\text{gl}$ cai para $\approx 1$?</strong> Porque ambas usam a mesma estrutura de média ($\ln\mu = X\beta$), mantendo a estimativa pontual consistente; porém a BN acrescenta o termo quadrático $\mu^2/\phi$ na variância, absorvendo a heterogeneidade extra — o que corrige a falsa precisão dos erros-padrão e valida os testes e o envelope simulado.</li>
             <li><strong>10) Por que transformar a covariável ($\log_2(\text{Dose})$) é totalmente diferente de transformar a resposta ($\sqrt{Y}$ ou $\ln Y$)?</strong> Transformar $X$ mantém a distribuição exata e a escala original de $Y$. Já transformar $Y$ no modelo linear clássico modela $E[g(Y)]$ em vez de $g(E[Y])$: pela desigualdade de Jensen ($E[g(Y)] \neq g(E[Y])$), voltar à escala original introduz viés, além de falhar quando há zeros ($y=0$).</li>
           </ul>
         </div>
@@ -1365,16 +1365,17 @@ Hibrido      0.2100      0.2500       0.2000         0.2500</pre>
         exp: 'No <code>MASS::glm.nb()</code>, <code>Theta</code> é o inverso de $\\alpha$ ($V(Y) = \\mu + \\mu^2/\\text{Theta}$). Aqui $\\alpha = 1/4 = 0{,}25$. Quanto maior <code>Theta</code>, mais perto da Poisson!'
       },
       {
-        cat: 'super', diff: 'media', tag: 'Superdispersão · Escolha do Modelo em Contagens',
-        stem: 'Escolha o modelo mais indicado para cada cenário: (I) Nº de cáries em escolares com $65\\%$ de zeros e forte variabilidade nas contagens positivas; (II) Nº de filhos em casais onde a variância observada é MENOR que a média; (III) Decisão de contratar seguro ($0$ vs $>0$) e nº de sinistros entre segurados (processos distintos).',
+        cat: 'super', diff: 'media', tag: 'Superdispersão · Comparando Poisson vs Binomial Negativa',
+        stem: 'Um estudo comparou o número diário de chamados de emergência em $80$ dias antes ($X = 0$) e depois ($X = 1$) de uma campanha preventiva, obtendo os resultados abaixo. Qual conclusão está CORRETA?',
+        code: `Poisson:   beta_X = -0.357 (SE = 0.042, p < 0.001) | Dev = 248.6 (78 df) | AIC = 692.1\nBin. Neg.: beta_X = -0.357 (SE = 0.088, p < 0.001) | Dev =  81.2 (78 df) | AIC = 558.4\n[exp(-0.357) = 0.700]`,
         opts: [
-          '(I) ZINB; (II) COM-Poisson; (III) Hurdle.',
-          '(I) ZIP; (II) Quasi-Poisson; (III) Binomial Negativa.',
-          '(I) Hurdle; (II) Binomial Negativa; (III) ZINB.',
-          '(I) Beta-Binomial; (II) COM-Poisson; (III) ZIP.'
+          'A Poisson subestimou o erro-padrão em mais de $2\\times$ ($D/\\text{gl} = 3{,}19$); a Binomial Negativa controla a superdispersão ($D/\\text{gl} = 1{,}04$, AIC $133{,}7$ pontos menor) e confirma redução média de $30\\%$ nos chamados após a campanha.',
+          'Os dois modelos são equivalentes porque $\\hat{\\beta}_X = -0{,}357$ foi idêntico em ambos.',
+          'A redução média foi de $70\\%$ porque $\\exp(-0{,}357) = 0{,}700$.',
+          'Deve-se preferir a Poisson porque tem erro-padrão menor ($0{,}042 < 0{,}088$).'
         ],
         ans: 0,
-        exp: 'Aula 23 (Slide 8): Superdispersão + zeros $\\rightarrow$ ZINB; Subdispersão $\\rightarrow$ COM-Poisson; Processos distintos para $0$ e $>0$ $\\rightarrow$ Hurdle.'
+        exp: 'A Poisson com superdispersão ($D/\\text{gl} = 3{,}19$) produz falsa precisão (SE subestimado). A Binomial Negativa ajusta a dispersão ($D/\\text{gl} \\approx 1$, AIC muito menor) e mantém a interpretação multiplicativa: $1 - 0{,}700 = 30\\%$ de redução média.'
       },
       {
         cat: 'super', diff: 'dificil', tag: 'Superdispersão · Beta-Binomial, Worm Plot & GLMM',
