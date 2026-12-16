@@ -1513,10 +1513,19 @@ Hibrido      0.2100      0.2500       0.2000         0.2500</pre>
       return optOrders[gid];
     }
 
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
     function loadQuiz() {
       filtered = QUESTIONS.map((q, i) => ({ ...q, gid: i }))
                           .filter(q => (activeCat === 'all' || q.cat === activeCat) &&
                                        (activeDiff === 'all' || q.diff === activeDiff));
+      shuffleArray(filtered);
       pos = 0;
       renderQuestion();
     }
@@ -1635,6 +1644,7 @@ Hibrido      0.2100      0.2500       0.2000         0.2500</pre>
 
     window.restartCurrent = function () {
       filtered.forEach(q => { delete answers[q.gid]; delete hintOpen[q.gid]; delete solOpen[q.gid]; });
+      shuffleArray(filtered);
       pos = 0;
       renderQuestion();
     };
@@ -1657,7 +1667,7 @@ Hibrido      0.2100      0.2500       0.2000         0.2500</pre>
       };
     });
 
-    document.getElementById('btnRestart').onclick = () => { answers = {}; optOrders = {}; hintOpen = {}; solOpen = {}; pos = 0; renderQuestion(); };
+    document.getElementById('btnRestart').onclick = () => { answers = {}; optOrders = {}; hintOpen = {}; solOpen = {}; loadQuiz(); };
 
     window.toggleRubric = function (id) {
       const el = document.getElementById(id);
